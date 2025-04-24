@@ -1,0 +1,32 @@
+# اضافه کردن محتوای معمول برای پروژه‌های پایتونی
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# محیط مجازی
+venv/
+env/
+.venv/
+.env/
+
+# لاگ‌ها و فایل‌های موقتی
+*.log
+*.tmp
+*.swp
+
+# فایل‌های پنهان کاربر و سیستم
+.DS_Store
+Thumbs.db
+
+# فایل‌های محیطی یا شخصی
+*.env
+.env.*
+
+# پوشه‌های IDE
+.vscode/
+.idea/
+
+# فایل‌های پایگاه داده sqlite
+*.sqlite3
+"@ | Set-Content -Path ".gitignore"
