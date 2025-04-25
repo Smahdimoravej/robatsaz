@@ -1,5 +1,5 @@
 # main.py
-
+import config
 from telegram import Update
 from telegram.ext import (
     ApplicationBuilder,
@@ -29,7 +29,6 @@ from handlers import (
     SELLER_ASK_DESCRIPTION,
     SELLER_HANDLE_CUSTOM_QUANTITY,
     SELLER_HANDLE_CUSTOM_PRICE,
-
     # هندلرهای خریداران
     buyer_start_register,
     buyer_get_quantity,
@@ -48,7 +47,6 @@ from handlers import (
     BUYER_ASK_DESCRIPTION,
     BUYER_HANDLE_CUSTOM_QUANTITY,
     BUYER_HANDLE_CUSTOM_PRICE,
-
     # --- هندلرهای جدید برای مشاهده و ویرایش سوابق ---
     view_edit_history_callback,
     back_to_start_menu,
@@ -64,17 +62,15 @@ from handlers import (
     edit_cancel,
     seller_skip_telegram,
     buyer_skip_telegram,
-
     # --- State های جدید برای مشاهده و ویرایش سوابق ---
     VIEWING_HISTORY,
     EDIT_CHOOSE_FIELD,
-    EDIT_GET_NEW_VALUE, # این State ممکن است استفاده نشود اگر برای هر فیلد State جدا داریم
+    EDIT_GET_NEW_VALUE,  # این State ممکن است استفاده نشود اگر برای هر فیلد State جدا داریم
     EDIT_GET_QUANTITY,
     EDIT_GET_PRICE,
     EDIT_GET_TELEGRAM,
     EDIT_GET_DESCRIPTION,
     EDIT_CONFIRM,
-
 )
 from database import init_db
 import os
@@ -112,40 +108,59 @@ if __name__ == "__main__":
     app.add_handler(CallbackQueryHandler(back_to_start_menu, pattern="^start_menu$"))
 
     # هندلر مشاهده سوابق
-    app.add_handler(CallbackQueryHandler(view_edit_history_callback, pattern="^view_edit_history$"))
+    app.add_handler(
+        CallbackQueryHandler(view_edit_history_callback, pattern="^view_edit_history$")
+    )
 
     # هندلر حذف درخواست (فروش یا خرید)
-    app.add_handler(CallbackQueryHandler(delete_request_callback, pattern="^delete_(seller|buyer)_\\d+$"))
-
+    app.add_handler(
+        CallbackQueryHandler(
+            delete_request_callback, pattern="^delete_(seller|buyer)_\\d+$"
+        )
+    )
 
     # ConversationHandler برای مدیریت مراحل ثبت فروشنده
     seller_conversation_handler = ConversationHandler(
         entry_points=[
-             CallbackQueryHandler(seller_start_register, pattern="^seller_start_register$"),
-            ],
+            CallbackQueryHandler(
+                seller_start_register, pattern="^seller_start_register$"
+            ),
+        ],
         states={
             SELLER_ASK_QUANTITY: [
                 CallbackQueryHandler(seller_get_quantity, pattern="^quantity_\\d+$"),
                 CallbackQueryHandler(seller_get_quantity, pattern="custom_quantity"),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, seller_handle_custom_quantity),
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_quantity
+                ),
             ],
             SELLER_HANDLE_CUSTOM_QUANTITY: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, seller_handle_custom_quantity)
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_quantity
+                )
             ],
             SELLER_ASK_PRICE: [
                 CallbackQueryHandler(seller_get_price, pattern="^price_\\d+$"),
                 CallbackQueryHandler(seller_get_price, pattern="^custom_price$"),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, seller_handle_custom_price),
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_price
+                ),
             ],
             SELLER_HANDLE_CUSTOM_PRICE: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, seller_handle_custom_price)
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_price
+                )
             ],
-             SELLER_ASK_TELEGRAM: [
+            SELLER_ASK_TELEGRAM: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, seller_get_telegram),
-                CallbackQueryHandler(seller_skip_telegram, pattern="^seller_skip_telegram$"), # هندلر دکمه ندارم
+                CallbackQueryHandler(
+                    seller_skip_telegram, pattern="^seller_skip_telegram$"
+                ),  # هندلر دکمه ندارم
             ],
             SELLER_ASK_DESCRIPTION: [
-                CallbackQueryHandler(seller_get_description, pattern="enter_description"),
+                CallbackQueryHandler(
+                    seller_get_description, pattern="enter_description"
+                ),
                 MessageHandler(filters.TEXT & ~filters.COMMAND, seller_get_description),
             ],
         },
@@ -155,48 +170,71 @@ if __name__ == "__main__":
     # ConversationHandler برای مدیریت مراحل ثبت خریدار
     buyer_conversation_handler = ConversationHandler(
         entry_points=[
-             CallbackQueryHandler(buyer_start_register, pattern="^buyer_start_register$"),
-                ],
+            CallbackQueryHandler(
+                buyer_start_register, pattern="^buyer_start_register$"
+            ),
+        ],
         states={
             BUYER_ASK_QUANTITY: [
-                CallbackQueryHandler(buyer_get_quantity, pattern="^buyer_quantity_\\d+$"),
-                CallbackQueryHandler(buyer_get_quantity, pattern="buyer_custom_quantity"),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_handle_custom_quantity),
+                CallbackQueryHandler(
+                    buyer_get_quantity, pattern="^buyer_quantity_\\d+$"
+                ),
+                CallbackQueryHandler(
+                    buyer_get_quantity, pattern="buyer_custom_quantity"
+                ),
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_quantity
+                ),
             ],
             BUYER_HANDLE_CUSTOM_QUANTITY: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_handle_custom_quantity)
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_quantity
+                )
             ],
             BUYER_ASK_PRICE: [
                 CallbackQueryHandler(buyer_get_price, pattern="^buyer_price_\\d+$"),
                 CallbackQueryHandler(buyer_get_price, pattern="buyer_custom_price"),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_handle_custom_price),
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_price
+                ),
             ],
-             BUYER_HANDLE_CUSTOM_PRICE: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_handle_custom_price)
+            BUYER_HANDLE_CUSTOM_PRICE: [
+                MessageHandler(
+                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_price
+                )
             ],
             BUYER_ASK_TELEGRAM: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_get_telegram),
-                CallbackQueryHandler(buyer_skip_telegram, pattern="^buyer_skip_telegram$"), # هندلر دکمه ندارم
+                CallbackQueryHandler(
+                    buyer_skip_telegram, pattern="^buyer_skip_telegram$"
+                ),  # هندلر دکمه ندارم
             ],
             BUYER_ASK_DESCRIPTION: [
-                CallbackQueryHandler(buyer_get_description, pattern="buyer_enter_description"),
+                CallbackQueryHandler(
+                    buyer_get_description, pattern="buyer_enter_description"
+                ),
                 MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_get_description),
             ],
         },
-        fallbacks=[
-            CommandHandler("buyer_cancel", buyer_cancel)
-        ],
+        fallbacks=[CommandHandler("buyer_cancel", buyer_cancel)],
     )
 
     # --- ConversationHandler برای مدیریت مراحل ویرایش سوابق ---
     edit_conversation_handler = ConversationHandler(
         entry_points=[
-            CallbackQueryHandler(start_edit_request, pattern="^edit_(seller|buyer)_\\d+$"),
+            CallbackQueryHandler(
+                start_edit_request, pattern="^edit_(seller|buyer)_\\d+$"
+            ),
         ],
         states={
             EDIT_CHOOSE_FIELD: [
-                CallbackQueryHandler(edit_choose_field_callback, pattern="^edit_field_(quantity|price|telegram|description)$"),
-                 CallbackQueryHandler(edit_cancel, pattern="^edit_cancel$"), # اجازه لغو از این مرحله
+                CallbackQueryHandler(
+                    edit_choose_field_callback,
+                    pattern="^edit_field_(quantity|price|telegram|description)$",
+                ),
+                CallbackQueryHandler(
+                    edit_cancel, pattern="^edit_cancel$"
+                ),  # اجازه لغو از این مرحله
             ],
             EDIT_GET_QUANTITY: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_quantity),
@@ -204,28 +242,35 @@ if __name__ == "__main__":
             EDIT_GET_PRICE: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_price),
             ],
-             EDIT_GET_TELEGRAM: [
+            EDIT_GET_TELEGRAM: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_telegram),
             ],
             EDIT_GET_DESCRIPTION: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_description),
             ],
             EDIT_CONFIRM: [
-                CallbackQueryHandler(edit_confirm_callback, pattern="^edit_confirm_save$"),
-                CallbackQueryHandler(edit_confirm_callback, pattern="^edit_another_field$"),
-                CallbackQueryHandler(edit_confirm_callback, pattern="^edit_cancel$"), # اجازه لغو از مرحله تایید
+                CallbackQueryHandler(
+                    edit_confirm_callback, pattern="^edit_confirm_save$"
+                ),
+                CallbackQueryHandler(
+                    edit_confirm_callback, pattern="^edit_another_field$"
+                ),
+                CallbackQueryHandler(
+                    edit_confirm_callback, pattern="^edit_cancel$"
+                ),  # اجازه لغو از مرحله تایید
             ],
         },
         fallbacks=[
-            CommandHandler("cancel_edit", edit_cancel), # دستور لغو جایگزین
-            CallbackQueryHandler(edit_cancel, pattern="^edit_cancel$"), # هندلر لغو با دکمه در هر استیت
+            CommandHandler("cancel_edit", edit_cancel),  # دستور لغو جایگزین
+            CallbackQueryHandler(
+                edit_cancel, pattern="^edit_cancel$"
+            ),  # هندلر لغو با دکمه در هر استیت
         ],
     )
 
-
     app.add_handler(seller_conversation_handler)
     app.add_handler(buyer_conversation_handler)
-    app.add_handler(edit_conversation_handler) # اضافه کردن هندلر ویرایش
+    app.add_handler(edit_conversation_handler)  # اضافه کردن هندلر ویرایش
     app.add_error_handler(error_handler)
     app.run_polling()
     logging.info("🛑 ربات متوقف شد.")
