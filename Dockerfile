@@ -1,13 +1,11 @@
 FROM python:3.10-slim AS base
 
 # تنظیم پوشه کاری
-WORKDIR /app
-
-# کپی و نصب وابستگی‌ها
+WORKDIR /app/chs/src
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # کپی کد پروژه
-COPY . .
+COPY src .
 # اجرای فایل اصلی
-CMD ["python", "src/main.py"]
+CMD ["python", "main.py"]

@@ -1,5 +1,5 @@
 # handlers.txt
-import config
+# import config
 from telegram import Update, InlineKeyboardMarkup, InlineKeyboardButton
 from telegram.ext import (
     ContextTypes,
@@ -83,13 +83,13 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> str | Non
     keyboard_buttons = [
         [
             InlineKeyboardButton(
-                config.texts["seller_start_register"],
+                " ثبت به عنوان فروشنده",
                 callback_data="seller_start_register",
             )
         ],
         [
             InlineKeyboardButton(
-                config.texts["buyer_start_register"],
+                " ثبت به عنوان خریدار",
                 callback_data="buyer_start_register",
             )
         ],
