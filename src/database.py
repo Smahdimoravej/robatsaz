@@ -5,7 +5,7 @@ import os
 import logging
 
 # مسیر دیتابیس را ثابت نگه می‌داریم
-DB_PATH = os.path.join(os.path.dirname(__file__), "market.db")
+DB_PATH = os.environ.get('DB_PATH', os.path.join(os.path.dirname(__file__), "market.db"))
 logger = logging.getLogger(__name__)
 
 
