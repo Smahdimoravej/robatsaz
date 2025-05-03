@@ -28,6 +28,7 @@ Thumbs.db
 .idea/
 
 # فایل‌های پایگاه داده sqlite
+chs_for_chabokan/src/market.db
 src/market.db
 *.sqlite3
 "@ | Set-Content -Path ".gitignore"
