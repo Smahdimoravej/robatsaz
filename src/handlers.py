@@ -83,13 +83,13 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> str | Non
     keyboard_buttons = [
         [
             InlineKeyboardButton(
-                config.texts["seller_start_register"],
+                "ثبت به عنوان فروشنده",
                 callback_data="seller_start_register",
             )
         ],
         [
             InlineKeyboardButton(
-                config.texts["buyer_start_register"],
+                "ثبت به عنوان خریدار",
                 callback_data="buyer_start_register",
             )
         ],
@@ -144,10 +144,10 @@ async def view_edit_history_callback(
             req_id = req["id"]
             response_text += (
                 f"🔹 **شناسه:** {req_id}\n"
-                f"   تعداد: {req.get('quantity', 'N/A')}\n"
-                f"   قیمت هر عدد: {req.get('price', 'N/A')} تومان\n"
-                f"   تماس: {req.get('contact', 'N/A')}\n"
-                f"   توضیحات: {req.get('description', 'ندارد')}\n\n"
+                f"تعداد: {req.get('quantity', 'N/A')}\n"
+                f"قیمت هر عدد: {req.get('price', 'N/A')} تومان\n"
+                f"تماس: {req.get('contact', 'N/A')}\n"
+                f"توضیحات: {req.get('description', 'ندارد')}\n\n"
             )
             keyboard.append(
                 [
@@ -168,10 +168,10 @@ async def view_edit_history_callback(
             req_id = req["id"]
             response_text += (
                 f"🔸 **شناسه:** {req_id}\n"
-                f"   تعداد مورد نیاز: {req.get('quantity', 'N/A')}\n"
-                f"   حداکثر قیمت پیشنهادی: {req.get('price', 'N/A')} تومان\n"
-                f"   تماس: {req.get('contact', 'N/A')}\n"
-                f"   توضیحات: {req.get('description', 'ندارد')}\n\n"
+                f"تعداد: {req.get('quantity', 'N/A')}\n"
+                f"حداکثر قیمت پیشنهادی: {req.get('price', 'N/A')} تومان\n"
+                f"تماس: {req.get('contact', 'N/A')}\n"
+                f"توضیحات: {req.get('description', 'ندارد')}\n\n"
             )
             keyboard.append(
                 [
