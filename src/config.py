@@ -32,6 +32,3 @@ texts = load_texts()
 
 # اضافه کردن این خط برای دیدن محتوای نهایی config.texts
 print(f"Final config.texts dictionary content: {texts}")
-
-# می‌توانید متغیرهای تنظیمات دیگر (مثل توکن ربات) را هم اینجا اضافه کنید
-# TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") # مثال

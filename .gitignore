@@ -28,5 +28,6 @@ Thumbs.db
 .idea/
 
 # فایل‌های پایگاه داده sqlite
+src/market.db
 *.sqlite3
 "@ | Set-Content -Path ".gitignore"
