@@ -38,16 +38,66 @@ def standardize_for_keying(text: str) -> str:
     standardized_text = standardized_text.rstrip(chars_to_strip_from_end)
     return standardized_text
 
-# --- تابع generate_base_key_from_text (بدون تغییر) ---
+# --- تابع جدید برای آوانگاری (Transliteration) فارسی به لاتین ---
+def transliterate_persian_to_latin(text: str) -> str:
+    """
+    Basic transliteration of Persian characters to Latin characters.
+    This is a simplified mapping and may not cover all cases or be suitable
+    for generating highly readable English words, but produces Latin keys.
+    """
+    # Simple mapping of Persian characters to Latin equivalents
+    # This can be expanded for better accuracy
+    mapping = {
+        'ا': 'a', 'ب': 'b', 'پ': 'p', 'ت': 't', 'ث': 's', 'ج': 'j', 'چ': 'ch',
+        'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'z', 'ر': 'r', 'ز': 'z', 'ژ': 'zh',
+        'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'z', 'ط': 't', 'ظ': 'z', 'ع': 'a',
+        'غ': 'gh', 'ف': 'f', 'ق': 'gh', 'ک': 'k', 'گ': 'g', 'ل': 'l', 'م': 'm',
+        'ن': 'n', 'و': 'v', 'ه': 'h', 'ی': 'y',
+        'آ': 'aa', 'ئ': 'ye', 'أ': 'a', 'ؤ': 'o',
+        'ۀ': 'h', # Persian Ha with Hamza
+        'ء': '', # Hamza
+        # Numbers
+        '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+        '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+        # Zero-width non-joiner (used to separate parts of words like می)
+        '\u200c': '', # ZWNJ character
+        # Punctuation and symbols (replace with underscore or remove)
+        '.': '_', ',': '_', '?': '_', '!': '_', ':': '_', ';': '_',
+        '(': '_', ')': '_', '[': '_', ']': '_', '{': '_', '}': '_',
+        '-': '_', '+': '_', '=': '_', '*': '_', '/': '_', '\\': '_',
+        ' ': '_', # Replace spaces with underscores
+    }
+
+    transliterated_text = ""
+    for char in text:
+        # Handle common vowel sounds often omitted in Persian script
+        # This part is tricky and depends on context, a basic mapping might miss them.
+        # For simplicity, we rely on the base character mapping for now.
+
+        transliterated_char = mapping.get(char, char) # Use mapped char, or original if not in map
+        transliterated_text += transliterated_char
+
+    # Clean up multiple underscores that might result from punctuation/spaces
+    transliterated_text = re.sub(r"_+", "_", transliterated_text)
+    transliterated_text = transliterated_text.strip("_")
+
+    return transliterated_text
+
+
+# --- تابع generate_base_key_from_text (اصلاح شده برای استفاده از آوانگاری) ---
 def generate_base_key_from_text(text: str) -> str:
     """
     Generates a base key from Persian text after standardization,
-    handling simple variations like spacing and trailing punctuation.
+    now using transliteration to produce Latin-based keys.
     """
     standardized_text = standardize_for_keying(text)
     if not standardized_text:
         return "empty_message"
 
+    # *** استفاده از تابع آوانگاری برای ایجاد بخشی از کلید ***
+    transliterated_slug = transliterate_persian_to_latin(standardized_text)
+
+    # حفظ منطق پیشوند بر اساس کلمات کلیدی فارسی استاندارد شده
     standardized_text_lower = standardized_text.lower()
     if "ثبت نام" in standardized_text_lower: prefix = "signup_"
     elif "ورود" in standardized_text_lower: prefix = "login_"
@@ -57,28 +107,24 @@ def generate_base_key_from_text(text: str) -> str:
     elif "افزودن" in standardized_text_lower or "اضافه" in standardized_text_lower: prefix = "add_"
     elif "حذف" in standardized_text_lower: prefix = "delete_"
     elif "هشدار" in standardized_text_lower: prefix = "warning_"
-    else: prefix = "msg_"
+    else: prefix = "msg_" # پیشوند پیش‌فرض
 
-    key_slug = re.sub(
-        r"[^a-zA-Z0-9_\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+",
-        "_",
-        standardized_text
-    )
-    key_slug = re.sub(r"_+", "_", key_slug)
-    key_slug = key_slug.strip("_")
+    # ترکیب پیشوند با بخش آوانگاری شده
+    final_key = prefix + transliterated_slug
 
-    if not key_slug:
-         key_slug = "message"
+    # تمیزکاری نهایی کلید (حذف _ اضافی، مطمئن شدن از شروع نشدن با عدد)
+    final_key = re.sub(r"[^a-zA-Z0-9_]+", "_", final_key) # اطمینان از اینکه فقط حروف لاتین، اعداد و _ باقی بمانند
+    final_key = re.sub(r"_+", "_", final_key)
+    final_key = final_key.strip("_")
 
-    final_key = prefix + key_slug
+    if not final_key:
+         final_key = "general_message" # کلید پیش‌فرض اگر آوانگاری چیزی تولید نکرد
 
     if final_key and final_key[0].isdigit():
         final_key = "_" + final_key
 
-    final_key = re.sub(r"_+", "_", final_key)
-    final_key = final_key.strip("_")
 
-    return final_key if final_key else "general_message"
+    return final_key
 
 
 # --- CST Node Visitor برای پیدا کردن و فیلتر کردن رشته‌ها (با استفاده از LibCST) ---
