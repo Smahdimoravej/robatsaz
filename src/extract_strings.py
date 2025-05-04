@@ -1,3 +1,7 @@
+from your_i18n_module import _
+
+
+
 import os
 import re
 import argparse
@@ -115,7 +119,7 @@ def find_persian_texts_using_ast(file_path: str) -> Tuple[List[str], Set[str]]:
         with open(file_path, "r", encoding="utf-8") as f:
             code = f.read()
     except Exception as e:
-        print(f"خطا در خواندن فایل {file_path}: {e}")
+        print(_('error_khta_dr_khoandn_fail'))
         return [], set()
 
     # مدیریت فایل‌های خالی
@@ -126,10 +130,10 @@ def find_persian_texts_using_ast(file_path: str) -> Tuple[List[str], Set[str]]:
         # تجزیه کد به درخت AST
         tree = ast.parse(code)
     except SyntaxError as e:
-        print(f"خطا در تحلیل سینتکسی فایل {file_path}: {e}")
+        print(_('error_khta_dr_thlil_sintksi_fail'))
         return [], set()
     except Exception as e:
-        print(f"خطا غیرمنتظره در تحلیل AST فایل {file_path}: {e}")
+        print(_('error_khta_ghirmntzrh_dr_thlil_ast_fail'))
         return [], set()
 
     # ایجاد نمونه‌ای از بازدیدکننده و شروع بازدید از درخت AST
@@ -151,7 +155,7 @@ def find_all_persian_texts_in_project_ast(src_folder: str) -> Tuple[List[Tuple[s
                  مجموعه‌ای از تمام رشته‌های فارسی قابل نادیده گرفتن در تمام فایل‌ها)
     """
     if not os.path.isdir(src_folder):
-        raise FileNotFoundError(f"پوشه مشخص شده یافت نشد: {src_folder}")
+        raise FileNotFoundError(_('msg_poshh_mshkhs_shdh_iaft_nshd'))
 
     # لیستی برای نگهداری تمام رشته‌های فارسی پیدا شده، دسته‌بندی شده بر اساس فایل
     all_persian_texts_by_file = []
@@ -195,14 +199,14 @@ def generate_base_key_from_text(text: str) -> str:
         key = key[:MAX_KEY_LENGTH]
 
     original_text_lower = text.lower()
-    if "ثبت نام" in original_text_lower: prefix = "signup_"
-    elif "ورود" in original_text_lower: prefix = "login_"
-    elif "خطا" in original_text_lower: prefix = "error_"
-    elif "موفقیت" in original_text_lower or "موفق" in original_text_lower: prefix = "success_"
-    elif "ویرایش" in original_text_lower: prefix = "edit_"
-    elif "افزودن" in original_text_lower or "اضافه" in original_text_lower: prefix = "add_"
-    elif "حذف" in original_text_lower: prefix = "delete_"
-    elif "هشدار" in original_text_lower: prefix = "warning_"
+    if _('signup_sbt_nam') in original_text_lower: prefix = _('signup_sbt_nam')
+    elif _('login_orod') in original_text_lower: prefix = _('login_orod')
+    elif _('error_khta') in original_text_lower: prefix = _('error_khta')
+    elif _('success_mofghit') in original_text_lower or _('success_mofghit') in original_text_lower: prefix = _('success_mofghit')
+    elif _('edit_oiraish') in original_text_lower: prefix = _('edit_oiraish')
+    elif _('add_azafe') in original_text_lower or _('add_azafe') in original_text_lower: prefix = _('add_azafe')
+    elif _('delete_hzf') in original_text_lower: prefix = _('delete_hzf')
+    elif _('warning_hshdar') in original_text_lower: prefix = _('warning_hshdar')
     else: prefix = "msg_"
 
     # حذف حروف فارسی از کلید برای ساخت بخش انگلیسی
@@ -262,7 +266,7 @@ def save_messages_ast(
 
             # این شرط نباید بعد از حلقه while لازم باشد، اما به عنوان safeguard می‌ماند
             if final_key in used_keys:
-                 print(f"  ** هشدار داخلی: کلید '{final_key}' هنگام تخصیص تکراری بود پس از تلاش برای یونیک‌سازی.")
+                 print(_('warning_hshdar_dakhli_klyd_hngam_tkhsis_tkrari_bod_ps_az_tlash_brai_ioniksazi'))
                  continue # از این متن صرف نظر می‌کنیم
 
             used_keys.add(final_key)
@@ -311,7 +315,7 @@ def save_messages_ast(
         print(f"✅ پیام‌ها به صورت سازمان‌یافته در فایل زیر ذخیره شدند: {output_path}")
 
     except Exception as e:
-        print(f"خطا در نوشتن فایل خروجی {output_path}: {e}")
+        print(_('error_khta_dr_noshtn_fail_khrojy'))
 
 
 # ***** بلوک اصلی برنامه (اصلاح شده برای استفاده از توابع AST) *****

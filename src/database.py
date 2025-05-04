@@ -1,5 +1,9 @@
 # database.py
 
+from your_i18n_module import _
+
+
+
 import sqlite3
 import os
 import logging
@@ -106,7 +110,7 @@ def init_db():
 # --- تابع insert_seller به‌روز شده ---
 def insert_seller(user_id, data):  # user_id اضافه شد
     logging.info(
-        f"💾 تابع insert_seller فراخوانی شد برای user_id: {user_id} با داده‌ها: {data}"
+        _('msg_taba_insert_seller_frakhoani_shd_brai_user_id_ba_dadhha')
     )
     conn = None
     try:
@@ -126,16 +130,16 @@ def insert_seller(user_id, data):  # user_id اضافه شد
             ),
         )
         conn.commit()
-        logging.info(f"✅ داده‌ها برای فروشنده با user_id {user_id} با موفقیت ذخیره شد.")
+        logging.info(_('success_dadhha_brai_froshndh_ba_user_id_ba_mofghit_zkhirh_shd'))
         return True
     except sqlite3.Error as e:
-        logging.error(f"❌ خطای SQLite در ذخیره‌سازی فروشنده (user_id: {user_id}): {e}")
+        logging.error(_('error_khtai_sqlite_dr_zkhirhsazi_froshndh_user_id'))
         if conn:
             conn.rollback()
         return False
     except Exception as e:
         logging.error(
-            f"❌ خطای غیرمنتظره در ذخیره‌سازی فروشنده (user_id: {user_id}): {e}"
+            _('error_khtai_ghirmntzrh_dr_zkhirhsazi_froshndh_user_id')
         )
         if conn:
             conn.rollback()
@@ -148,7 +152,7 @@ def insert_seller(user_id, data):  # user_id اضافه شد
 # --- تابع insert_buyer به‌روز شده ---
 def insert_buyer(user_id, data):  # user_id اضافه شد
     logging.info(
-        f"💾 تابع insert_buyer فراخوانی شد برای user_id: {user_id} با داده‌ها: {data}"
+        _('msg_taba_insert_buyer_frakhoani_shd_brai_user_id_ba_dadhha')
     )
     conn = None
     try:
@@ -169,16 +173,16 @@ def insert_buyer(user_id, data):  # user_id اضافه شد
             ),
         )
         conn.commit()
-        logging.info(f"✅ داده‌ها برای خریدار با user_id {user_id} با موفقیت ذخیره شد.")
+        logging.info(_('success_dadhha_brai_khrydar_ba_user_id_ba_mofghit_zkhirh_shd'))
         return True
     except sqlite3.Error as e:  # گرفتن خطای کلی SQLite
-        logging.error(f"❌ خطای SQLite در ذخیره‌سازی خریدار (user_id: {user_id}): {e}")
+        logging.error(_('error_khtai_sqlite_dr_zkhirhsazi_khrydar_user_id'))
         if conn:
             conn.rollback()
         return False
     except Exception as e:
         logging.error(
-            f"❌ خطای غیرمنتظره در ذخیره‌سازی خریدار (user_id: {user_id}): {e}"
+            _('error_khtai_ghirmntzrh_dr_zkhirhsazi_khrydar_user_id')
         )
         if conn:
             conn.rollback()
@@ -272,7 +276,7 @@ def delete_seller_request(request_id, user_id):
         return cursor.rowcount > 0
     except sqlite3.Error as e:
         logging.error(
-            f"❌ خطای SQLite در حذف درخواست فروش (id: {request_id}, user_id: {user_id}): {e}"
+            _('error_khtai_sqlite_dr_hzf_drkhoast_frosh_id_user_id')
         )
         if conn:
             conn.rollback()
@@ -297,7 +301,7 @@ def delete_buyer_request(request_id, user_id):
         return cursor.rowcount > 0
     except sqlite3.Error as e:
         logging.error(
-            f"❌ خطای SQLite در حذف درخواست خرید (id: {request_id}, user_id: {user_id}): {e}"
+            _('error_khtai_sqlite_dr_hzf_drkhoast_khryd_id_user_id')
         )
         if conn:
             conn.rollback()
@@ -341,7 +345,7 @@ def update_seller_request(request_id, user_id, data):
         return cursor.rowcount > 0  # آیا ردیفی آپدیت شد؟
     except sqlite3.Error as e:
         logging.error(
-            f"❌ خطای SQLite در آپدیت درخواست فروش (id: {request_id}, user_id: {user_id}): {e}"
+            _('error_khtai_sqlite_dr_aapdit_drkhoast_frosh_id_user_id')
         )
         if conn:
             conn.rollback()
@@ -384,7 +388,7 @@ def update_buyer_request(request_id, user_id, data):
         return cursor.rowcount > 0
     except sqlite3.Error as e:
         logging.error(
-            f"❌ خطای SQLite در آپدیت درخواست خرید (id: {request_id}, user_id: {user_id}): {e}"
+            _('error_khtai_sqlite_dr_aapdit_drkhoast_khryd_id_user_id')
         )
         if conn:
             conn.rollback()

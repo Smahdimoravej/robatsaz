@@ -1,4 +1,8 @@
 # handlers.txt
+from your_i18n_module import _
+
+
+
 import config
 from telegram import Update, InlineKeyboardMarkup, InlineKeyboardButton
 from telegram.ext import (
