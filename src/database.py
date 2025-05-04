@@ -1,6 +1,6 @@
 # database.py
 
-from your_i18n_module import _
+# from your_i18n_module import _
 
 
 

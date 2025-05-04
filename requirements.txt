@@ -2,5 +2,3 @@ telegram
 python-telegram-bot==21.0
 PyYAML
 black
-# ^(?!\s*(#|print\s*\(|logger\.)).*[\u0600-\u06FF]+.*$             برای همه رشته های فارسی جز،لاگ ها ،PRINT,COMMENT
-# ^.*[\u0600-\u06FF]+.*$ برای همه رشته های فارسی
