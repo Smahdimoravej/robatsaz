@@ -1,0 +1,67 @@
+# Configuration for Task Management Bot Template
+
+# لیست آیتم هایی که کاربر می تواند شخصی سازی کند
+customizable_items:
+  - key: bot_token
+    prompt: "لطفاً توکن ربات جدیدی که از BotFather دریافت کرده‌اید را وارد کنید:"
+  - key: admin_id
+    prompt: "لطفاً آی‌دی عددی تلگرام ادمین ربات را وارد کنید:"
+
+  # Messages
+  - key: initial_greeting_message
+    prompt: "لطفاً متن پیام خوش‌آمدگویی اولیه (قبل از ورود/ثبت‌نام) را وارد کنید:"
+    # مثال: "سلام! لطفاً برای دسترسی به ربات، وارد شوید."
+
+  - key: login_success_message
+    prompt: "لطفاً متن پیام خوش‌آمدگویی پس از ورود موفقیت‌آمیز کارمند را وارد کنید: (می‌توانید از {user} برای نمایش نام کارمند استفاده کنید)"
+    # مثال: "✅ خوش آمدید {user}!"
+
+  - key: invalid_password_message
+    prompt: "لطفاً متن پیام خطا برای پسورد اشتباه را وارد کنید:"
+    # مثال: "❌ پسورد اشتباه است. لطفاً دوباره امتحان کنید یا /start را بزنید."
+
+  - key: admin_welcome_message
+    prompt: "لطفاً متن پیام خوش‌آمدگویی به ادمین را وارد کنید:"
+    # مثال: "✅ پنل مدیریت. لطفاً عملیات مورد نظر را انتخاب کنید:"
+
+  - key: task_added_confirmation_message
+    prompt: "لطفاً متن پیام تایید موفقیت‌آمیز بودن افزودن وظیفه را وارد کنید:"
+    # مثال: "✅ وظیفه با موفقیت اضافه شد."
+
+  - key: user_added_confirmation_message
+    prompt: "لطفاً متن پیام تایید موفقیت‌آمیز بودن افزودن کارمند را وارد کنید: (می‌توانید از {user} برای نمایش نام کارمند استفاده کنید)"
+    # مثال: "✅ کارمند {user} با موفقیت اضافه شد."
+
+  - key: user_removed_confirmation_message
+    prompt: "لطفاً متن پیام تایید موفقیت‌آمیز بودن حذف کارمند را وارد کنید: (می‌توانید از {user} برای نمایش نام کارمند استفاده کنید)"
+    # مثال: "✅ کارمند {user} حذف شد."
+
+  - key: task_removed_confirmation_message
+    prompt: "لطفاً متن پیام تایید موفقیت‌آمیز بودن حذف وظیفه را وارد کنید: (می‌توانید از {task_text} برای نمایش متن وظیفه حذف شده استفاده کنید)"
+    # مثال: "✅ وظیفه '{task_text}' حذف شد."
+
+  # Button Captions (Admin Menu)
+  - key: admin_show_tasks_btn_caption
+    prompt: "لطفاً متن دکمه 'نمایش وظایف' در پنل ادمین را وارد کنید:"
+
+  - key: admin_add_task_btn_caption
+    prompt: "لطفاً متن دکمه 'افزودن وظیفه' در پنل ادمین را وارد کنید:"
+
+  - key: admin_add_user_btn_caption
+    prompt: "لطفاً متن دکمه 'افزودن کاربر' در پنل ادمین را وارد کنید:"
+
+  - key: admin_remove_user_btn_caption
+    prompt: "لطفاً متن دکمه 'حذف کاربر' در پنل ادمین را وارد کنید:"
+
+  - key: admin_list_users_btn_caption
+    prompt: "لطفاً متن دکمه 'لیست کارمندان' در پنل ادمین را وارد کنید:"
+  - key: admin_remove_task_btn_caption
+    prompt: "لطفاً متن دکمه 'حذف وظیفه' در پنل ادمین را وارد کنید:"
+
+  # Button Captions (User Menu)
+  - key: user_login_btn_caption
+    prompt: "لطفاً متن دکمه 'ورود' در منوی کاربران عادی را وارد کنید:"
+
+  # Added based on user feedback
+  - key: user_show_tasks_btn_caption
+    prompt: "لطفاً متن دکمه 'نمایش وظایف' در منوی کاربران عادی را وارد کنید:"
