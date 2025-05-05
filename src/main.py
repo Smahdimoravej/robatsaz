@@ -1,9 +1,12 @@
+import yaml
 import os
 import logging
-import tempfile # برای ساخت فایل موقت
+import tempfile
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ConversationHandler, MessageHandler, filters, ContextTypes
-from jinja2 import Environment, FileSystemLoader # برای قالب‌سازی
+from jinja2 import Environment, FileSystemLoader
+# import yaml # PyYAML دیگر اینجا استفاده نمی‌شود
+import os # os برای tempfile و join و getenv لازم است
 
 # توکن ربات اصلی خود را اینجا قرار دهید
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
@@ -23,53 +26,61 @@ CONFIRMING_TEMPLATE = 2
 CUSTOMIZING = 3
 
 # تعریف لیست قالب‌های ربات‌های آماده شما
-# اضافه شدن فیلد 'template_file' که مسیر فایل قالب کد را مشخص می‌کند.
+# فیلد 'customization_steps' دوباره به اینجا برگشته است.
 TEMPLATES = [
     {
-        'id': 'faq_bot_template_v1.py.jinja',
+        'id': 'faq_bot_template_v1',
         'name': 'ربات سوالات متداول ساده',
         'description': 'یک ربات ساده برای پاسخ به سوالات پرتکرار با چند دکمه آماده.',
-        'username': 'fklklklkl\\_bot', # نام کاربری ربات نمایشی این قالب (با فرار از مارک‌داون)
-        'template_file': 'faq_bot_template_v1.py.jinja', # مسیر فایل قالب کد
-        'customization_steps': [
-            {'key': 'welcome_msg', 'prompt': 'لطفاً متن پیام خوش‌آمدگویی ربات را وارد کنید:'},
-            {'key': 'btn_1_caption', 'prompt': 'لطفاً متن دکمه اول (سوال اول) را وارد کنید:'},
-            {'key': 'btn_1_answer', 'prompt': 'لطفاً پاسخ سوال اول را وارد کنید:'},
-            {'key': 'btn_2_caption', 'prompt': 'لطفاً متن دکمه دوم (سوال دوم) را وارد کنید:'},
-            {'key': 'btn_2_answer', 'prompt': 'لطفاً پاسخ سوال دوم را وارد کنید:'},
-        ]
+        'username': 'fklklklkl\\_bot',
+        'template_file': 'faq_bot_template_v1.py.jinja', # مسیر فایل قالب کد Jinja2 در پوشه bot_templates
+        'config_file': 'templates_config/faq_bot_template_v1.yaml', # <--- مسیر فایل کانفیگ YAML
     },
     {
         'id': 'shop_lite_template_v1',
         'name': 'ربات فروشگاهی پایه',
         'description': 'مناسب برای معرفی محصولات و دریافت سفارش ساده با منوها و دکمه‌های دسته‌بندی.',
-        'username': 'mahdimor01\\_bot', # نام کاربری ربات نمایشی این قالب (با فرار از مارک‌داون)
-        'template_file': 'shop_lite_template_v1.py.jinja', # مسیر فایل قالب کد
-        'customization_steps': [
-            {'key': 'shop_welcome', 'prompt': 'متن پیام خوش‌آمدگویی فروشگاه را وارد کنید:'},
-            {'key': 'products_btn_caption', 'prompt': 'متن دکمه "محصولات" را وارد کنید:'},
-            {'key': 'contact_btn_caption', 'prompt': 'متن دکمه "تماس با ما" را وارد کنید:'},
-            {'key': 'contact_info', 'prompt': 'اطلاعات تماس فروشگاه را وارد کنید:'},
-        ]
+        'username': 'mahdimor01\\_bot',
+        'template_file': 'shop_lite_template_v1.py.jinja',
+        'config_file': 'templates_config/shop_lite_template_v1.yaml', # <--- مسیر فایل کانفیگ YAML
     },
      {
-        'id': 'menu_bot_template_v1', # تغییر نام id برای وضوح بیشتر
+        'id': 'menu_bot_template_v1',
         'name': 'ربات منوی شخصی‌سازی‌پذیر',
         'description': 'رباتی ساده با چند دکمه و پیام قابل تنظیم برای معرفی خود یا کسب‌وکار شما.',
-        'username': 'Tetris222222222222222222\\_bot', #(با فرار از مارک‌داون)
-        'template_file': 'menu_bot_template_v1.py.jinja', # مسیر فایل قالب کد
-         'customization_steps': [
-            {'key': 'main_menu_text', 'prompt': 'متن اصلی پیام منوی ربات را وارد کنید:'},
-            {'key': 'menu_btn_1_caption', 'prompt': 'متن دکمه اول منو را وارد کنید:'},
-            {'key': 'menu_btn_2_caption', 'prompt': 'متن دکمه دوم منو را وارد کنید:'},
-        ]
+        'username': 'Tetris222222222222222222\\_bot',
+        'template_file': 'menu_bot_template_v1.py.jinja',
+        'config_file': 'templates_config/menu_bot_template_v1.yaml', # <--- مسیر فایل کانفیگ YAML
     },
-    # مطمئن شوید که برای هر قالب، فایل قالب کد متناظر در پوشه bot_templates وجود دارد.
+    # ... برای قالب‌های دیگر هم همین تغییر را اعمال کنید
 ]
+    # می‌توانید هر تعداد قالب دیگر را اینجا اضافه کنید و مراحل شخصی‌سازی آن را در customization_steps تعریف کنید.
 
-# راه‌اندازی محیط Jinja2 برای خواندن فایل‌های قالب از پوشه bot_templates
-template_loader = FileSystemLoader('/app/src/bot_templates')
+# مسیر پوشه bot_templates در داخل کانتینر
+#  مسیر پوشه اصلی کد ربات در داخل کانتینر (بر اساس Dockerfile)
+# در Dockerfile قبلی شما، WORKDIR /app و COPY . . از './robatsaz' انجام می‌شد.
+# پس محتویات './robatsaz/src' به '/app/src' کپی می‌شود.
+BASE_CODE_DIR_INSIDE_CONTAINER = '/app/src'
+
+# راه‌اندازی محیط Jinja2 (مطمئن شوید مسیر درست است)
+template_loader = FileSystemLoader(os.path.join(BASE_CODE_DIR_INSIDE_CONTAINER, 'bot_templates'))
 template_env = Environment(loader=template_loader)
+async def load_template_config(config_file_path: str) -> dict | None:
+    """فایل کانفیگ YAML قالب را می‌خواند."""
+    # ساخت مسیر کامل فایل کانفیگ در داخل کانتینر
+    full_config_path = os.path.join(BASE_CODE_DIR_INSIDE_CONTAINER, config_file_path)
+    try:
+        with open(full_config_path, 'r', encoding='utf-8') as f:
+            config = yaml.safe_load(f)
+            return config
+    except FileNotFoundError:
+        logger.error(f"Config file not found: {full_config_path}")
+        return None
+    except yaml.YAMLError as e:
+        logger.error(f"Error loading YAML config file {full_config_path}: {e}")
+        return None
+
+# ... (بقیه کدهای قبلی شامل start, select_template و ...) ...
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """شروع فرآیند انتخاب قالب و نمایش لیست."""
@@ -89,17 +100,71 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     return CHOOSING_TEMPLATE
 
 async def select_template(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    """هندل کردن انتخاب اولیه قالب توسط کاربر و نمایش جزئیات."""
+    """هندل کردن انتخاب اولیه قالب توسط کاربر، بارگذاری جزئیات و کانفیگ YAML."""
     query = update.callback_query
-    await query.answer()
+    await query.answer() # پاسخ به CallbackQuery برای حذف حالت لودینگ روی دکمه
 
+    # استخراج شناسه قالب از callback data
     selected_template_id = query.data.replace("select_", "")
-    selected_template = next((tpl for tpl in TEMPLATES if tpl['id'] == selected_template_id), None)
+    # پیدا کردن اطلاعات قالب در لیست TEMPLATES بر اساس شناسه
+    selected_template_info = next((tpl for tpl in TEMPLATES if tpl['id'] == selected_template_id), None)
 
-    if selected_template:
-        context.user_data['selected_template'] = selected_template
-        context.user_data['customization_progress'] = {}
+    # اگر قالب با شناسه پیدا شد
+    if selected_template_info:
+        # --- بارگذاری فایل کانفیگ YAML مربوط به قالب ---
+        config_file_path = selected_template_info.get('config_file')
+        # اگر مسیر فایل کانفیگ در اطلاعات قالب مشخص نشده بود
+        if not config_file_path:
+             await query.edit_message_text(
+                 f"خطا: مسیر فایل پیکربندی برای قالب '{selected_template_info.get('name', selected_template_id)}' مشخص نشده است."
+             )
+             logger.error(f"Config file path missing in TEMPLATES for template {selected_template_id} for user {update.effective_user.id}")
+             # پاک کردن اطلاعات موقت احتمالی
+             if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+             if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
+             if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
 
+             return ConversationHandler.END # پایان مکالمه در صورت خطای پیکربندی
+
+        # فراخوانی تابع برای خواندن فایل YAML
+        template_config = await load_template_config(config_file_path)
+
+        # اگر بارگذاری فایل YAML ناموفق بود (تابع load_template_config خطا را لاگ کرده است)
+        if not template_config:
+             await query.edit_message_text(
+                 f"خطا در بارگذاری پیکربندی قالب '{selected_template_info.get('name', selected_template_id)}'. لطفاً به مدیر اطلاع دهید."
+             )
+             # پاک کردن اطلاعات موقت احتمالی
+             if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+             if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
+             if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
+
+             return ConversationHandler.END # پایان مکالمه در صورت خطای بارگذاری
+
+        # --- ذخیره اطلاعات قالب و پیکربندی کامل آن در context.user_data ---
+        # این داده ها در State های بعدی (CONFIRMING_TEMPLATE, CUSTOMIZING) مورد نیاز خواهند بود
+        context.user_data['selected_template_info'] = selected_template_info # اطلاعات اولیه قالب از لیست TEMPLATES
+        context.user_data['selected_template_config'] = template_config # داده های کامل پیکربندی از فایل YAML
+        context.user_data['customization_progress'] = {} # دیکشنری خالی برای ذخیره پاسخ های کاربر
+
+        # --- دریافت مراحل شخصی سازی از داده های بارگذاری شده YAML ---
+        # لیست 'customizable_items' در ساختار YAML مورد انتظار است
+        customization_steps = template_config.get('customizable_items', [])
+        # بررسی اینکه 'customizable_items' واقعا یک لیست معتبر است
+        if not isinstance(customization_steps, list):
+             await query.edit_message_text(
+                 f"خطا در ساختار فایل پیکربندی قالب '{selected_template_info.get('name', selected_template_id)}'. لیست 'customizable_items' یافت نشد یا معتبر نیست. لطفاً به مدیر اطلاع دهید."
+             )
+             logger.error(f"'customizable_items' not found or not a list in config for template {selected_template_id} for user {update.effective_user.id}. Config structure issue.")
+             # پاک کردن اطلاعات ذخیره شده در context.user_data
+             if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+             if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
+             if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
+
+             return ConversationHandler.END # پایان مکالمه
+
+
+        # --- ساخت دکمه های مرحله تایید/شروع شخصی سازی ---
         confirmation_keyboard = [
             [
                 InlineKeyboardButton("شروع شخصی‌سازی این قالب", callback_data="start_customize"),
@@ -110,89 +175,127 @@ async def select_template(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         ]
         reply_markup = InlineKeyboardMarkup(confirmation_keyboard)
 
+        # آماده کردن متن جزئیات برای نمایش به کاربر
         details_text = (
-            f"شما قالب '{selected_template['name']}' را انتخاب کرده‌اید.\n\n"
-            f"**توضیحات:**\n{selected_template['description']}\n\n"
-            f"**ربات نمایشی:** @{selected_template['username']}\n"
-            f"لینک دمو: t.me/{selected_template['username']}\n\n"
-            f"این قالب شامل {len(selected_template.get('customization_steps', []))} مرحله شخصی‌سازی است.\n\n"
+            f"شما قالب '{selected_template_info.get('name', selected_template_id)}' را انتخاب کرده‌اید.\n\n" # استفاده از نام از info
+            f"**توضیحات:**\n{selected_template_info.get('description', 'بدون توضیحات')}\n\n" # استفاده از توضیحات از info
+            f"**ربات نمایشی:** @{selected_template_info.get('username', 'N/A')}\n" # استفاده از یوزرنیم از info
+            f"لینک دمو: t.me/{selected_template_info.get('username', 'N/A')}\n\n"
+            f"این قالب شامل {len(customization_steps)} مرحله شخصی‌سازی است.\n\n" # نمایش تعداد مراحل از لیست گرفته شده از YAML
             "آیا مایل به شروع فرآیند شخصی‌سازی این قالب هستید؟"
         )
 
+        # ویرایش پیام فعلی برای نمایش جزئیات و دکمه‌های تایید
         await query.edit_message_text(
             text=details_text,
             reply_markup=reply_markup,
-            parse_mode='Markdown'
+            parse_mode='Markdown' # استفاده از Markdown برای متن بولد و @mentions
         )
 
         logger.info(f"User {update.effective_user.id} viewing details for template: {selected_template_id}")
 
-        return CONFIRMING_TEMPLATE
+        # --- انتقال به State بعدی ---
+        return CONFIRMING_TEMPLATE # رفتن به State تایید
 
     else:
+        # اگر شناسه قالب از callback data در لیست TEMPLATES پیدا نشد
         await query.edit_message_text("خطا در انتخاب قالب. لطفاً دوباره تلاش کنید.")
         logger.warning(f"Invalid template selected callback_data: {query.data} by user {update.effective_user.id}")
-        return ConversationHandler.END
-
+        # نیازی به پاک کردن داده نیست چون چیزی ذخیره نشده است
+        return ConversationHandler.END # پایان مکالمه در صورت انتخاب نامعتبر
 async def handle_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """هندل کردن تایید کاربر برای شروع شخصی‌سازی یا انتخاب مجدد."""
     query = update.callback_query
-    await query.answer()
+    await query.answer() # پاسخ به CallbackQuery
 
     choice = query.data
-    selected_template = context.user_data.get('selected_template')
+    # --- اضافه شده: بازیابی اطلاعات قالب و پیکربندی از context.user_data ---
+    selected_template_info = context.user_data.get('selected_template_info')
+    selected_template_config = context.user_data.get('selected_template_config')
 
     if choice == "start_customize":
-        if selected_template and selected_template.get('customization_steps'):
-            first_step = selected_template['customization_steps'][0]
+        # اگر کاربر تایید کرد، فرآیند شخصی‌سازی آغاز می‌شود
+        # مطمئن می‌شویم که اطلاعات لازم در context.user_data وجود دارند
+        if selected_template_info and selected_template_config:
+            # --- مراحل شخصی سازی را از داده های پیکربندی YAML می گیریم ---
+            customization_steps = selected_template_config.get('customizable_items', [])
 
-            await query.edit_message_text(
-                f"بسیار عالی! فرآیند شخصی‌سازی قالب '{selected_template['name']}' آغاز شد.\n\n"
-                f"**مرحله ۱ از {len(selected_template['customization_steps'])}:**\n"
-                f"{first_step['prompt']}"
-            )
-            logger.info(f"User {update.effective_user.id} starting customization for template: {selected_template['id']}. Asking first prompt.")
+            # اگر لیستی از مراحل شخصی‌سازی در YAML وجود داشت و خالی نبود
+            if isinstance(customization_steps, list) and customization_steps:
+                first_step = customization_steps[0] # گرفتن اولین مرحله
 
-            context.user_data['current_customizing_step_key'] = first_step['key']
-            # context.user_data['current_step_index'] = 0 # اگر نیاز شد از این هم استفاده کنید
+                # ویرایش پیام فعلی برای نمایش اولین سوال
+                await query.edit_message_text(
+                    f"بسیار عالی! فرآیند شخصی‌سازی قالب '{selected_template_info.get('name', 'انتخابی')}' آغاز شد.\n\n"
+                    f"**مرحله ۱ از {len(customization_steps)}:**\n"
+                    f"{first_step['prompt']}" # استفاده از prompt از داده YAML
+                )
+                logger.info(f"User {update.effective_user.id} starting customization for template: {selected_template_info.get('id', 'N/A')}. Asking first prompt.")
 
-            return CUSTOMIZING
+                # ذخیره کلید مرحله فعلی برای استفاده در هندلر بعدی
+                context.user_data['current_customizing_step_key'] = first_step['key'] # استفاده از key از داده YAML
 
-        elif selected_template and not selected_template.get('customization_steps'):
-             await query.edit_message_text(
-                f"این قالب '{selected_template['name']}' مرحله شخصی‌سازی متنی ندارد.\n"
-                "فرآیند شخصی‌سازی پایان یافت. کد پیش‌فرض قالب آماده ارسال است."
-            )
-             logger.info(f"User {update.effective_user.id} selected a template with no customization steps: {selected_template.get('id', 'N/A')}")
+                return CUSTOMIZING # رفتن به State شخصی‌سازی
 
-             # --- اگر قالبی مراحل شخصی‌سازی ندارد، کد پیش‌فرض را اینجا تولید و ارسال کنید ---
-             await generate_and_send_code(update, context, selected_template, {}) # ارسال قالب بدون هیچ شخصی‌سازی
+            elif isinstance(customization_steps, list) and not customization_steps:
+                 # اگر لیست customizable_items وجود داشت اما خالی بود (قالبی بدون مرحله شخصی سازی متنی)
+                 await query.edit_message_text(
+                    f"این قالب '{selected_template_info.get('name', 'انتخابی')}' مرحله شخصی‌سازی ندارد.\n"
+                    "فرآیند شخصی‌سازی پایان یافت. کد پیش‌فرض قالب آماده ارسال است."
+                )
+                 logger.info(f"User {update.effective_user.id} selected a template with no customization steps defined in YAML: {selected_template_info.get('id', 'N/A')}")
 
-             # پاک کردن اطلاعات موقت
-             if 'selected_template' in context.user_data: del context.user_data['selected_template']
-             if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
-             if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
+                 # --- اگر قالبی مراحل شخصی‌سازی ندارد، کد پیش‌فرض را اینجا تولید و ارسال کنید ---
+                 # داده‌های شخصی‌سازی خالی ارسال می‌کنیم
+                 await generate_and_send_code(update, context, selected_template_info, {})
 
-             return ConversationHandler.END
+                 # پاک کردن اطلاعات موقت (چون فرآیند اینجا تمام شده)
+                 if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+                 if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
+                 if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
+                 if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
+
+                 return ConversationHandler.END # پایان مکالمه
+
+            else:
+                 # اگر 'customizable_items' در YAML وجود نداشت یا لیست نبود (خطا در ساختار YAML)
+                 await query.edit_message_text(
+                    f"خطا در ساختار فایل پیکربندی قالب '{selected_template_info.get('name', 'انتخابی')}'. لطفا به مدیر اطلاع دهید."
+                 )
+                 logger.error(f"'customizable_items' missing or not a list in loaded YAML config for user {update.effective_user.id}, template {selected_template_info.get('id', 'N/A')}. Config: {selected_template_config}")
+                 # پاک کردن اطلاعات موقت
+                 if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+                 if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
+                 if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
+                 if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
+
+                 return ConversationHandler.END # پایان مکالمه
+
 
         else:
-            await query.edit_message_text("خطا در شناسایی قالب انتخاب شده. لطفاً دوباره شروع کنید.")
-            logger.error(f"selected_template missing from context.user_data for user {update.effective_user.id} when starting customization.")
-            # پاک کردن اطلاعات موقت
-            if 'selected_template' in context.user_data: del context.user_data['selected_template']
+            # اگر اطلاعات قالب یا کانفیگ در context.user_data نبود (خطا در جریان مکالمه)
+            await query.edit_message_text("خطا در شناسایی قالب انتخاب شده. لطفاً دوباره شروع کنید (/start).")
+            logger.error(f"selected_template_info or config missing from context.user_data for user {update.effective_user.id} when starting customization.")
+            # پاک کردن اطلاعات موقت (فقط برای اطمینان، چون نباید باشند)
+            if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+            if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
             if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
             if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
 
             return ConversationHandler.END
 
     elif choice == "choose_another":
-        if 'selected_template' in context.user_data: del context.user_data['selected_template']
+        # کاربر می‌خواهد قالب دیگری انتخاب کند
+        # پاک کردن اطلاعات موقت ذخیره شده مربوط به قالب و شخصی‌سازی قبلی
+        if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+        if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
         if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
         if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
 
 
         logger.info(f"User {update.effective_user.id} chose to select another template and re-displaying list.")
 
+        # ایجاد مجدد دکمه‌های لیست قالب‌ها (همانند تابع start)
         keyboard = [
             [
                 InlineKeyboardButton(template['name'], callback_data=f"select_{template['id']}")
@@ -200,97 +303,120 @@ async def handle_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
 
+        # ویرایش پیام فعلی برای نمایش مجدد لیست
         await query.edit_message_text(
             text='لطفاً یکی از قالب‌های آماده زیر را انتخاب کنید تا جزئیات آن را ببینید:',
             reply_markup=reply_markup
         )
 
-        return CHOOSING_TEMPLATE
+        return CHOOSING_TEMPLATE # برگشت به State انتخاب قالب
 
     else:
+        # انتخاب نامعتبر (نباید اتفاق بیفتد)
         await query.edit_message_text("انتخاب نامعتبر.")
         logger.warning(f"Invalid confirmation choice: {choice} by user {update.effective_user.id}")
-        if 'selected_template' in context.user_data: del context.user_data['selected_template']
+        # پاک کردن اطلاعات موقت
+        if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+        if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
         if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
         if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
+
         return ConversationHandler.END
-
-
 async def handle_customizing_input(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """هندل کردن پاسخ کاربر در طول فرآیند شخصی‌سازی."""
-    user_input = update.message.text
-    selected_template = context.user_data.get('selected_template')
-    customization_progress = context.user_data.get('customization_progress', {})
-    current_step_key = context.user_data.get('current_customizing_step_key')
+    user_input = update.message.text # ورودی متنی کاربر
+    # --- اضافه شده: بازیابی اطلاعات از context.user_data ---
+    selected_template_info = context.user_data.get('selected_template_info')
+    selected_template_config = context.user_data.get('selected_template_config')
+    customization_progress = context.user_data.get('customization_progress', {}) # پاسخ های جمع آوری شده تا الان
+    current_step_key = context.user_data.get('current_customizing_step_key') # کلید مرحله ای که سوال آن را پرسیدیم
 
-    if not selected_template or not current_step_key or not selected_template.get('customization_steps'):
+    # بررسی وجود اطلاعات لازم برای ادامه فرآیند
+    if not selected_template_info or not selected_template_config or not current_step_key:
         await update.message.reply_text("خطا در فرآیند شخصی‌سازی. لطفاً دوباره شروع کنید (/start).")
         logger.error(f"Customizing state reached without necessary data for user {update.effective_user.id}")
         # پاک کردن اطلاعات موقت
-        if 'selected_template' in context.user_data: del context.user_data['selected_template']
+        if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+        if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
         if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
         if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
         return ConversationHandler.END
 
-    all_steps = selected_template['customization_steps']
-    current_step_index = next((i for i, step in enumerate(all_steps) if step['key'] == current_step_key), -1)
+    # --- گرفتن لیست تمام مراحل شخصی سازی از داده های پیکربندی YAML ---
+    all_steps = selected_template_config.get('customizable_items', [])
 
+    # پیدا کردن شاخص مرحله فعلی بر اساس کلید
+    # next() در اینجا اولین عنصری را پیدا می کند که شرط داخل آن درست باشد، enumerate هم شاخص (index) و هم مقدار (step) را می دهد
+    current_step_index = next((i for i, step in enumerate(all_steps) if step.get('key') == current_step_key), -1)
+
+    # اگر کلید مرحله فعلی در لیست مراحل پیدا نشد (خطا در منطق یا داده)
     if current_step_index == -1:
          await update.message.reply_text("خطا در شناسایی مرحله فعلی شخصی‌سازی. لطفاً دوباره شروع کنید (/start).")
-         logger.error(f"Current step key {current_step_key} not found in template steps for user {update.effective_user.id}")
+         logger.error(f"Current step key {current_step_key} not found in template steps from YAML for user {update.effective_user.id}")
          # پاک کردن اطلاعات موقت
-         if 'selected_template' in context.user_data: del context.user_data['selected_template']
+         if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+         if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
          if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
          if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
          return ConversationHandler.END
 
-    # ذخیره پاسخ کاربر برای مرحله فعلی
+    # --- ذخیره پاسخ کاربر برای مرحله فعلی ---
+    # کلید مرحله فعلی را از current_step_key می گیریم و ورودی کاربر را با آن کلید در دیکشنری ذخیره می کنیم
     customization_progress[current_step_key] = user_input
-    context.user_data['customization_progress'] = customization_progress
+    context.user_data['customization_progress'] = customization_progress # اطمینان از به روزرسانی در context
 
-    logger.info(f"User {update.effective_user.id} provided input for step {current_step_key}: {user_input[:50]}...")
+    logger.info(f"User {update.effective_user.id} provided input for step {current_step_key}: {user_input[:50]}...") # لاگ کردن ورودی کاربر (فقط ۵۰ کاراکتر اول برای خلاصه)
 
-    # بررسی آیا مرحله بعدی وجود دارد
+    # --- بررسی آیا مرحله بعدی وجود دارد ---
     next_step_index = current_step_index + 1
 
     if next_step_index < len(all_steps):
-        # مرحله بعدی وجود دارد، سوال بعدی را بپرسید
-        next_step = all_steps[next_step_index]
+        # --- مرحله بعدی وجود دارد، سوال بعدی را بپرسید ---
+        next_step = all_steps[next_step_index] # گرفتن اطلاعات مرحله بعدی از لیست کامل
+
+        # به روزرسانی کلید مرحله فعلی برای سوال بعدی
         context.user_data['current_customizing_step_key'] = next_step['key']
 
+        # ارسال سوال مرحله بعدی به کاربر
         await update.message.reply_text(
             f"**مرحله {next_step_index + 1} از {len(all_steps)}:**\n"
-            f"{next_step['prompt']}"
+            f"{next_step['prompt']}" # استفاده از prompt مرحله بعدی از داده YAML
         )
-        return CUSTOMIZING
+        return CUSTOMIZING # ماندن در State شخصی‌سازی
 
     else:
-        # تمام مراحل شخصی‌سازی به پایان رسید
+        # --- تمام مراحل شخصی‌سازی به پایان رسید ---
         await update.message.reply_text(
             "عالی! فرآیند شخصی‌سازی قالب به پایان رسید.\n"
             "اطلاعات وارد شده شما: \n" +
-            "\n".join([f"- {key}: {value[:50]}..." for key, value in customization_progress.items()]) # نمایش خلاصه تنظیمات
+            # نمایش خلاصه تنظیمات: برای هر مرحله، پرامپت را نمایش می دهیم و پاسخ کاربر را از customization_progress می گیریم
+            "\n".join([f"- {step.get('prompt', step.get('key', 'مرحله ناشناس'))}: {customization_progress.get(step.get('key'), 'پاسخ داده نشده')[:50]}..." for step in all_steps]) # نمایش خلاصه تنظیمات
              + "\n\nکد ربات شما در حال تولید است..."
         )
         logger.info(f"User {update.effective_user.id} completed customization. Data: {customization_progress}")
 
         # --- شروع فرآیند تولید و ارسال کد ---
-        await generate_and_send_code(update, context, selected_template, customization_progress)
+        # فراخوانی تابع تولید و ارسال کد با اطلاعات قالب و پاسخ های کاربر
+        # این تابع به selected_template_info (برای نام فایل قالب Jinja) و customization_progress (برای داده های Jinja) نیاز دارد
+        await generate_and_send_code(update, context, selected_template_info, customization_progress)
 
-        # پاک کردن اطلاعات شخصی‌سازی پس از اتمام و ارسال
-        if 'selected_template' in context.user_data: del context.user_data['selected_template']
+        # --- پاک کردن اطلاعات شخصی‌سازی پس از اتمام و ارسال کد ---
+        # این اطلاعات دیگر مورد نیاز نیستند
+        if 'selected_template_info' in context.user_data: del context.user_data['selected_template_info']
+        if 'selected_template_config' in context.user_data: del context.user_data['selected_template_config']
         if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
         if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
 
-        return ConversationHandler.END # پایان مکالمه
-
+        return ConversationHandler.END # پایان مکالمه شخصی‌سازی
 async def generate_and_send_code(update: Update, context: ContextTypes.DEFAULT_TYPE, template_info: dict, customization_data: dict):
     """فایل کد ربات را تولید کرده و برای کاربر ارسال می‌کند."""
     template_file_name = template_info.get('template_file')
 
     if not template_file_name:
-        await (update.message or update.callback_query.message).reply_text("خطا: مسیر فایل قالب مشخص نشده است.")
-        logger.error(f"Template file path missing for template {template_info.get('id', 'N/A')} for user {update.effective_user.id}")
+        # تعیین آبجکت پیام یا کوئری برای پاسخ دادن در صورت خطا
+        reply_obj = update.message or update.callback_query.message
+        await reply_obj.reply_text("خطا: مسیر فایل قالب کد مشخص نشده است.")
+        logger.error(f"Template code file path missing for template {template_info.get('id', 'N/A')} for user {update.effective_user.id}")
         return
 
     try:
@@ -299,23 +425,24 @@ async def generate_and_send_code(update: Update, context: ContextTypes.DEFAULT_T
 
         # رندر کردن قالب با داده‌های شخصی‌سازی کاربر
         # Jinja2 از دیکشنری customization_data استفاده می‌کند تا {{ key }} ها را جایگزین کند
+        # کلیدهای دیکشنری مستقیماً با نام Placeholders در فایل قالب مطابقت دارند (بر اساس طراحی ما)
         generated_code = template.render(customization_data)
 
         # ساخت یک فایل موقت برای ذخیره کد تولید شده
-        # suffix='.py' باعث می‌شود فایل با پسوند .py ساخته شود
-        # mode='w+' اجازه خواندن و نوشتن به ما می‌دهد
-        # delete=False به این معنی است که فایل بعد از بسته شدن حذف نمی‌شود (ما خودمان آن را حذف می‌کنیم)
         with tempfile.NamedTemporaryFile(mode='w+', suffix='.py', delete=False, encoding='utf-8') as tmp_file:
             tmp_file.write(generated_code)
-            tmp_file_path = tmp_file.name # مسیر فایل موقت را ذخیره می‌کنیم
+            tmp_file_path = tmp_file.name
+
+        # تعیین آبجکت پیام یا کوئری برای پاسخ دادن
+        reply_obj = update.message or update.callback_query.message
 
         # ارسال فایل موقت برای کاربر
         with open(tmp_file_path, 'rb') as file_to_send: # باز کردن فایل در حالت باینری برای ارسال
-             await (update.message or update.callback_query.message).reply_document(
+             await reply_obj.reply_document(
                 document=file_to_send,
-                filename=f"{template_info.get('id', 'custom_bot')}_code_{update.effective_user.id}.py", # نام فایل پیشنهادی
+                filename=f"{template_info.get('id', 'custom_bot')}_code.py", # نام فایل پیشنهادی
                 caption=(
-                    f"✅ فایل کد ربات '{template_info['name']}' شما آماده است!\n\n"
+                    f"✅ فایل کد ربات '{template_info.get('name', 'شخصی‌سازی‌شده')}' شما آماده است!\n\n"
                     "لطفاً این فایل را دانلود کنید.\n"
                     "داخل کد، عبارت `YOUR_BOT_TOKEN_HERE` را با توکن ربات **جدیدی** که از BotFather می‌گیرید، جایگزین کنید.\n"
                     "سپس فایل را در یک محیط پایتون (مثل PythonAnywhere یا سرور خودتان) اجرا کنید.\n"
@@ -326,10 +453,10 @@ async def generate_and_send_code(update: Update, context: ContextTypes.DEFAULT_T
         logger.info(f"Generated and sent code file {tmp_file_path} for user {update.effective_user.id}, template {template_info.get('id')}")
 
     except Exception as e:
-        await (update.message or update.callback_query.message).reply_text("خطا در تولید فایل کد. لطفاً دوباره تلاش کنید.")
+        reply_obj = update.message or update.callback_query.message
+        await reply_obj.reply_text("خطا در تولید فایل کد. لطفاً دوباره تلاش کنید.")
         logger.error(f"Error generating or sending code for user {update.effective_user.id}, template {template_info.get('id')}: {e}")
     finally:
-        # حذف فایل موقت پس از ارسال یا در صورت بروز خطا
         if 'tmp_file_path' in locals() and os.path.exists(tmp_file_path):
             os.remove(tmp_file_path)
             logger.info(f"Temporary file {tmp_file_path} removed.")
@@ -341,7 +468,6 @@ async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     if 'selected_template' in context.user_data: del context.user_data['selected_template']
     if 'customization_progress' in context.user_data: del context.user_data['customization_progress']
     if 'current_customizing_step_key' in context.user_data: del context.user_data['current_customizing_step_key']
-
 
     await update.message.reply_text(
         'فرآیند شخصی‌سازی لغو شد. برای شروع دوباره /start را بفرستید.'
@@ -377,4 +503,9 @@ def main() -> None:
     application.run_polling(poll_interval=3)
 
 if __name__ == "__main__":
+    # ایجاد پوشه‌های لازم اگر وجود ندارند (مفید برای تست محلی بدون داکر)
+    # os.makedirs('src/bot_templates', exist_ok=True)
+    # os.makedirs('src/templates_config', exist_ok=True) # این پوشه دیگر برای این رویکرد نیازی نیست
+
+
     main()
