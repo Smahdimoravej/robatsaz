@@ -1,276 +1,211 @@
-# main.py
-import config
-from telegram import Update
-from telegram.ext import (
-    ApplicationBuilder,
-    CommandHandler,
-    CallbackQueryHandler,
-    ConversationHandler,
-    MessageHandler,
-    filters,
-    ContextTypes,
-)
-from handlers import (
-    start,
-    # هندلرهای فروشندگان
-    seller_start_register,
-    seller_get_quantity,
-    seller_handle_custom_quantity,
-    seller_get_price,
-    seller_handle_custom_price,
-    seller_get_telegram,
-    seller_get_description,
-    seller_ask_telegram,
-    seller_ask_description,
-    seller_cancel,
-    SELLER_ASK_QUANTITY,
-    SELLER_ASK_PRICE,
-    SELLER_ASK_TELEGRAM,
-    SELLER_ASK_DESCRIPTION,
-    SELLER_HANDLE_CUSTOM_QUANTITY,
-    SELLER_HANDLE_CUSTOM_PRICE,
-    # هندلرهای خریداران
-    buyer_start_register,
-    buyer_get_quantity,
-    buyer_handle_custom_quantity,
-    buyer_get_price,
-    buyer_handle_custom_price,
-    buyer_get_telegram,
-    buyer_get_description,
-    buyer_ask_telegram,
-    buyer_ask_description,
-    buyer_cancel,
-    # stateهای خریداران
-    BUYER_ASK_QUANTITY,
-    BUYER_ASK_PRICE,
-    BUYER_ASK_TELEGRAM,
-    BUYER_ASK_DESCRIPTION,
-    BUYER_HANDLE_CUSTOM_QUANTITY,
-    BUYER_HANDLE_CUSTOM_PRICE,
-    # --- هندلرهای جدید برای مشاهده و ویرایش سوابق ---
-    view_edit_history_callback,
-    back_to_start_menu,
-    delete_request_callback,
-    start_edit_request,
-    edit_choose_field_callback,
-    edit_get_quantity,
-    edit_get_price,
-    edit_get_telegram,
-    edit_get_description,
-    ask_edit_confirmation,
-    edit_confirm_callback,
-    edit_cancel,
-    seller_skip_telegram,
-    buyer_skip_telegram,
-    # --- State های جدید برای مشاهده و ویرایش سوابق ---
-    VIEWING_HISTORY,
-    EDIT_CHOOSE_FIELD,
-    EDIT_GET_NEW_VALUE,  # این State ممکن است استفاده نشود اگر برای هر فیلد State جدا داریم
-    EDIT_GET_QUANTITY,
-    EDIT_GET_PRICE,
-    EDIT_GET_TELEGRAM,
-    EDIT_GET_DESCRIPTION,
-    EDIT_CONFIRM,
-)
-from database import init_db
 import os
 import logging
-import traceback
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ConversationHandler, ContextTypes
 
-logging.basicConfig(level=logging.DEBUG)
+
+    # هندلر دستور sta
+# توکن ربات اصلی خود را اینجا قرار دهید
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+# پیکربندی لاگینگ
+logging.basicConfig(
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    level=logging.INFO
+)
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
 logger = logging.getLogger(__name__)
 
+# تعریف حالت‌ها برای ConversationHandler
+CHOOSING_TEMPLATE = 1
+CONFIRMING_TEMPLATE = 2
+# CUSTOMIZING = 3 # حالت‌های بعدی برای فرآیند شخصی‌سازی
 
-# تابع مدیریت خطا
-async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Log the error and send a traceback to the developer."""
-    logger.error(msg="Exception while handling an update:", exc_info=context.error)
-    tb_list = traceback.format_exception(
-        None, context.error, context.error.__traceback__
+# تعریف لیست قالب‌های ربات‌های آماده شما
+# اضافه شدن فیلد 'username' برای لینک ربات نمایشی
+TEMPLATES = [
+    {
+        'id': 'faq_bot_template_v1',
+        'name': 'ربات سوالات متداول ساده',
+        'description': 'یک ربات ساده برای پاسخ به سوالات پرتکرار با چند دکمه آماده.',
+        'username': 'fklklklkl\\_bot' # (فاصله نبایدد اشته باشه و علامت \\برای جلوگیری از مارک داون است)نام کاربری ربات نمایشی این قالب
+    },
+    {
+        'id': 'shop_lite_template_v1',
+        'name': 'ربات فروشگاهی پایه',
+        'description': 'مناسب برای معرفی محصولات و دریافت سفارش ساده با منوها و دکمه‌های دسته‌بندی.',
+        'username': 'mahdimor01\\_bot' # (فاصله نبایدد اشته باشه و علامت \\برای جلوگیری از مارک داون است)نام کاربری ربات نمایشی این قالب
+    },
+    {
+        'id': 'shop_lite_template_v2',
+        'name': 'ربات منوی شخصی‌سازی‌پذیر',
+        'description': 'رباتی ساده با چند دکمه و پیام قابل تنظیم برای معرفی خود یا کسب‌وکار شما.',
+        'username': 'Tetris222222222222222222\\_bot' #(فاصله نبایدد اشته باشه و علامت \\برای جلوگیری از مارک داون است)نام کاربری ربات نمایشی این قالب
+    },
+    # می‌توانید هر تعداد قالب دیگر را اینجا اضافه کنید
+    # مطمئن شوید که برای هر قالب، یک ربات با نام کاربری واقعی به عنوان دمو اجرا کرده‌اید.
+]
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    """شروع فرآیند انتخاب قالب و نمایش لیست."""
+    keyboard = [
+        [
+            InlineKeyboardButton(template['name'], callback_data=f"select_{template['id']}") # استفاده از پیشوند برای callback_data
+        ] for template in TEMPLATES
+    ]
+
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
+    await update.message.reply_text(
+        'سلام! به ربات ساز خوش آمدید.\nلطفاً یکی از قالب‌های آماده زیر را انتخاب کنید تا جزئیات آن را ببینید:',
+        reply_markup=reply_markup
     )
-    tb_string = "".join(tb_list)
-    error_message = f"An error occurred! Here's the traceback:\n{tb_string}"
-    print(error_message)  # چاپ در کنسول برای دیباگ
-    # در صورت نیاز، می‌توانید این پیام را به یک گروه تلگرامی یا کاربر خاص ارسال کنید
-    # await context.bot.send_message(chat_id=YOUR_DEVELOPER_CHAT_ID, text=error_message)
 
+    return CHOOSING_TEMPLATE # رفتن به حالت انتخاب قالب
+
+async def select_template(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    """هندل کردن انتخاب اولیه قالب توسط کاربر و نمایش جزئیات."""
+    query = update.callback_query
+    await query.answer()
+
+    # استخراج شناسه قالب از callback_data (با حذف پیشوند "select_")
+    selected_template_id = query.data.replace("select_", "")
+    selected_template = next((tpl for tpl in TEMPLATES if tpl['id'] == selected_template_id), None)
+
+    if selected_template:
+        # ذخیره شناسه قالب انتخاب شده در context.user_data برای استفاده در مرحله بعدی
+        context.user_data['selected_template_id'] = selected_template_id
+
+        # ساخت دکمه‌های مرحله تایید/شروع شخصی‌سازی
+        confirmation_keyboard = [
+            [
+                InlineKeyboardButton("شروع شخصی‌سازی این قالب", callback_data="start_customize"),
+            ],
+            [
+                InlineKeyboardButton("انتخاب قالب دیگر", callback_data="choose_another"),
+            ]
+        ]
+        reply_markup = InlineKeyboardMarkup(confirmation_keyboard)
+
+        # ارسال پیام حاوی جزئیات قالب و دکمه‌های تایید
+        details_text = (
+            f"شما قالب '{selected_template['name']}' را انتخاب کرده‌اید.\n\n"
+            f"**توضیحات:**\n{selected_template['description']}\n\n"
+            f"**ربات نمایشی:**@{selected_template['username']}\n" # نمایش نام کاربری دمو
+            f"لینک دمو: t.me/{selected_template['username']}\n\n" # نمایش لینک مستقیم دمو
+            "آیا مایل به شخصی‌سازی این قالب هستید؟"
+        )
+
+        await query.edit_message_text(
+            text=details_text,
+            reply_markup=reply_markup,
+            parse_mode='Markdown'
+        )
+
+        logger.info(f"User {update.effective_user.id} viewing details for template: {selected_template_id}")
+
+        return CONFIRMING_TEMPLATE # رفتن به حالت تایید قالب
+
+    else:
+        # اگر شناسه قالب نامعتبر بود (نباید اتفاق بیفتد اگر دکمه‌ها درست ساخته شده باشند)
+        await query.edit_message_text("خطا در انتخاب قالب. لطفاً دوباره تلاش کنید.")
+        logger.warning(f"Invalid template selected callback_data: {query.data} by user {update.effective_user.id}")
+        return ConversationHandler.END # پایان مکالمه در صورت خطا
+
+async def handle_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    """هندل کردن تایید کاربر برای شروع شخصی‌سازی یا انتخاب مجدد."""
+    query = update.callback_query
+    await query.answer()
+
+    choice = query.data
+
+    if choice == "start_customize":
+        # کاربر تایید کرد، فرآیند شخصی‌سازی آغاز می‌شود
+        selected_template_id = context.user_data.get('selected_template_id')
+        if selected_template_id:
+            await query.edit_message_text("بسیار عالی! فرآیند شخصی‌سازی قالب آغاز می‌شود...")
+            logger.info(f"User {update.effective_user.id} starting customization for template: {selected_template_id}")
+
+            # --- اینجا باید منطق شروع فرآیند شخصی‌سازی را بر اساس selected_template_id اضافه کنید ---
+            # پاک کردن اطلاعات موقت از context.user_data
+            del context.user_data['selected_template_id']
+
+            # TODO: فرآیند گام به گام شخصی‌سازی (سوالات مربوط به متن‌ها، دکمه‌ها و...)
+            # TODO: ذخیره پاسخ‌ها در پایگاه داده
+            # TODO: مدیریت حالت‌های مختلف فرآیند شخصی‌سازی (مثلاً رفتن به حالت CUSTOMIZING)
+
+            # فعلاً ConversationHandler را پایان می‌دهیم تا شما ادامه را پیاده‌سازی کنید.
+            await query.message.reply_text("فرآیند شخصی‌سازی به زودی اینجا پیاده‌سازی خواهد شد. فعلاً مکالمه پایان یافت.")
+            return ConversationHandler.END # یا رفتن به حالت CUSTOMIZING
+
+        else:
+            # اگر شناسه قالب در context.user_data نبود (خطا)
+            await query.edit_message_text("خطا در شناسایی قالب انتخاب شده. لطفاً دوباره شروع کنید.")
+            logger.error(f"selected_template_id missing from context.user_data for user {update.effective_user.id}")
+            return ConversationHandler.END
+
+    elif choice == "choose_another":
+        # کاربر می‌خواهد قالب دیگری انتخاب کند
+        # پاک کردن اطلاعات موقت
+        if 'selected_template_id' in context.user_data:
+             del context.user_data['selected_template_id']
+
+        logger.info(f"User {update.effective_user.id} chose to select another template and re-displaying list.")
+
+        # ایجاد مجدد دکمه‌های لیست قالب‌ها (همانند تابع start)
+        keyboard = [
+            [
+                InlineKeyboardButton(template['name'], callback_data=f"select_{template['id']}")
+            ] for template in TEMPLATES
+        ]
+        reply_markup = InlineKeyboardMarkup(keyboard)
+
+        # ویرایش پیام فعلی برای نمایش مجدد لیست (به جای ارسال پیام جدید)
+        await query.edit_message_text(
+            text='لطفاً یکی از قالب‌های آماده زیر را انتخاب کنید تا جزئیات آن را ببینید:',
+            reply_markup=reply_markup
+        )
+
+        return CHOOSING_TEMPLATE # برگشت به حالت انتخاب قالب
+
+    else:
+        # انتخاب نامعتبر (نباید اتفاق بیفتد)
+        await query.edit_message_text("انتخاب نامعتبر.")
+        logger.warning(f"Invalid confirmation choice: {choice} by user {update.effective_user.id}")
+        return ConversationHandler.END
+
+async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    """کاربر فرآیند را با دستور /cancel لغو می‌کند."""
+    # پاک کردن اطلاعات موقت در صورت وجود
+    if 'selected_template_id' in context.user_data:
+         del context.user_data['selected_template_id']
+
+    await update.message.reply_text(
+        'فرآیند لغو شد. برای شروع دوباره /start را بفرستید.'
+    )
+    logger.info(f"User {update.effective_user.id} cancelled the conversation.")
+    return ConversationHandler.END
+
+def main() -> None:
+    """تابع اصلی برای راه‌اندازی ربات."""
+    application = Application.builder().token(TELEGRAM_BOT_TOKEN).build()
+
+    conv_handler = ConversationHandler(
+        entry_points=[CommandHandler("start", start)],
+
+        states={
+            CHOOSING_TEMPLATE: [CallbackQueryHandler(select_template, pattern='^select_')], # فقط CallbackQuery هایی که با 'select_' شروع می‌شوند را هندل می‌کند
+            CONFIRMING_TEMPLATE: [CallbackQueryHandler(handle_confirmation, pattern='^start_customize|^choose_another')], # هندل کردن CallbackQuery های تایید/لغو
+            # CUSTOMIZING: [...] # اینجا هندلرهای مربوط به گام‌های شخصی‌سازی اضافه می‌شوند
+        },
+
+        fallbacks=[CommandHandler("cancel", cancel)],
+    )
+
+    application.add_handler(conv_handler)
+
+    logger.info("Bot started polling...")
+    application.run_polling(poll_interval=3)
 
 if __name__ == "__main__":
-    logging.info("🚀 ربات در حال راه‌اندازی...")
-    init_db()
-    token = os.getenv("TELEGRAM_BOT_TOKEN")
-    app = ApplicationBuilder().token(token).build()
-
-    # هندلر دستور start
-    app.add_handler(CommandHandler("start", start))
-
-    # هندلر دکمه بازگشت به منوی اصلی
-    app.add_handler(CallbackQueryHandler(back_to_start_menu, pattern="^start_menu$"))
-
-    # هندلر مشاهده سوابق
-    app.add_handler(
-        CallbackQueryHandler(view_edit_history_callback, pattern="^view_edit_history$")
-    )
-
-    # هندلر حذف درخواست (فروش یا خرید)
-    app.add_handler(
-        CallbackQueryHandler(
-            delete_request_callback, pattern="^delete_(seller|buyer)_\\d+$"
-        )
-    )
-
-    # ConversationHandler برای مدیریت مراحل ثبت فروشنده
-    seller_conversation_handler = ConversationHandler(
-        entry_points=[
-            CallbackQueryHandler(
-                seller_start_register, pattern="^seller_start_register$"
-            ),
-        ],
-        states={
-            SELLER_ASK_QUANTITY: [
-                CallbackQueryHandler(seller_get_quantity, pattern="^quantity_\\d+$"),
-                CallbackQueryHandler(seller_get_quantity, pattern="custom_quantity"),
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_quantity
-                ),
-            ],
-            SELLER_HANDLE_CUSTOM_QUANTITY: [
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_quantity
-                )
-            ],
-            SELLER_ASK_PRICE: [
-                CallbackQueryHandler(seller_get_price, pattern="^price_\\d+$"),
-                CallbackQueryHandler(seller_get_price, pattern="^custom_price$"),
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_price
-                ),
-            ],
-            SELLER_HANDLE_CUSTOM_PRICE: [
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, seller_handle_custom_price
-                )
-            ],
-            SELLER_ASK_TELEGRAM: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, seller_get_telegram),
-                CallbackQueryHandler(
-                    seller_skip_telegram, pattern="^seller_skip_telegram$"
-                ),  # هندلر دکمه ندارم
-            ],
-            SELLER_ASK_DESCRIPTION: [
-                CallbackQueryHandler(
-                    seller_get_description, pattern="enter_description"
-                ),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, seller_get_description),
-            ],
-        },
-        fallbacks=[CommandHandler("seller_cancel", seller_cancel)],
-    )
-
-    # ConversationHandler برای مدیریت مراحل ثبت خریدار
-    buyer_conversation_handler = ConversationHandler(
-        entry_points=[
-            CallbackQueryHandler(
-                buyer_start_register, pattern="^buyer_start_register$"
-            ),
-        ],
-        states={
-            BUYER_ASK_QUANTITY: [
-                CallbackQueryHandler(
-                    buyer_get_quantity, pattern="^buyer_quantity_\\d+$"
-                ),
-                CallbackQueryHandler(
-                    buyer_get_quantity, pattern="buyer_custom_quantity"
-                ),
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_quantity
-                ),
-            ],
-            BUYER_HANDLE_CUSTOM_QUANTITY: [
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_quantity
-                )
-            ],
-            BUYER_ASK_PRICE: [
-                CallbackQueryHandler(buyer_get_price, pattern="^buyer_price_\\d+$"),
-                CallbackQueryHandler(buyer_get_price, pattern="buyer_custom_price"),
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_price
-                ),
-            ],
-            BUYER_HANDLE_CUSTOM_PRICE: [
-                MessageHandler(
-                    filters.TEXT & ~filters.COMMAND, buyer_handle_custom_price
-                )
-            ],
-            BUYER_ASK_TELEGRAM: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_get_telegram),
-                CallbackQueryHandler(
-                    buyer_skip_telegram, pattern="^buyer_skip_telegram$"
-                ),  # هندلر دکمه ندارم
-            ],
-            BUYER_ASK_DESCRIPTION: [
-                CallbackQueryHandler(
-                    buyer_get_description, pattern="buyer_enter_description"
-                ),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, buyer_get_description),
-            ],
-        },
-        fallbacks=[CommandHandler("buyer_cancel", buyer_cancel)],
-    )
-
-    # --- ConversationHandler برای مدیریت مراحل ویرایش سوابق ---
-    edit_conversation_handler = ConversationHandler(
-        entry_points=[
-            CallbackQueryHandler(
-                start_edit_request, pattern="^edit_(seller|buyer)_\\d+$"
-            ),
-        ],
-        states={
-            EDIT_CHOOSE_FIELD: [
-                CallbackQueryHandler(
-                    edit_choose_field_callback,
-                    pattern="^edit_field_(quantity|price|telegram|description)$",
-                ),
-                CallbackQueryHandler(
-                    edit_cancel, pattern="^edit_cancel$"
-                ),  # اجازه لغو از این مرحله
-            ],
-            EDIT_GET_QUANTITY: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_quantity),
-            ],
-            EDIT_GET_PRICE: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_price),
-            ],
-            EDIT_GET_TELEGRAM: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_telegram),
-            ],
-            EDIT_GET_DESCRIPTION: [
-                MessageHandler(filters.TEXT & ~filters.COMMAND, edit_get_description),
-            ],
-            EDIT_CONFIRM: [
-                CallbackQueryHandler(
-                    edit_confirm_callback, pattern="^edit_confirm_save$"
-                ),
-                CallbackQueryHandler(
-                    edit_confirm_callback, pattern="^edit_another_field$"
-                ),
-                CallbackQueryHandler(
-                    edit_confirm_callback, pattern="^edit_cancel$"
-                ),  # اجازه لغو از مرحله تایید
-            ],
-        },
-        fallbacks=[
-            CommandHandler("cancel_edit", edit_cancel),  # دستور لغو جایگزین
-            CallbackQueryHandler(
-                edit_cancel, pattern="^edit_cancel$"
-            ),  # هندلر لغو با دکمه در هر استیت
-        ],
-    )
-
-    app.add_handler(seller_conversation_handler)
-    app.add_handler(buyer_conversation_handler)
-    app.add_handler(edit_conversation_handler)  # اضافه کردن هندلر ویرایش
-    app.add_error_handler(error_handler)
-    app.run_polling()
-    logging.info("🛑 ربات متوقف شد.")
+    main()
