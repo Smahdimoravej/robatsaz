@@ -29,12 +29,12 @@ CUSTOMIZING = 3
 # فیلد 'customization_steps' دوباره به اینجا برگشته است.
 TEMPLATES = [
     {
-        'id': 'faq_bot_template_v1',
+        'id': 'noskhe_tahvili_with_start_and_button_to_charmchi',
         'name': 'ربات سوالات متداول ساده',
         'description': 'یک ربات ساده برای پاسخ به سوالات پرتکرار با چند دکمه آماده.',
         'username': 'fklklklkl\\_bot',
-        'template_file': 'faq_bot_template_v1.py.jinja', # مسیر فایل قالب کد Jinja2 در پوشه bot_templates
-        'config_file': 'templates_config/faq_bot_template_v1.yaml', # <--- مسیر فایل کانفیگ YAML
+        'template_file': 'main.py.jinja', # مسیر فایل قالب کد Jinja2 در پوشه bot_templates
+        'config_file': 'templates_config/noskhe_tahvili_with_start_and_button_to_charmchi_main.yaml', # <--- مسیر فایل کانفیگ YAML
     },
     {
         'id': 'shop_lite_template_v1',
