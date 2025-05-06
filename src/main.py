@@ -2,10 +2,11 @@ import yaml
 import os
 import logging
 import tempfile
-import zipfile # نیاز به این ماژول برای ایجاد فایل ZIP
+import zipfile
+import html # Import the html module for escaping
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ConversationHandler, MessageHandler, filters, ContextTypes
-from jinja2 import Environment, FileSystemLoader # برای تولید قالب Jinja
+from jinja2 import Environment, FileSystemLoader
 
 # --- پیکربندی لاگینگ ---
 logging.basicConfig(
@@ -208,14 +209,46 @@ async def select_template(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     context.user_data['current_customization_index'] = 0 # شروع از اولین آیتم شخصی‌سازی
     context.user_data['user_inputs'] = {} # دیکشنری برای ذخیره ورودی‌های کاربر برای شخصی‌سازی
 
+    # --- اضافه کردن: بارگذاری فایل تنظیمات YAML اصلی اینجا و ذخیره مقادیر پیش‌فرض ---
+    config_file_relative_path = selected_template.get('config_file')
+    if not config_file_relative_path:
+         logger.error(f"مسیر فایل پیکربندی برای قالب '{template_id}' ناقص است در select_template.")
+         await query.edit_message_text("مشکلی در اطلاعات قالب وجود دارد. لطفاً با توسعه‌دهنده تماس بگیرید.")
+         context.user_data.clear()
+         return CHOOSING_TEMPLATE # یا پایان مکالمه ConversationHandler.END
+
+    config_filepath_abs = os.path.join(CONFIG_BASE_DIR, config_file_relative_path) # مسیر کامل فایل تنظیمات
+    try:
+        with open(config_filepath_abs, 'r', encoding='utf-8') as cf:
+            # بارگذاری تمام داده‌های YAML برای دسترسی به مقادیر پیش‌فرض
+            full_config_data = yaml.safe_load(cf) or {}
+            # اطمینان از اینکه داده‌های بارگذاری شده دیکشنری هستند.
+            if not isinstance(full_config_data, dict):
+                 logger.error(f"فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' از نوع دیکشنری نیست در select_template.")
+                 await query.edit_message_text("مشکلی در فایل پیکربندی قالب وجود دارد. لطفاً با توسعه‌دهنده تماس بگیرید.")
+                 context.user_data.clear()
+                 return CHOOSING_TEMPLATE
+
+            # ذخیره مقادیر پیش‌فرض (به جز customizable_items) در user_data
+            context.user_data['default_config_values'] = {
+                key: value for key, value in full_config_data.items()
+                if key != 'customizable_items' # customizable_items خود یک لیست مراحل است، نه یک مقدار پیش‌فرض
+            }
+            logger.info(f"بارگذاری شد مقادیر پیش‌فرض تنظیمات برای قالب '{template_id}'. کلیدها: {list(context.user_data['default_config_values'].keys())}")
+
+    except Exception as e:
+        logger.error(f"❌ خطا در بارگذاری فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' در select_template: {e}")
+        await query.edit_message_text("خطا در بارگذاری فایل پیکربندی قالب. لطفاً با توسعه‌دهنده تماس بگیرید.")
+        context.user_data.clear()
+        return CHOOSING_TEMPLATE # یا پایان مکالمه ConversationHandler.END
+
+
     # نمایش توضیحات قالب و درخواست تأیید برای شروع شخصی‌سازی
+    # استفاده از توضیحات موجود در دیکشنری قالب
     description = selected_template.get('description', 'بدون توضیحات')
-    # *** تغییر: اضافه کردن نام کاربری ربات به پیام تأیید ***
-    bot_username = selected_template.get('username', 'نام کاربری نامشخص') # Get username from template data
     confirmation_text = (
         f"شما قالب '{selected_template['name']}' را انتخاب کردید.\n"
-        f"توضیحات: {description}\n"
-        f"نام کاربری ربات تست: @{bot_username}\n\n" # Include the username here
+        f"توضیحات: {description}\n\n"
         "آیا مایل به شخصی‌سازی این قالب هستید؟"
     )
 
@@ -241,17 +274,13 @@ async def handle_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE
 
     if query.data == "start_customize":
         selected_template = context.user_data.get('selected_template')
-        # بررسی وجود customizable_items در اطلاعات قالب بارگذاری شده
         customization_steps = selected_template.get('customization_steps')
-
-        if not selected_template or not customization_steps:
-            # ویرایش پیام قبلی برای نمایش خطا
-            await query.edit_message_text("این قالب قابل شخصی‌سازی نیست یا مشکلی در بارگذاری اطلاعات شخصی‌سازی آن وجود دارد. لطفاً قالب دیگری انتخاب کنید.")
-            # پاک کردن داده‌های کاربر مربوط به انتخاب فعلی و برگشت به شروع
-            context.user_data.clear()
-            # فراخوانی start برای نمایش لیست قالب‌ها (start با context.bot.send_message اصلاح شده است)
-            return await start(update, context) # برگشت به نمایش لیست قالب‌ها (ارسال پیام جدید)
-
+        # بررسی اینکه اطلاعات قالب و customizable_items وجود دارند و مقادیر پیش‌فرض بارگذاری شده‌اند.
+        if not selected_template or not customization_steps or 'default_config_values' not in context.user_data:
+             logger.error("اطلاعات قالب، customizable_items یا default_config_values در start_customize پیدا نشد.")
+             await query.edit_message_text("مشکلی در بارگذاری اطلاعات شخصی‌سازی قالب وجود دارد. لطفاً قالب دیگری انتخاب کنید.")
+             context.user_data.clear()
+             return await start(update, context) # برگشت به نمایش لیست قالب‌ها
 
         # شروع فرآیند شخصی‌سازی
         # ویرایش پیام تأیید برای نشان دادن شروع شخصی‌سازی
@@ -259,12 +288,9 @@ async def handle_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE
         return await ask_for_customization_input(update, context) # رفتن به تابع درخواست ورودی
 
     elif query.data == "choose_another":
-        # اگر کاربر خواستار انتخاب قالب دیگر بود، داده‌های مربوط به انتخاب قبلی را پاک کرده و به شروع برگرد.
         context.user_data.clear() # پاک کردن داده‌های کاربر مربوط به انتخاب قبلی
-
         # ویرایش پیام تأیید برای نشان دادن در حال بارگذاری بودن لیست قالب‌ها
         await query.edit_message_text("در حال بارگذاری لیست قالب‌ها...") # پاک کردن پیام قبلی
-
         # فراخوانی start handler برای نمایش لیست قالب‌ها (start با context.bot.send_message اصلاح شده است)
         return await start(update, context) # فراخوانی مجدد start برای نمایش لیست (ارسال پیام جدید)
 
@@ -274,63 +300,201 @@ async def ask_for_customization_input(update: Update, context: ContextTypes.DEFA
     selected_template = context.user_data.get('selected_template')
     current_index = context.user_data.get('current_customization_index', 0)
     customization_steps = selected_template.get('customization_steps', [])
+    default_config_values = context.user_data.get('default_config_values', {}) # گرفتن مقادیر پیش‌فرض از user_data
 
     # بررسی اینکه آیا هنوز مرحله شخصی‌سازی باقی مانده است.
     if current_index < len(customization_steps):
         current_step = customization_steps[current_index]
         # استفاده از 'prompt' از دیکشنری customizable_item یا متن پیش‌فرض
         original_prompt_text = current_step.get('prompt', f"لطفا برای مورد '{current_step.get('key', 'نامشخص')}' مقداری وارد کنید:")
-        key_name = current_step.get('key', 'نامشخص') # برای استفاده در لاگ یا پیام‌های داخلی
+        key = current_step.get('key') # کلید مربوط به این مرحله شخصی‌سازی
+        if not key:
+             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
+             await context.bot.send_message(chat_id=update.effective_chat.id, text="مشکلی در اطلاعات شخصی‌سازی قالب وجود دارد. لطفاً از نو شروع کنید.")
+             context.user_data.clear()
+             return ConversationHandler.END
 
-        # --- تغییر: اضافه کردن شماره مرحله فعلی و کل مراحل به ابتدای پیام ---
+
+        # --- تغییر: اضافه کردن شماره مرحله فعلی، تعداد کل مراحل، و مقدار پیش‌فرض به پیام پرامپت و افزودن دکمه نادیده گرفتن ---
         current_step_number = current_index + 1
         total_steps = len(customization_steps)
-        # ساخت متن جدید پرامپت شامل شماره مرحله
-        formatted_prompt = f"مرحله {current_step_number} از {total_steps}: {original_prompt_text}"
+
+        # گرفتن مقدار پیش‌فرض برای این کلید از default_config_values
+        default_value = default_config_values.get(key, "[مقدار پیش‌فرض یافت نشد]")
+        # نمایش مقدار پیش‌فرض به صورت خوانا
+        default_value_display = default_value if isinstance(default_value, (str, int, float, bool)) else str(default_value) # نمایش انواع ساده
+        # کوتاه کردن رشته‌های بلند برای نمایش در پرامپت
+        if isinstance(default_value_display, str) and len(default_value_display) > 50:
+             default_value_display = default_value_display[:47] + '...'
+
+        # ساخت متن جدید پرامپت شامل شماره مرحله و مقدار پیش‌فرض با استفاده از HTML برای قالب‌بندی
+        formatted_prompt_lines = [
+            f"<b>مرحله {current_step_number} از {total_steps}:</b>", # مرحله را بولد می‌کنیم
+            html.escape(original_prompt_text), # متن پرامپت اصلی را برای HTML Escape می‌کنیم
+            f"مقدار پیش‌فرض: <code>{html.escape(default_value_display)}</code>", # نمایش مقدار پیش‌فرض در کد بلاک و Escape برای HTML
+        ]
+        # اضافه کردن دستورالعمل برای نادیده گرفتن
+        formatted_prompt_lines.append("برای استفاده از مقدار پیش‌فرض، روی دکمه 'نادیده گرفتن این مرحله' کلیک کنید.")
+
+        formatted_prompt = "\n".join(formatted_prompt_lines) # استفاده از \n برای خط جدید در متن پیام تلگرام
+
+        # دکمه Inline برای نادیده گرفتن مرحله
+        keyboard = [
+            # --- اصلاح: استفاده از current_index در callback_data به جای key کامل برای جلوگیری از Button_data_invalid ---
+            [InlineKeyboardButton("نادیده گرفتن این مرحله", callback_data=f"skip_step_{current_index}")], # استفاده از اندیس مرحله در callback data
+            # می‌توانید دکمه‌های دیگری مثل Cancel هم اضافه کنید.
+        ]
+        reply_markup = InlineKeyboardMarkup(keyboard)
         # --- پایان تغییر ---
 
-        logger.info(f"Requesting input for key '{key_name}' (Step {current_step_number}/{total_steps})")
+        logger.info(f"Requesting input for key '{key}' (Step {current_step_number}/{total_steps}). Default: '{default_value_display}'")
 
-        # ارسال Prompt به کاربر
-        await context.bot.send_message(chat_id=update.effective_chat.id, text=formatted_prompt) # استفاده از متن پرامپت فرمت شده
+        # ارسال پیام پرامپت با دکمه نادیده گرفتن و parse_mode=HTML
+        await context.bot.send_message(
+            chat_id=update.effective_chat.id,
+            text=formatted_prompt,
+            reply_markup=reply_markup,
+            parse_mode='HTML' # استفاده از HTML parse mode
+        )
 
-        return CUSTOMIZING # ماندن در حالت CUSTOMIZING برای دریافت ورودی بعدی
+        return CUSTOMIZING # ماندن در حالت CUSTOMIZING برای دریافت ورودی متنی یا Callback Query
+
+
     else:
-        # تمام مراحل شخصی‌سازی انجام شده‌اند، به مرحله تولید و ارسال قالب برویم.
+        # تمام مراحل شخصی‌سازی انجام شده‌اند
         logger.info("All customization steps completed. Proceeding to template generation.")
-        # پیام به کاربر که فرآیند تمام شده و در حال تولید هستیم
         await context.bot.send_message(chat_id=update.effective_chat.id, text="✅ فرآیند شخصی‌سازی به پایان رسید. در حال تولید اسکریپت شما...")
         return await generate_and_send_template(update, context) # رفتن به تابع تولید خروجی
-    
+
+
+# --- تابع جدید برای مدیریت کلیک روی دکمه نادیده گرفتن مرحله شخصی‌سازی ---
+async def handle_skip_customization(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    """مدیریت کلیک کاربر روی دکمه 'نادیده گرفتن این مرحله' در حین شخصی‌سازی."""
+    query = update.callback_query
+    # ارسال پاسخ به Callback Query برای برداشتن حالت بارگذاری از روی دکمه
+    await query.answer("مرحله نادیده گرفته شد. استفاده از مقدار پیش‌فرض.")
+
+    # --- اصلاح: استخراج اندیس از callback data (فرمت: skip_step_index) ---
+    callback_data_parts = query.data.split('_')
+    # بررسی فرمت callback data (باید شامل 'skip', 'step', و اندیس باشد)
+    if len(callback_data_parts) != 3 or callback_data_parts[0] != 'skip' or callback_data_parts[1] != 'step':
+        logger.error(f"callback data نامعتبر برای نادیده گرفتن مرحله: {query.data}")
+        # استفاده از HTML برای پیام خطا
+        await query.edit_message_text("<b>خطا در پردازش درخواست نادیده گرفتن.</b> لطفاً از نو شروع کنید.", parse_mode='HTML') # ویرایش پیام
+        context.user_data.clear()
+        return ConversationHandler.END # پایان مکالمه
+
+    try:
+        # استخراج اندیس و تبدیل آن به عدد صحیح
+        skipped_index = int(callback_data_parts[2])
+    except ValueError:
+        # اگر بخش آخر callback data عدد نبود.
+        logger.error(f"اندیس مرحله نامعتبر در callback data: {query.data}")
+        await query.edit_message_text("<b>خطا در پردازش درخواست نادیده گرفتن (اندیس نامعتبر).</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
+        context.user_data.clear()
+        return ConversationHandler.END
+    # --- پایان اصلاح ---
+
+
+    selected_template = context.user_data.get('selected_template')
+    current_index = context.user_data.get('current_customization_index', 0)
+    customization_steps = selected_template.get('customization_steps', [])
+    default_config_values = context.user_data.get('default_config_values', {}) # گرفتن مقادیر پیش‌فرض
+
+    # --- اصلاح: بررسی اینکه اندیس موجود در callback data با اندیس مرحله فعلی در user_data مطابقت دارد ---
+    # این بررسی ایمنی است تا مطمئن شویم کاربر روی دکمه مرحله درست کلیک کرده است.
+    if current_index < len(customization_steps) and skipped_index == current_index:
+        # گرفتن اطلاعات مرحله فعلی با استفاده از اندیس معتبر
+        current_step = customization_steps[current_index]
+        key = current_step.get('key') # گرفتن کلید مربوط به این مرحله
+
+        if not key:
+             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی با اندیس {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
+             await query.edit_message_text("<b>خطا در اطلاعات شخصی‌سازی قالب.</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
+             context.user_data.clear()
+             return ConversationHandler.END
+
+        # گرفتن مقدار پیش‌فرض برای کلید مرحله نادیده گرفته شده
+        default_value = default_config_values.get(key, "[مقدار پیش‌فرض یافت نشد]")
+
+        # ذخیره مقدار پیش‌فرض به عنوان ورودی کاربر برای این مرحله
+        context.user_data['user_inputs'][key] = default_value # استفاده از کلید به‌دست‌آمده از مرحله
+        logger.info(f"ورودی برای کلید '{key}' (مرحله {current_index + 1}) نادیده گرفته شد. مقدار پیش‌فرض ذخیره شد: '{default_value}'")
+
+        # رفتن به مرحله بعدی شخصی‌سازی (افزایش اندیس)
+        context.user_data['current_customization_index'] = current_index + 1
+
+        # ویرایش پیام پرامپت قبلی (که دکمه نادیده گرفتن روی آن بود)
+        original_prompt_text = current_step.get('prompt', f"لطفا برای مورد '{key}' مقداری وارد کنید:") # استفاده از کلید به‌دست‌آمده
+        default_value_display = default_value if isinstance(default_value, (str, int, float, bool)) else str(default_value)
+        if isinstance(default_value_display, str) and len(default_value_display) > 50:
+             default_value_display = default_value_display[:47] + '...'
+
+        # ساخت متن ویرایش شده با استفاده از HTML و خطوط جدید (\n\n)
+        edited_message_text_fixed = f"<b>مرحله {current_index + 1} از {len(customization_steps)}:</b> {html.escape(original_prompt_text)}\n\n<b>نادیده گرفته شد. استفاده از مقدار پیش‌فرض:</b> <code>{html.escape(default_value_display)}</code>"
+
+        try:
+            # تلاش برای ویرایش پیام با parse_mode=HTML. اگر موفق نشد، پیام جدید ارسال کن.
+            # استفاده از \n\n برای خط جدید در HTML به جای <br/> که پشتیبانی نمی‌شود.
+            await query.edit_message_text(text=edited_message_text_fixed, parse_mode='HTML') # استفاده از HTML parse mode
+
+        except Exception as e:
+             logger.error(f"خطا در ویرایش پیام پس از نادیده گرفتن مرحله شخصی‌سازی (HTML): {e}")
+             # در صورت شکست در ویرایش، پیام جدیدی با متن نادیده گرفتن ارسال کن.
+             # استفاده از \n\n برای خط جدید در HTML به جای <br/> در پیام جدید.
+             new_message_text_fixed = f"<b>مرحله {current_index + 1} از {len(customization_steps)}:</b> {html.escape(original_prompt_text)}\n\n<b>نادیده گرفته شد. استفاده از مقدار پیش‌فرض:</b> <code>{html.escape(default_value_display)}</code>"
+             await context.bot.send_message(chat_id=update.effective_chat.id, text=new_message_text_fixed, parse_mode='HTML')
+
+
+        # ادامه به مرحله بعدی (یا رفتن به تولید) - این فراخوانی از اندیس جدید استفاده خواهد کرد
+        return await ask_for_customization_input(update, context)
+
+    else:
+        # اگر اندیس موجود در callback data با اندیس فعلی در user_data مطابقت نداشت.
+        logger.error(f"عدم تطابق در نادیده گرفتن مرحله: مرحله فعلی user_data= {current_index}, اندیس callback='{skipped_index}'. Customization steps length: {len(customization_steps)}")
+        await query.edit_message_text("<b>خطا در پردازش مرحله نادیده گرفتن.</b> لطفاً از نو شروع کنید.", parse_mode='HTML') # استفاده از HTML
+        context.user_data.clear()
+        return ConversationHandler.END
+
+
 async def handle_customizing_input(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """ذخیره ورودی کاربر برای مرحله فعلی شخصی‌سازی و درخواست ورودی برای مرحله بعدی."""
     user_input = update.message.text # دریافت متن ورودی کاربر
     selected_template = context.user_data.get('selected_template')
     current_index = context.user_data.get('current_customization_index', 0)
     customization_steps = selected_template.get('customization_steps', [])
+    # default_config_values از user_data در اینجا نیاز نیست، چون ورودی کاربر مستقیماً ذخیره می‌شود.
 
-    # بررسی اینکه آیا هنوز در یک مرحله شخصی‌سازی معتبر هستیم.
+
     if current_index < len(customization_steps):
         current_step = customization_steps[current_index]
-        key = current_step.get('key') # کلید مربوط به این مرحله شخصی‌سازی
+        key = current_step.get('key')
 
         if key:
-            # ذخیره ورودی کاربر با استفاده از کلید
-            context.user_data['user_inputs'][key] = user_input
-            logger.info(f"Input received for key '{key}': '{user_input}'")
+            context.user_data['user_inputs'][key] = user_input # ذخیره ورودی کاربر
+            logger.info(f"ورودی دریافت شد برای کلید '{key}': '{user_input}'")
 
-            # رفتن به مرحله بعدی شخصی‌سازی
-            context.user_data['current_customization_index'] = current_index + 1
+            # --- تغییر: ارسال پیام تأیید با استفاده از HTML و Escape کردن ورودی کاربر ---
+            # Escape کردن ورودی کاربر برای HTML برای جلوگیری از خطاهای تجزیه
+            user_input_escaped_html = html.escape(user_input)
+
+            # پیام تأیید برای ورودی دریافت شده با استفاده از HTML
+            await context.bot.send_message(
+                chat_id=update.effective_chat.id,
+                text=f"✅ ورودی شما برای '{html.escape(key)}' ثبت شد: <code>{user_input_escaped_html}</code>", # Escape key و ورودی کاربر و استفاده از کد بلاک HTML
+                parse_mode='HTML' # استفاده از HTML parse mode
+            )
+
+            context.user_data['current_customization_index'] = current_index + 1 # رفتن به مرحله بعدی
 
             # درخواست ورودی برای مرحله بعدی (یا رفتن به تولید اگر تمام شده باشد)
             return await ask_for_customization_input(update, context)
 
         else:
-             # این حالت نباید رخ دهد اگر فایل YAML درست باشد، اما برای ایمنی.
-             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب '{selected_template.get('id', 'نامشخص')}' پیدا نشد.")
+             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
              await update.message.reply_text("مشکلی در اطلاعات شخصی‌سازی این مرحله وجود دارد. لطفاً از نو شروع کنید.")
-             context.user_data.clear() # پاک کردن داده‌های کاربر
-             return ConversationHandler.END # پایان مکالمه
+             context.user_data.clear()
+             return ConversationHandler.END
 
     else:
         # این حالت نباید رخ دهد اگر منطق ask_for_customization_input درست باشد.
@@ -363,6 +527,9 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
          return ConversationHandler.END
 
     # --- بارگذاری فایل تنظیمات YAML نهایی (اصلی) برای گرفتن تمام جفت‌های کلید-مقدار ---
+    # مقادیر پیش‌فرض قبلاً در select_template بارگذاری شده‌اند، اما برای اطمینان و دسترسی به همه چیز، دوباره بارگذاری می‌کنیم.
+    # یا می‌توانستیم default_config_values را استفاده کنیم و customizable_items را جداگانه می‌گرفتیم.
+    # بارگذاری مجدد ساده‌تر است و تضمین می‌کند که همیشه آخرین وضعیت YAML را داریم.
     config_filepath_abs = os.path.join(CONFIG_BASE_DIR, config_file_relative_path) # مسیر مطلق فایل تنظیمات
     final_config_data = {}
     try:
@@ -387,10 +554,9 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
     # بازنویسی مقادیر با ورودی‌های کاربر در جایی که موجود هستند
     for key, user_value in user_inputs.items():
         # فقط در صورتی بازنویسی کن که کلید در دیکشنری مبنای final_template_vars وجود داشته باشد.
-        if key in final_template_vars:
-             final_template_vars[key] = user_value
-        # else: اگر کلید ورودی کاربر در YAML اصلی نبود، می‌توانید هشدار دهید یا آن را اضافه کنید.
-        # فعلاً فقط بازنویسی می‌کنیم اگر کلید موجود باشد.
+        # یا اگر کلید جدیدی توسط customizable_items معرفی شده و کاربر برای آن ورودی داده است.
+        # بیایید صرفاً ورودی‌های کاربر را اضافه/بازنویسی کنیم.
+        final_template_vars[key] = user_value
 
 
     # --- پیدا کردن پوشه منبع اصلی برای این قالب ---
@@ -450,7 +616,7 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
                                     jinja_template_relative_path_for_loader = os.path.relpath(jinja_filepath_abs, JINJA_TEMPLATES_BASE_DIR)
                                     template = jinja_env.get_template(jinja_template_relative_path_for_loader) # استفاده از محیط Jinja2 سراسری
 
-                                    # رندر کردن قالب با متغیرهای ترکیبی (مقادیر YAML اصلی + ورودی‌های کاربر)
+                                    # رندر کردن قالب با متغیرهای ترکیبی (مقادیر YAML اصلی + ورودی کاربر)
                                     file_content = template.render(final_template_vars)
                                     logger.debug(f"رندر شد Jinja برای {os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}")
 
@@ -551,7 +717,12 @@ def main() -> None:
         states={
             CHOOSING_TEMPLATE: [CallbackQueryHandler(select_template, pattern='^select_')], # حالت انتخاب قالب
             CONFIRMING_TEMPLATE: [CallbackQueryHandler(handle_confirmation, pattern='^start_customize|^choose_another')], # حالت تأیید شروع شخصی‌سازی
-            CUSTOMIZING: [MessageHandler(filters.TEXT & ~filters.COMMAND, handle_customizing_input)], # حالت دریافت ورودی‌های شخصی‌سازی (فقط متن و نه دستورات)
+            CUSTOMIZING: [
+                # Handler برای ورودی متنی از کاربر
+                MessageHandler(filters.TEXT & ~filters.COMMAND, handle_customizing_input),
+                # Handler جدید برای کلیک روی دکمه نادیده گرفتن مرحله
+                CallbackQueryHandler(handle_skip_customization, pattern='^skip_step_') # *** اصلاح: pattern به ^skip_step_ تغییر یافت ***
+            ],
         },
 
         fallbacks=[CommandHandler("cancel", cancel)], # حالت‌های بازگشتی: دستور /cancel
