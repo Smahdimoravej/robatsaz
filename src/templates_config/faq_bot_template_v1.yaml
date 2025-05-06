@@ -1,8 +1,0 @@
-# Configuration for FAQ Bot Template v1
-
-# اختیاری: این اطلاعات می توانند در YAML هم باشند یا فقط در لیست TEMPLATES در main.py
-# template_id: faq_bot_template_v1
-# template_name: ربات سوالات متداول ساده
-
-# لیست آیتم هایی که کاربر می تواند شخصی سازی کند
-customizable_items: []

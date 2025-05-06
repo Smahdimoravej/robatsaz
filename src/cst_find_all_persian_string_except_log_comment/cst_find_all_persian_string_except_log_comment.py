@@ -6,25 +6,23 @@ import libcst as cst
 import sys
 from typing import List, Tuple, Dict, Set
 from collections import defaultdict
-import yaml
-
+import yaml # برای خواندن و نوشتن YAML
 from libcst.metadata import MetadataWrapper, ParentNodeProvider, PositionProvider
-
+# --- تنظیمات اشکال‌زدایی ---
 DEBUG_VISITOR = False
-
 
 def debug_print(*args, **kwargs):
     if DEBUG_VISITOR:
         print("DEBUG:", *args, file=sys.stderr, **kwargs)
 
-
+# --- ثابت‌ها ---
 MAX_KEY_LENGTH = 50
-
 PERSIAN_CHARS_REGEX = re.compile(
     r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+"
 )
 
-
+# --- توابع کمکی برای استانداردسازی و تولید کلید ---
+# این توابع همانند کد اصلی شما هستند.
 def standardize_for_keying(text: str) -> str:
     # Reused for key generation and final YAML value based on literal parts
     standardized_text = re.sub(r"\s+", " ", text).strip()
@@ -32,85 +30,21 @@ def standardize_for_keying(text: str) -> str:
     standardized_text = standardized_text.rstrip(chars_to_strip_from_end)
     return standardized_text
 
-
 def transliterate_persian_to_latin(text: str) -> str:
+    # این تابع همانند کد اصلی شما است.
+    # ... (کد کامل تابع transliterate_persian_to_latin از فایل شما) ...
     mapping = {
-        "ا": "a",
-        "ب": "b",
-        "پ": "p",
-        "ت": "t",
-        "ث": "s",
-        "ج": "j",
-        "چ": "ch",
-        "ح": "h",
-        "خ": "kh",
-        "د": "d",
-        "ذ": "z",
-        "ر": "r",
-        "ز": "z",
-        "ژ": "zh",
-        "س": "s",
-        "ش": "sh",
-        "ص": "s",
-        "ض": "z",
-        "ط": "t",
-        "ظ": "z",
-        "ع": "a",
-        "غ": "gh",
-        "ف": "f",
-        "ق": "gh",
-        "ک": "k",
-        "گ": "g",
-        "ل": "l",
-        "م": "m",
-        "ن": "n",
-        "و": "o",
-        "ه": "h",
-        "ی": "y",
-        "آ": "aa",
-        "ئ": "ye",
-        "أ": "a",
-        "ؤ": "o",
-        "ۀ": "h",
-        "ء": "",
-        "َ": "a",
-        "ُ": "o",
-        "ِ": "e",
-        "ّ": "",
-        "ْ": "",
-        "ً": "an",
-        "ٌ": "on",
-        "ٍ": "en",
-        "\u200c": "",
-        ".": "_",
-        ",": "_",
-        "?": "_",
-        "!": "_",
-        ":": "_",
-        ";": "_",
-        "(": "_",
-        ")": "_",
-        "[": "_",
-        "]": "_",
-        "{": "_",
-        "}": "_",
-        "-": "_",
-        "+": "_",
-        "=": "_",
-        "*": "_",
-        "/": "_",
-        "\\": "_",
-        " ": "_",
-        "0": "0",
-        "1": "1",
-        "2": "2",
-        "3": "3",
-        "4": "4",
-        "5": "5",
-        "6": "6",
-        "7": "7",
-        "8": "8",
-        "9": "9",
+        "ا": "a", "ب": "b", "پ": "p", "ت": "t", "ث": "s", "ج": "j", "چ": "ch",
+        "ح": "h", "خ": "kh", "د": "d", "ذ": "z", "ر": "r", "ز": "z", "ژ": "zh",
+        "س": "s", "ش": "sh", "ص": "s", "ض": "z", "ط": "t", "ظ": "z", "ع": "a",
+        "غ": "gh", "ف": "f", "ق": "gh", "ک": "k", "گ": "g", "ل": "l", "م": "m",
+        "ن": "n", "و": "o", "ه": "h", "ی": "y", "آ": "aa", "ئ": "ye", "أ": "a",
+        "ؤ": "o", "ۀ": "h", "ء": "", "َ": "a", "ُ": "o", "ِ": "e", "ّ": "",
+        "ْ": "", "ً": "an", "ٌ": "on", "ٍ": "en", "\u200c": "", ".": "_",
+        ",": "_", "?": "_", "!": "_", ":": "_", ";": "_", "(": "_", ")": "_",
+        "[": "_", "]": "_", "{": "_", "}": "_", "-": "_", "+": "_", "=": "_",
+        "*": "_", "/": "_", "\\": "_", " ": "_", "0": "0", "1": "1", "2": "2",
+        "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9",
     }
 
     transliterated_text = ""
@@ -119,43 +53,19 @@ def transliterate_persian_to_latin(text: str) -> str:
         char = text[i]
         next_char = text[i + 1] if i + 1 < len(text) else None
 
-        if char == "چ" and next_char == "ه":
-            transliterated_text += "cheh"
-            i += 2
-            continue
-        elif char == "ی" and next_char == "د":
-            transliterated_text += "yd"
-            i += 2
-            continue
-        elif char == "ه" and i == len(text) - 1:
-            transliterated_text += "e"
-            i += 1
-            continue
-        elif char == "ی" and i == len(text) - 1:
-            transliterated_text += "y"
-            i += 1
-            continue
-        elif char == "ی":
-            transliterated_text += "i"
-            i += 1
-            continue
-        elif char == "و":
-            transliterated_text += mapping.get(char, char)
-            i += 1
-            continue
-        elif char == "ع":
-            transliterated_text += "a"
-            i += 1
-            continue
-        elif char == "ا":
-            transliterated_text += "a"
-            i += 1
-            continue
-        elif char == "د":
-            transliterated_text += "d"
-            i += 1
-            continue
+        # Specific combinations or end-of-string rules
+        if char == "چ" and next_char == "ه": transliterated_text += "cheh"; i += 2; continue
+        elif char == "ی" and next_char == "د": transliterated_text += "yd"; i += 2; continue
+        elif char == "ه" and i == len(text) - 1: transliterated_text += "e"; i += 1; continue
+        elif char == "ی" and i == len(text) - 1: transliterated_text += "y"; i += 1; continue
+        elif char == "ی": transliterated_text += "i"; i += 1; continue # Original rule, might conflict?
+        elif char == "و": transliterated_text += mapping.get(char, char); i += 1; continue # Original rule
+        elif char == "ع": transliterated_text += "a"; i += 1; continue # Original rule
+        elif char == "ا": transliterated_text += "a"; i += 1; continue # Original rule
+        elif char == "د": transliterated_text += "d"; i += 1; continue # Original rule
 
+
+        # Use general mapping if not handled by specific rules
         transliterated_char = mapping.get(char, char)
         transliterated_text += transliterated_char
         i += 1
@@ -167,6 +77,8 @@ def transliterate_persian_to_latin(text: str) -> str:
 
 
 def generate_base_key_from_text(text: str) -> str:
+    # این تابع همانند کد اصلی شما است.
+    # ... (کد کامل تابع generate_base_key_from_text از فایل شما) ...
     standardized_text = standardize_for_keying(text)
     if not standardized_text:
         return "empty_message"
@@ -174,24 +86,15 @@ def generate_base_key_from_text(text: str) -> str:
     transliterated_slug = transliterate_persian_to_latin(standardized_text)
 
     standardized_text_lower = standardized_text.lower()
-    if "ثبت نام" in standardized_text_lower:
-        prefix = "signup_"
-    elif "ورود" in standardized_text_lower:
-        prefix = "login_"
-    elif "خطا" in standardized_text_lower:
-        prefix = "error_"
-    elif "موفقیت" in standardized_text_lower or "موفق" in standardized_text_lower:
-        prefix = "success_"
-    elif "ویرایش" in standardized_text_lower:
-        prefix = "edit_"
-    elif "افزودن" in standardized_text_lower or "اضافه" in standardized_text_lower:
-        prefix = "add_"
-    elif "حذف" in standardized_text_lower:
-        prefix = "delete_"
-    elif "هشدار" in standardized_text_lower:
-        prefix = "warning_"
-    else:
-        prefix = "msg_"
+    if "ثبت نام" in standardized_text_lower: prefix = "signup_"
+    elif "ورود" in standardized_text_lower: prefix = "login_"
+    elif "خطا" in standardized_text_lower: prefix = "error_"
+    elif "موفقیت" in standardized_text_lower or "موفق" in standardized_text_lower: prefix = "success_"
+    elif "ویرایش" in standardized_text_lower: prefix = "edit_"
+    elif "افزودن" in standardized_text_lower or "اضافه" in standardized_text_lower: prefix = "add_"
+    elif "حذف" in standardized_text_lower: prefix = "delete_"
+    elif "هشدار" in standardized_text_lower: prefix = "warning_"
+    else: prefix = "msg_"
 
     if not transliterated_slug:
         transliterated_slug = "message"
@@ -211,6 +114,9 @@ def generate_base_key_from_text(text: str) -> str:
     return final_key
 
 
+# --- کلاس بازدیدکننده CST (Extractor) ---
+# این کلاس همانند کد اصلی شما است و منطق استخراج رشته‌ها را دارد.
+# نیازی به تغییر در منطق داخلی این کلاس نیست.
 class PersianStringExtractorCST(cst.CSTVisitor):
     METADATA_DEPENDENCIES = {ParentNodeProvider, PositionProvider}
 
@@ -315,6 +221,7 @@ class PersianStringExtractorCST(cst.CSTVisitor):
         )
         CST_FORMATTED_STRING_TEXT = getattr(cst, "FormattedStringText", None)
 
+
         if isinstance(node, CST_SIMPLE_STRING):
             debug_print(f"  Node is SimpleString: {node.value!r}")
             try:
@@ -325,7 +232,7 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                 # For SimpleString, the reconstructed string and text for keying are the same evaluated value
                 self._process_raw_literal_value_for_ignored(value)
                 self._record_persian_string_with_context(value, value, node)
-                return value  # Return value for potential use in concatenation
+                return value # Return value for potential use in concatenation
             except (ValueError, SyntaxError) as e:
                 pos = "N/A"
                 try:
@@ -343,13 +250,10 @@ class PersianStringExtractorCST(cst.CSTVisitor):
             debug_print(
                 f"  Node is FormattedString (reconstructing): [Source representation removed to avoid TypeError]"
             )
-            reconstructed_parts = (
-                []
-            )  # Used for the Reconstructed String in YAML comment and all_persian_strings list
-            literal_parts_text = ""  # Used for Keying text and YAML value calculation
-            contains_persian_literal = (
-                False  # Flag to check if any literal part has Persian
-            )
+            reconstructed_parts = [] # Used for the Reconstructed String in YAML comment and all_persian_strings list
+            literal_parts_text = "" # Used for Keying text and YAML value calculation
+            contains_persian_literal = False # Flag to check if any literal part has Persian
+
             try:
                 for part in node.parts:
                     is_literal_part = False
@@ -362,19 +266,15 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                     ):
                         is_literal_part = True
 
-                    if is_literal_part:  # If it's a literal content part
+                    if is_literal_part: # If it's a literal content part
                         debug_print(
                             f"    Processing literal part ({type(part).__name__}): {part.value!r}"
                         )
                         try:
-                            part_value = part.value  # Use value directly
+                            part_value = part.value # Use value directly
                             if isinstance(part_value, str):
-                                reconstructed_parts.append(
-                                    part_value
-                                )  # Add literal text to reconstructed string
-                                literal_parts_text += (
-                                    part_value  # Add literal text to keying text
-                                )
+                                reconstructed_parts.append(part_value) # Add literal text to reconstructed string
+                                literal_parts_text += part_value # Add literal text to keying text
                                 if PERSIAN_CHARS_REGEX.search(part_value):
                                     contains_persian_literal = True
                                 # Also process this literal part for ignored contexts (like inside print)
@@ -399,8 +299,8 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                     ):
                         debug_print(
                             f"    Processing f-string expression part: {type(part.expression).__name__}"
-                        )  # Debug the type of the expression node
-                        expression_source = "{_FSTRING_EXPR_ERROR_}"  # Default error placeholder for expression
+                        ) # Debug the type of the expression node
+                        expression_source = "{_FSTRING_EXPR_ERROR_}" # Default error placeholder for expression
                         try:
                             # Try to get the source code of the expression
                             expr_node = part.expression
@@ -425,7 +325,7 @@ class PersianStringExtractorCST(cst.CSTVisitor):
 
                         except (
                             Exception
-                        ) as e:  # Catch any error getting source code or processing the expression node
+                        ) as e: # Catch any error getting source code or processing the expression node
                             debug_print(
                                 f"    Could not process f-string expression part {type(part.expression).__name__}: {e}. Using error placeholder."
                             )
@@ -473,25 +373,20 @@ class PersianStringExtractorCST(cst.CSTVisitor):
             debug_print(
                 f"  Node is ConcatenatedString (reconstructing): [Source representation removed to avoid TypeError]"
             )
-            reconstructed_parts = (
-                []
-            )  # Used for the Reconstructed String in YAML comment and all_persian_strings list
-            literal_parts_text = ""  # Used for Keying text and YAML value calculation (from SimpleString parts)
-            contains_persian_literal = False  # Flag if any literal part has Persian
-            has_non_literal_parts = (
-                False  # Flag if any non-SimpleString part is encountered
-            )
+            reconstructed_parts = [] # Used for the Reconstructed String in YAML comment and all_persian_strings list
+            literal_parts_text = "" # Used for Keying text and YAML value calculation (from SimpleString parts)
+            contains_persian_literal = False # Flag if any literal part has Persian
+            has_non_literal_parts = False # Flag if any non-SimpleString part is encountered
+
 
             # *** Revised Flatten ConcatenatedString using a stack ***
             # This iterative approach should be more robust against unexpected nested structures.
             all_parts = []
-            stack = [node]  # Start with the main ConcatenatedString node
+            stack = [node] # Start with the main ConcatenatedString node
 
             try:
                 while stack:
-                    current_node = (
-                        stack.pop()
-                    )  # Get the last node added (depth-first-like)
+                    current_node = stack.pop() # Get the last node added (depth-first-like)
                     debug_print(
                         f"    Stack processing node type: {type(current_node).__name__}"
                     )
@@ -504,7 +399,7 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                         debug_print(
                             f"      Processing String part from stack: {type(current_node).__name__}"
                         )
-                        all_parts.append(current_node)  # Add string node itself
+                        all_parts.append(current_node) # Add string node itself
 
                     elif isinstance(current_node, CST_CONCATENATED_STRING):
                         debug_print(
@@ -525,7 +420,8 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                         debug_print(
                             f"      Encountered unexpected non-string literal node from stack: {type(current_node).__name__}, adding as part."
                         )
-                        all_parts.append(current_node)  # Add the node itself
+                        all_parts.append(current_node) # Add the node itself
+
 
                 # The 'all_parts' list now contains all the "flattened" leaf string literal or non-string literal nodes
                 # in a somewhat reversed order from stack pops. Reverse to get original order.
@@ -584,11 +480,10 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                                 nested_fstring_reconstructed
                             )  # Add the reconstructed f-string value
 
-                            # NOTE: literal_parts_text for the overall concat is currently only gathered from top-level SimpleStrings.
-                            # This is a potential limitation if Persian text is *only* in literals within a nested f-string.
-                            # We would need a more complex way to get literal parts from nested strings if required.
-                            # For now, we rely on the fact that the nested f-string *itself* will be recorded if it has Persian literals.
-
+                        # NOTE: literal_parts_text for the overall concat is currently only gathered from top-level SimpleStrings.
+                        # This is a potential limitation if Persian text is *only* in literals within a nested f-string.
+                        # We would need a more complex way to get literal parts from nested strings if required.
+                        # For now, we rely on the fact that the nested f-string *itself* will be recorded if it has Persian literals.
                         has_non_literal_parts = True  # A nested f-string is a non-literal part from the concat's perspective
 
                     # Handle other non-string literal parts encountered during flattening
@@ -606,7 +501,7 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                             )
                         except Exception as e:
                             debug_print(
-                                f"      Could not get source code for non-string literal part {type(part).__name__}: {e}. Using generic fallback placeholder."
+                                f"      Could not get code for non-string literal part {type(part).__name__}: {e}. Using generic fallback placeholder."
                             )
                             reconstructed_parts.append(
                                 "{_NON_LITERAL_PART_}"
@@ -642,7 +537,6 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                 # This is a significant change to how literal_parts_text is collected.
                 # Let's stick to the simpler definition for now and clarify this limitation if needed.
                 # The *contains_persian_literal* check in _record_persian_string_with_context is sufficient for filtering based on simple strings.
-
                 # Record if SimpleString parts contain Persian
                 if contains_persian_literal:
                     self._record_persian_string_with_context(
@@ -916,14 +810,15 @@ class PersianStringExtractorCST(cst.CSTVisitor):
                     # and processed by _get_evaluated_string_value and _process_raw_literal_value_for_ignored,
                     # adding their text content to self.ignored_persian_strings if they are docstrings.
                     # This ensures all literal parts of a docstring are ignored.
-
             else:
                 debug_print(
                     f"  First statement is not an Expression or not a SimpleStatementLine with one body item."
                 )
 
 
-# --- تابع برای پیدا کردن متن‌های فارسی با استفاده از CST ---
+# --- تابع برای پیدا کردن متن‌های فارسی با استفاده از CST (پردازش یک فایل تکی) ---
+# این تابع بخش اصلی کد شما است که پردازش CST را برای یک فایل انجام می‌دهد و داده‌ها را برمی‌گرداند.
+# نیازی به تغییر در منطق داخلی این تابع نیست.
 def find_persian_texts_using_cst(
     file_path: str,
 ) -> Tuple[List[Tuple[str, str, int, str]], Set[str]]:
@@ -976,37 +871,294 @@ def find_persian_texts_using_cst(
     return extractor.all_persian_strings, extractor.ignored_persian_strings
 
 
-# --- تابع اصلی برنامه ---
+# --- تابع جدید برای نوشتن نتایج استخراج شده از یک فایل تکی به یک فایل YAML ---
+# این تابع منطق تولید کلید نهایی، گروه‌بندی رخدادها و نوشتن در YAML را انجام می‌دهد.
+def write_results_to_yaml(
+    relevant_strings_with_context: List[Tuple[str, str, int, str]], # داده‌های استخراج شده از یک فایل
+    ignored_persian_strings_for_filtering: Set[str], # رشته‌های نادیده گرفته شده (برای فیلتر کردن قبل از تولید کلید/YAML)
+    output_file_path: str, # مسیر کامل فایل YAML خروجی برای این فایل
+    source_base_dir: str, # مسیر پوشه منبع اصلی (برای محاسبه مسیرهای نسبی در کامنت‌ها)
+) -> bool: # برمی‌گرداند که آیا نوشتن موفقیت‌آمیز بوده است یا خیر
+    """
+    داده‌های استخراج شده از یک فایل پایتون را پردازش کرده و در یک فایل YAML ذخیره می‌کند.
+    """
+    # اگر هیچ رشته مرتبطی در این فایل پیدا نشده، فایلی ایجاد نمی‌کنیم.
+    if not relevant_strings_with_context:
+        print(f"⚠️ هیچ رشته فارسی مرتبطی برای نوشتن در فایل {os.path.basename(output_file_path)} پیدا نشد. فایلی ایجاد نمی‌شود.")
+        return True # از نظر پردازش، این فایل موفقیت‌آمیز بوده است (بدون خطا)
+
+    print(f"📚 در حال تولید و نوشتن خروجی YAML برای {os.path.basename(relevant_strings_with_context[0][1])} در مسیر: {output_file_path}")
+
+    # --- مرحله 1 (محلی): شناسایی رشته‌های منحصر به فرد، تولید کلید و تعیین مقدار نهایی YAML برای داده‌های *همین فایل* ---
+    unique_message_data: Dict[str, Tuple[str, str, str, int]] = {} # standardized_text_for_keying -> (final_yaml_value, first_reconstructed_string, file_path, line_number)
+
+    debug_print("\nStarting local Pass 1: Identify unique messages and prepare data for this file.")
+    for (
+        reconstructed_string,
+        file_path, # این file_path برای تمام آیتم‌ها در این لیست یکسان است (فایل فعلی)
+        line_number,
+        literal_parts_text_for_keying,
+    ) in relevant_strings_with_context:
+        stripped_literal_text = literal_parts_text_for_keying.strip()
+        # فیلتر کردن بر اساس مجموعه رشته‌های نادیده گرفته شده (مربوط به همین فایل)
+        if stripped_literal_text in ignored_persian_strings_for_filtering:
+            debug_print(
+                f"Local Pass 1: Skipping ignored string '{stripped_literal_text}' from {file_path}:{line_number} during unique message identification for this file."
+            )
+            continue
+
+        standardized_text_for_keying = standardize_for_keying(
+            literal_parts_text_for_keying
+        )
+        final_yaml_value = standardize_for_keying(
+            literal_parts_text_for_keying
+        ) # استانداردسازی برای مقدار نهایی YAML
+
+        if standardized_text_for_keying not in unique_message_data:
+            unique_message_data[standardized_text_for_keying] = (
+                final_yaml_value,
+                reconstructed_string, # نگهداری اولین reconstructed string برای snippet کامنت
+                file_path,
+                line_number,
+            )
+            debug_print(
+                f"Local Pass 1: Adding unique standardized keying text '{standardized_text_for_keying}' for this file."
+            )
+
+    # تولید کلید برای متن‌های استاندارد شده منحصر به فرد *در این فایل*
+    standardized_text_to_key: Dict[str, str] = {}
+    key_to_final_yaml_value: Dict[str, str] = {} # نگاشت کلید نهایی به مقدار YAML برای این فایل
+    used_keys_in_this_file: Set[str] = set() # مجموعه‌ای محلی برای جلوگیری از تکرار کلید *در خروجی این فایل*
+    key_base_duplicates_in_this_file: Dict[str, int] = {} # برای مدیریت تکرار کلید پایه در این فایل
+
+    # مرتب‌سازی کلیدها برای تولید کلید قطعی در خروجی این فایل
+    sorted_standardized_texts_for_keying = sorted(unique_message_data.keys())
+
+    debug_print("\nStarting local Pass 1 (Key Generation) for this file:")
+    for standardized_text_for_keying in sorted_standardized_texts_for_keying:
+        debug_print(
+            f"Generating key for standardized keying text: {standardized_text_for_keying!r} in this file."
+        )
+        base_key = generate_base_key_from_text(standardized_text_for_keying)
+
+        debug_print(f"  Generated base key: {base_key}")
+
+        final_key = base_key
+        counter = key_base_duplicates_in_this_file.get(base_key, 0)
+        while final_key in used_keys_in_this_file:
+            counter += 1
+            final_key = f"{base_key}_{counter}"
+
+        if counter > 0:
+            key_base_duplicates_in_this_file[base_key] = counter
+
+        if final_key in used_keys_in_this_file:
+            # این هشدار نباید با منطق درست رخ دهد، اما به عنوان یک بررسی ایمنی باقی می‌ماند.
+            print(
+                f"    ** Internal Warning: Final key '{final_key}' was duplicated after unique-fying for standardized '{standardized_text_for_keying}' within file {file_path}. This should not happen with correct logic."
+            )
+            continue
+
+        used_keys_in_this_file.add(final_key)
+        standardized_text_to_key[standardized_text_for_keying] = final_key
+
+        # ذخیره مقدار نهایی YAML مرتبط با این کلید نهایی برای این فایل
+        final_yaml_value_for_key = unique_message_data[standardized_text_for_keying][0]
+        key_to_final_yaml_value[final_key] = final_yaml_value_for_key
+
+        debug_print(
+            f"  Final key assigned for this file: {final_key} -> YAML Value: {final_yaml_value_for_key!r}"
+        )
+
+    # --- مرحله 2 (محلی): گروه‌بندی رخدادها بر اساس کلید *در این فایل* برای کامنت‌ها ---
+    # key -> List[(reconstructed_string, line_number)]
+    messages_by_key_for_yaml_occurrences: Dict[str, List[Tuple[str, int]]] = defaultdict(list)
+
+    debug_print("\nStarting local Pass 2: Grouping occurrences by key for this file.")
+    for (
+        reconstructed_string,
+        file_path, # این file_path برای تمام آیتم‌ها در این لیست یکسان است
+        line_number,
+        literal_parts_text_for_keying,
+    ) in relevant_strings_with_context:
+        stripped_literal_text = literal_parts_text_for_keying.strip()
+        if stripped_literal_text in ignored_persian_strings_for_filtering:
+             continue # فیلتر کردن بر اساس رشته‌های نادیده گرفته شده
+
+        standardized_text_for_keying = standardize_for_keying(literal_parts_text_for_keying)
+        key = standardized_text_to_key.get(standardized_text_for_keying)
+
+        if key: # فقط شامل رشته‌هایی که در مرحله 1 کلید معتبر گرفتند
+            # اضافه کردن reconstructed string و شماره خط رخداد فعلی برای کامنت‌ها *در این فایل*
+            messages_by_key_for_yaml_occurrences[key].append(
+                (reconstructed_string, line_number)
+            )
+            debug_print(
+                f"Local Pass 2: Grouped occurrence '{reconstructed_string}' for key '{key}' from {file_path}:{line_number} in this file."
+            )
+        # else:
+        # debug_print(f"Local Pass 2: No key found for standardized text '{standardized_text_for_keying}' from {file_path}:{line_number}. Skipping occurrence grouping for this file.")
+
+
+    # --- نوشتن فایل YAML برای *این فایل تکی* ---
+    try:
+        # اطمینان از وجود پوشه مقصد برای این فایل
+        os.makedirs(os.path.dirname(output_file_path), exist_ok=True)
+        debug_print(f"Debug: اطمینان از وجود پوشه مقصد: {os.path.dirname(output_file_path)}")
+
+        with open(output_file_path, "w", encoding="utf-8") as f:
+            f.write(
+                "# این فایل به صورت خودکار توسط اسکریپت CST تولید شده است. آن را دستی ویرایش نکنید.\n"
+            )
+            # کامنت‌های توضیحی
+            f.write("# پیام‌های موجود در این فایل از یک فایل منبع پایتون استخراج شده‌اند.\n")
+            f.write("# پیام‌ها بر اساس کلید منحصر به فردشان گروه‌بندی و بر اساس اولین رخداد در فایل منبع مرتب شده‌اند.\n")
+            f.write('# هر پیام، رخدادهای اصلی خود در کد (مسیر_فایل_نسبی:شماره_خط: "Snippet اصلی") را لیست می‌کند.\n')
+            f.write("# Snippet شامل جایگزین‌هایی برای عبارت‌های f-string ({_FSTRING_EXPR_ERROR_}) و بخش‌های غیر رشته‌ای الحاق شده ({_NON_LITERAL_PART_}) است.\n")
+            f.write("# Docstringها و پیام‌های داخل فراخوانی print()/logging()/DB فیلتر شده‌اند.\n")
+            f.write("# مقدار YAML برای هر کلید، متن فارسی استاندارد شده (غیر پویا) را از بخش‌های literal رشته اصلی نشان می‌دهد.\n")
+            f.write("\n")
+
+            # مجموعه‌ای محلی برای ردیابی کلیدهایی که در خروجی این فایل نوشته شده‌اند.
+            written_keys_for_this_file: Set[str] = set()
+
+            # پیمایش از طریق لیست رشته‌های مرتبط *در این فایل* (که در find_persian_texts_using_cst پر شده)
+            # ترتیب در این لیست، ترتیب اولین رخداد رشته‌ها *در این فایل* را مشخص می‌کند و ما می‌خواهیم خروجی YAML بر اساس همین ترتیب باشد.
+            debug_print(f"Iterating through relevant_strings_with_context ({len(relevant_strings_with_context)} items) to determine output order based on first appearance in this file.")
+            for (
+                reconstructed_string_occurrence, # این رخداد خاص از reconstructed_string
+                file_path_occurrence, # مسیر فایل برای این رخداد (همان فایل فعلی)
+                line_number_occurrence, # شماره خط برای این رخداد
+                literal_parts_text_for_keying,
+            ) in relevant_strings_with_context:
+
+                stripped_literal_text = literal_parts_text_for_keying.strip()
+                # رد شدن از رشته‌هایی که به عنوان نادیده گرفته شده علامت‌گذاری شده‌اند
+                if stripped_literal_text in ignored_persian_strings_for_filtering:
+                    debug_print(
+                        f"Saving Pass: Skipping ignored string '{stripped_literal_text}' from {file_path_occurrence}:{line_number_occurrence} during output generation pass for this file."
+                    )
+                    continue
+
+                # استانداردسازی متن برای به دست آوردن شناسه‌ای که برای تولید کلید و بررسی یکتایی استفاده شده است.
+                standardized_text_for_keying = standardize_for_keying(
+                    literal_parts_text_for_keying
+                )
+
+                # گرفتن کلید یکتایی که برای این متن استاندارد شده تولید شده است (از نگاشت محلی این فایل)
+                key = standardized_text_to_key.get(standardized_text_for_keying)
+
+                # بررسی اینکه آیا کلیدی با موفقیت تولید شده و آیا این کلید قبلاً در خروجی این فایل نوشته نشده است.
+                if key and key not in written_keys_for_this_file:
+                    # این اولین باری است که در لیست مرتب شده از تمام رشته‌های این فایل،
+                    # با رشته‌ای که مرتبط با این کلید یکتاست، روبرو می‌شویم. این کلید را در خروجی بنویسید.
+                    debug_print(
+                        f"Saving Pass: First encounter of standardized text '{standardized_text_for_keying}' (from {file_path_occurrence}:{line_number_occurrence}), writing key '{key}' for this file."
+                    )
+                    written_keys_for_this_file.add(
+                        key
+                    )  # علامت‌گذاری این کلید به عنوان نوشته شده تا دوباره نوشته نشود
+
+                    # بازیابی مقدار نهایی YAML برای این کلید (که در مرحله 1 محلی تعیین شده)
+                    final_yaml_value = key_to_final_yaml_value.get(
+                        key, "ERROR: VALUE NOT FOUND"
+                    )
+
+                    # پیدا کردن *تمام* رخدادها برای این کلید یکتا *در این فایل*
+                    # از ساختار messages_by_key_for_yaml_occurrences استفاده می‌کنیم (که قبل‌تر در همین تابع پر شده)
+                    all_occurrences_for_key_in_this_file = messages_by_key_for_yaml_occurrences.get(key, [])
+
+                    # مرتب‌سازی لیست رخدادها در این فایل بر اساس شماره خط برای کامنت‌های منسجم
+                    all_occurrences_for_key_in_this_file.sort(key=lambda x: x[1]) # مرتب‌سازی بر اساس شماره خط
+
+                    # نوشتن کامنت‌هایی که تمام رخدادهای این کلید را *در این فایل* لیست می‌کنند
+                    if all_occurrences_for_key_in_this_file:
+                        f.write(f"# Occurrences:\n")
+                        for (
+                            reconstructed_string_for_comment,
+                            line_number_for_comment,
+                        ) in all_occurrences_for_key_in_this_file:
+                            # Escape کردن کوتیشن‌های دابل و جایگزینی خطوط جدید برای فرمت کامنت تک‌خطی
+                            escaped_snippet = reconstructed_string_for_comment.replace('"', '\\"').replace("\n", "\\n")
+                            # مسیر فایل در کامنت باید نسبت به ریشه پوشه منبع اصلی باشد (که در source_base_dir داده شده)
+                            try:
+                                relative_source_path_for_comment = os.path.relpath(file_path_occurrence, source_base_dir)
+                            except ValueError: # اگر درایوها متفاوت باشند
+                                relative_source_path_for_comment = file_path_occurrence # استفاده از مسیر کامل
+
+                            f.write(
+                                f'# - {relative_source_path_for_comment}:{line_number_for_comment}: "{escaped_snippet}"\n'
+                            )
+                    else:
+                        # این مورد نباید رخ دهد اگر همه چیز درست کار کند، اما برای ایمنی اضافه شده.
+                        debug_print(
+                            f"Warning: No occurrences found for key '{key}' within THIS FILE ({file_path_occurrence}) during write phase. This is unexpected."
+                        )
+                        f.write(f"# Warning: No occurrences found for this key in this file.\n")
+
+
+                    # نوشتن ورودی اصلی کلید-مقدار برای این پیام یکتا
+                    # استفاده از یک دیکشنری موقت برای نوشتن فقط جفت کلید-مقدار فعلی
+                    yaml.dump(
+                        {key: final_yaml_value},
+                        f,
+                        allow_unicode=True,
+                        default_flow_style=False,
+                        sort_keys=False,  # مهم: جلوگیری از مرتب‌سازی الفبایی توسط pyyaml
+                        Dumper=yaml.SafeDumper,  # Dumper توصیه شده
+                    )
+                    f.write("\n")  # اضافه کردن خط جدید بعد از هر ورودی برای خوانایی
+
+                # در غیر این صورت (اگر کلید None است یا قبلاً نوشته شده)، کاری برای این آیتم در حلقه انجام نمی‌دهیم.
+                # این کلید در زمانی که اولین رخداد آن پردازش شود، هندل خواهد شد.
+
+        print(f"✅ فایل YAML خروجی برای {os.path.basename(relevant_strings_with_context[0][1])} در مسیر {output_file_path} با موفقیت تولید شد.")
+        return True # نشان‌دهنده موفقیت‌آمیز بودن نوشتن برای این فایل
+
+    except Exception as e:
+        print(f"❌ خطا در نوشتن فایل خروجی {output_file_path}: {e}")
+        return False # نشان‌دهنده خطا در نوشتن
+
+# --- تابع اصلی برنامه (بازسازی شده برای مدیریت حالت پوشه) ---
 def main():
     parser = argparse.ArgumentParser(
-        description="Extract Persian strings from Python files using CST, filtering out Docstrings and logging/print/DB messages, handling concatenation, and saving as YAML."
+        description="Extract Persian strings from Python files using CST, filtering out Docstrings and logging/print/DB messages, handling concatenation, and saving as YAML file(s).",
+         formatter_class=argparse.RawTextHelpFormatter
     )
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument(
-        "--src",
-        help="Path to the source directory to process.",
+
+    # تعریف گروه‌های آرگومان‌های متقابلاً منحصر به فرد برای حالت‌های مختلف پردازش
+    # در این نسخه، حالت تک فایل و حالت پوشه جدا شده‌اند.
+    group_processing_mode = parser.add_mutually_exclusive_group(required=True)
+
+    group_processing_mode.add_argument(
+        '--file',
+        help='مسیر فایل پایتون تکی برای پردازش.',
+        dest='single_file' # نام داخلی آرگومان
     )
-    group.add_argument(
-        "--file",
-        action="append",
-        help="Path to a specific Python file to process. Can be used multiple times.",
-        dest="files",
+    group_processing_mode.add_argument(
+        '--analyze-self',
+        action='store_true',
+        help='اسکریپت CST خود را برای پیدا کردن رشته‌های فارسی تحلیل می‌کند.',
+        dest='analyze_self' # نام داخلی آرگومان
     )
-    group.add_argument(
-        "--analyze-self",
-        action="store_true",
-        help="Analyze the script file itself for Persian strings.",
+    group_processing_mode.add_argument(
+        '--source_dir',
+        help='مسیر پوشه منبع حاوی فایل‌های پایتون برای پردازش بازگشتی.',
+        dest='source_dir' # نام داخلی آرگومان
+    )
+
+    # آرگومان خروجی. در حالت تک فایل (--file یا --analyze-self) مسیر فایل خروجی است.
+    # در حالت پوشه (--source_dir) مسیر پوشه مقصد برای فایل‌های خروجی است.
+    parser.add_argument(
+        '--output',
+        help='مسیر فایل خروجی YAML (در حالت تک فایل یا analyze-self) یا مسیر پوشه مقصد برای فایل‌های خروجی (در حالت --source_dir).',
+        required=True # خروجی همیشه لازم است
     )
 
     parser.add_argument(
-        "--output",
-        help="Path to the output messages file.",
-    )
-
-    parser.add_argument(
-        "--debug-visitor",
-        action="store_true",
-        help="Enable detailed debug prints for the CST visitor.",
+        '--debug-visitor',
+        action='store_true',
+        help='فعال کردن پیام‌های اشکال‌زدایی دقیق برای بازدیدکننده CST.',
     )
 
     args = parser.parse_args()
@@ -1014,363 +1166,164 @@ def main():
     global DEBUG_VISITOR
     if args.debug_visitor:
         DEBUG_VISITOR = True
-        print("--- Debugging Enabled ---", file=sys.stderr)
+        print("--- اشکال‌زدایی فعال شد ---", file=sys.stderr)
+
 
     current_working_directory = os.getcwd()
-    files_to_process = []
-    output_file_path = None
+    processed_file_count = 0
+    file_error_count = 0
+    files_with_strings_count = 0
 
-    if args.src:
-        src_folder_path = os.path.join(current_working_directory, args.src)
-        if not os.path.isdir(src_folder_path):
-            raise FileNotFoundError(f"پوشه مشخص شده یافت نشد: {src_folder_path}")
+    # --- مدیریت حالت پردازش (تک فایل، تحلیل خود، یا پوشه) ---
 
-        print(f"🔍 Searching and analyzing CST in folder: {src_folder_path}")
-        for root, _, files in os.walk(src_folder_path):
-            for file in files:
-                if file.endswith(".py"):
-                    files_to_process.append(os.path.join(root, file))
+    if args.single_file:
+        # حالت 1: پردازش تک فایل مشخص شده با --file
+        input_filepath_abs = os.path.abspath(args.single_file)
+        output_filepath_abs = os.path.abspath(args.output) # در این حالت output مسیر یک فایل است
 
-        if not args.output:
-            print("❌ Error: --output is required when using --src.")
+        if not os.path.isfile(input_filepath_abs):
+            print(f"خطا: فایل ورودی پیدا نشد: {input_filepath_abs}")
             sys.exit(1)
-        output_file_path = os.path.join(current_working_directory, args.output)
 
-    elif args.files:
-        print(f"🔍 Analyzing specific files: {args.files}")
-        files_to_process = [
-            os.path.join(current_working_directory, f) for f in args.files
-        ]
-        for f_path in files_to_process:
-            if not os.path.isfile(f_path):
-                raise FileNotFoundError(f"Specified file not found: {f_path}")
+        print(f"\n🔍 در حال تحلیل فایل تکی: {input_filepath_abs}")
 
-        if not args.output:
-            print("❌ Error: --output is required when using --file.")
-            sys.exit(1)
-        output_file_path = os.path.join(current_working_directory, args.output)
+        try:
+            # گرفتن داده‌ها از فایل تکی با استفاده از تابع موجود
+            relevant_strings, ignored_strings = find_persian_texts_using_cst(input_filepath_abs)
+
+            if relevant_strings: # فقط در صورتی بنویس که رشته‌ای پیدا شده باشد
+                # نوشتن نتایج فایل تکی با استفاده از تابع جدید write_results_to_yaml
+                # برای حالت تک فایل، source_base_dir می‌تواند پوشه والد فایل ورودی باشد.
+                success = write_results_to_yaml(
+                    relevant_strings,
+                    ignored_strings,
+                    output_filepath_abs,
+                    os.path.dirname(input_filepath_abs) # پوشه والد فایل ورودی برای مسیر نسبی در کامنت
+                )
+                if success:
+                    processed_file_count += 1
+                    files_with_strings_count += 1
+                else:
+                    file_error_count += 1 # خطا در نوشتن
+
+            else:
+                 print(f"⚠️ هیچ رشته فارسی مرتبطی در فایل {os.path.basename(input_filepath_abs)} پیدا نشد. فایل YAML خروجی ایجاد نمی‌شود.")
+                 processed_file_count += 1 # همچنان به عنوان پردازش شده موفقیت آمیز در نظر می‌گیریم اگر خطا در پردازش نبود
+
+        except Exception as e: # گرفتن خطاهای احتمالی در find_persian_texts_using_cst
+            print(f"❌ خطا در پردازش فایل {input_filepath_abs}: {type(e).__name__}: {e}")
+            file_error_count += 1
+
 
     elif args.analyze_self:
-        script_path = os.path.abspath(__file__)
-        if not os.path.isfile(script_path):
-            raise FileNotFoundError(f"Script file not found: {script_path}")
+         # حالت 2: تحلیل اسکریپت CST خودش (با --analyze-self)
+         script_path = os.path.abspath(__file__)
+         output_filepath_abs = os.path.abspath(args.output) # در این حالت output مسیر یک فایل است
 
-        files_to_process = [script_path]
-        print(f"🔍 Analyzing script file: {script_path}")
+         if not os.path.isfile(script_path):
+             print(f"خطا: فایل اسکریپت پیدا نشد: {script_path}")
+             sys.exit(1)
 
-        if not args.output:
-            output_file_path = os.path.join(
-                current_working_directory, "cst_self_analysis.yaml"
-            )  # Changed default name
-            print(f"💾 Using default output file for self-analysis: {output_file_path}")
-        else:
-            output_file_path = os.path.join(current_working_directory, args.output)
-            print(f"💾 Output file: {output_file_path}")
+         print(f"\n🔍 در حال تحلیل فایل اسکریپت: {script_path}")
 
-    if not files_to_process:
-        print("⚠️ No processing mode specified (--src, --file, or --analyze-self).")
+         try:
+             # گرفتن داده‌ها از فایل اسکریپت با استفاده از تابع موجود
+             relevant_strings, ignored_strings = find_persian_texts_using_cst(script_path)
+
+             if relevant_strings: # فقط در صورتی بنویس که رشته‌ای پیدا شده باشد
+                 # نوشتن نتایج فایل اسکریپت با استفاده از تابع جدید write_results_to_yaml
+                 # برای حالت تحلیل خود، source_base_dir می‌تواند پوشه والد اسکریپت باشد.
+                 success = write_results_to_yaml(
+                     relevant_strings,
+                     ignored_strings,
+                     output_filepath_abs,
+                     os.path.dirname(script_path) # پوشه والد اسکریپت برای مسیر نسبی در کامنت
+                 )
+                 if success:
+                     processed_file_count += 1
+                     files_with_strings_count += 1
+                 else:
+                     file_error_count += 1 # خطا در نوشتن
+
+             else:
+                  print(f"⚠️ هیچ رشته فارسی مرتبطی در فایل اسکریپت پیدا نشد. فایل YAML خروجی ایجاد نمی‌شود.")
+                  processed_file_count += 1 # همچنان به عنوان پردازش شده موفقیت آمیز در نظر می‌گیریم اگر خطا در پردازش نبود
+
+         except Exception as e: # گرفتن خطاهای احتمالی در find_persian_texts_using_cst
+             print(f"❌ خطا در پردازش فایل اسکریپت: {type(e).__name__}: {e}")
+             file_error_count += 1
+
+
+    elif args.source_dir:
+        # حالت 3: پردازش پوشه (حالت خودکارسازی که شما می‌خواهید)
+        source_dir_abs = os.path.abspath(args.source_dir)
+        target_dir_abs = os.path.abspath(args.output) # در این حالت output مسیر پوشه مقصد است
+
+        if not os.path.isdir(source_dir_abs):
+            print(f"خطا: پوشه منبع پیدا نشد: {source_dir_abs}")
+            sys.exit(1)
+
+        # اطمینان از وجود پوشه مقصد اصلی
+        os.makedirs(target_dir_abs, exist_ok=True)
+        debug_print(f"Debug: اطمینان از وجود پوشه مقصد اصلی: {target_dir_abs}")
+
+        print(f"\n🔍 در حال پیمایش پوشه منبع: {source_dir_abs}")
+
+        # استفاده از os.walk برای پیدا کردن تمام فایل‌های .py
+        for dirpath, _, filenames in os.walk(source_dir_abs):
+            for filename in filenames:
+                if filename.endswith('.py'):
+                    input_filepath_abs = os.path.join(dirpath, filename)
+
+                    print(f"\n-> پردازش فایل: {os.path.relpath(input_filepath_abs, source_dir_abs)}")
+
+                    # تعیین مسیر فایل YAML خروجی متناظر، با حفظ ساختار پوشه
+                    relative_input_dir = os.path.relpath(dirpath, source_dir_abs)
+                    target_subdir_abs = os.path.join(target_dir_abs, relative_input_dir)
+                    output_filename_base = os.path.splitext(filename)[0]
+                    output_filename = f"{output_filename_base}.yaml"
+                    output_filepath_abs = os.path.join(target_subdir_abs, output_filename)
+
+                    try:
+                        # گرفتن داده‌ها برای *همین* فایل تکی با استفاده از تابع موجود
+                        relevant_strings_in_file, ignored_strings_in_file = find_persian_texts_using_cst(input_filepath_abs)
+
+                        if relevant_strings_in_file: # فقط در صورتی بنویس که در این فایل رشته‌ای پیدا شده باشد
+                             # نوشتن نتایج *همین* فایل با استفاده از تابع جدید write_results_to_yaml
+                             success = write_results_to_yaml(
+                                 relevant_strings_in_file,
+                                 ignored_strings_in_file, # ارسال رشته‌های نادیده گرفته شده در همین فایل برای فیلترینگ محلی
+                                 output_filepath_abs,
+                                 source_dir_abs # ارسال پوشه منبع اصلی برای مسیر نسبی در کامنت‌ها
+                             )
+                             if success:
+                                 processed_file_count += 1
+                                 files_with_strings_count += 1
+                             else:
+                                file_error_count += 1 # خطا در نوشتن
+                        else:
+                            print(f"⚠️ هیچ رشته فارسی مرتبطی در فایل {os.path.relpath(input_filepath_abs, source_dir_abs)} پیدا نشد. فایل YAML خروجی ایجاد نمی‌شود.")
+                            processed_file_count += 1 # همچنان به عنوان پردازش شده موفقیت آمیز در نظر می‌گیریم اگر خطا در پردازش نبود
+
+
+                    except Exception as e: # گرفتن خطاهای احتمالی در find_persian_texts_using_cst یا مدیریت مسیرها
+                        print(f"❌ خطا در پردازش فایل {os.path.relpath(input_filepath_abs, source_dir_abs)}: {type(e).__name__}: {e}")
+                        file_error_count += 1
+
+
+        print("\n📄 پردازش پوشه به پایان رسید.")
+        print(f"  تعداد کل فایل‌های پایتون پیدا شده و پردازش شده: {processed_file_count + file_error_count}") # شامل فایل‌هایی با خطا
+        print(f"  فایل‌های پردازش شده موفقیت آمیز (شامل آن‌ها که رشته‌ای نداشتند): {processed_file_count}")
+        print(f"  فایل‌هایی که در آن‌ها رشته مرتبط پیدا شد: {files_with_strings_count}")
+        print(f"  فایل‌هایی که در پردازششان خطا رخ داد: {file_error_count}")
+
+
+    else:
+        # این بخش در این نسخه نباید قابل دسترس باشد چون یکی از گروه های processing_mode required است.
+        # اما به عنوان یک حالت ایمنی باقی می‌ماند.
+        print("خطا: لطفاً یک حالت پردازش را مشخص کنید (--file, --analyze-self, یا --source_dir).")
+        parser.print_help()
         sys.exit(1)
-
-    # --- منطق جمع‌آوری تمام رشته‌ها با اطلاعات متنی از تمام فایل‌ها ---
-    # این لیست شامل tuple های (reconstructed_string, file_path, line_number, literal_parts_text_for_keying)
-    all_relevant_strings_with_context: List[Tuple[str, str, int, str]] = []
-    all_ignored_persian_strings_overall: Set[str] = set()
-
-    for file_path in files_to_process:
-        strings_in_file_with_context, ignored_in_file = find_persian_texts_using_cst(
-            file_path
-        )
-        all_relevant_strings_with_context.extend(strings_in_file_with_context)
-        all_ignored_persian_strings_overall.update(ignored_in_file)
-
-    print("\nStarting string processing and key generation (grouping similarities)...")
-
-    # --- Pass 1: شناسایی رشته‌های منحصر به فرد (بر اساس متن کلیدگذاری)، تولید کلید و تعیین مقدار نهایی YAML ---
-    # standardized_text_for_keying -> (final_yaml_value, first_reconstructed_string, first_file_path, first_line_number)
-    unique_message_data: Dict[str, Tuple[str, str, str, int]] = {}
-
-    debug_print("\nStarting Pass 1: Identify unique messages and prepare data.")
-    for (
-        reconstructed_string,
-        file_path,
-        line_number,
-        literal_parts_text_for_keying,
-    ) in all_relevant_strings_with_context:
-        stripped_literal_text = literal_parts_text_for_keying.strip()
-        if stripped_literal_text in all_ignored_persian_strings_overall:
-            debug_print(
-                f"Pass 1: Skipping ignored string '{stripped_literal_text}' from {file_path}:{line_number} during unique message identification."
-            )
-            continue
-
-        standardized_text_for_keying = standardize_for_keying(
-            literal_parts_text_for_keying
-        )
-        # The desired YAML value is the standardized literal parts text
-        final_yaml_value = standardize_for_keying(
-            literal_parts_text_for_keying
-        )  # Apply standardization for the value too
-
-        debug_print(
-            f"Pass 1: Processing reconstructed: {reconstructed_string!r} (from {file_path}:{line_number}), Keying Text: {literal_parts_text_for_keying!r}, Standardized Keying Text: {standardized_text_for_keying!r}, Final YAML Value: {final_yaml_value!r}"
-        )
-
-        if standardized_text_for_keying not in unique_message_data:
-            unique_message_data[standardized_text_for_keying] = (
-                final_yaml_value,
-                reconstructed_string,  # Store first reconstructed string for comment snippet
-                file_path,
-                line_number,
-            )
-            debug_print(
-                f"Pass 1: Adding unique standardized keying text '{standardized_text_for_keying}'."
-            )
-        # else:
-        # debug_print(f"Pass 1: Standardized keying text '{standardized_text_for_keying}' already seen.")
-
-    # Generate keys for unique standardized texts
-    standardized_text_to_key: Dict[str, str] = {}
-    key_to_final_yaml_value: Dict[str, str] = (
-        {}
-    )  # Map final key to the desired YAML value
-    used_keys: Set[str] = set()
-    key_base_duplicates: Dict[str, int] = {}
-
-    # Sort keys from unique_message_data for deterministic key generation order
-    sorted_standardized_texts_for_keying = sorted(unique_message_data.keys())
-
-    debug_print("\nStarting Pass 1 (Key Generation):")
-    for standardized_text_for_keying in sorted_standardized_texts_for_keying:
-        debug_print(
-            f"Generating key for standardized keying text: {standardized_text_for_keying!r}"
-        )
-        base_key = generate_base_key_from_text(standardized_text_for_keying)
-
-        debug_print(f"  Generated base key: {base_key}")
-
-        final_key = base_key
-        counter = key_base_duplicates.get(base_key, 0)
-        while final_key in used_keys:
-            counter += 1
-            final_key = f"{base_key}_{counter}"
-
-        if counter > 0:
-            key_base_duplicates[base_key] = counter
-
-        if final_key in used_keys:
-            print(
-                f"    ** Internal Warning: Final key '{final_key}' was duplicated after unique-fying for standardized '{standardized_text_for_keying}'. This should not happen with correct logic."
-            )
-            continue
-
-        used_keys.add(final_key)
-        standardized_text_to_key[standardized_text_for_keying] = final_key
-
-        # Store the final YAML value associated with this final key
-        final_yaml_value_for_key = unique_message_data[standardized_text_for_keying][0]
-        key_to_final_yaml_value[final_key] = final_yaml_value_for_key
-
-        debug_print(
-            f"  Final key assigned: {final_key} -> YAML Value: {final_yaml_value_for_key!r}"
-        )
-
-    print(
-        f"Number of unique strings (based on standardized literal parts): {len(unique_message_data)}"
-    )
-    print(
-        f"Number of strings marked for ignoring (from Docstrings/logging/print/DB): {len(all_ignored_persian_strings_overall)}"
-    )
-
-    # --- Pass 2: گروه‌بندی بر اساس فایل و جمع‌آوری تمام وقوع‌ها برای کامنت‌ها ---
-
-    # relative_file_path -> key -> List[(reconstructed_string, line_number)]
-    messages_by_file_for_yaml_occurrences: Dict[
-        str, Dict[str, List[Tuple[str, int]]]
-    ] = defaultdict(lambda: defaultdict(list))
-
-    debug_print("\nStarting Pass 2: Grouping occurrences by file and key.")
-    for (
-        reconstructed_string,
-        file_path,
-        line_number,
-        literal_parts_text_for_keying,
-    ) in all_relevant_strings_with_context:
-        stripped_literal_text = literal_parts_text_for_keying.strip()
-        if stripped_literal_text in all_ignored_persian_strings_overall:
-            debug_print(
-                f"Pass 2: Skipping ignored string '{stripped_literal_text}' from {file_path}:{line_number} during occurrence grouping."
-            )
-            continue
-
-        standardized_text_for_keying = standardize_for_keying(
-            literal_parts_text_for_keying
-        )
-        key = standardized_text_to_key.get(standardized_text_for_keying)
-
-        if key:  # only include strings that got a valid key
-            relative_path = os.path.relpath(file_path, current_working_directory)
-            # Append the current occurrence's reconstructed string and line number for comments
-            messages_by_file_for_yaml_occurrences[relative_path][key].append(
-                (reconstructed_string, line_number)
-            )
-            debug_print(
-                f"Pass 2: Grouped occurrence '{reconstructed_string}' for key '{key}' from {relative_path}:{line_number}."
-            )
-        # else:
-        # debug_print(f"Pass 2: No key found for standardized text '{standardized_text_for_keying}' from {file_path}:{line_number}. Skipping occurrence grouping.")
-
-    # Writing the YAML file (Grouped by Key, sorted by first appearance in source files)
-    try:
-        debug_print(f"\nWriting messages to YAML file: {output_file_path}")
-        with open(output_file_path, "w", encoding="utf-8") as f:
-            f.write(
-                "# This file is auto-generated by the CST-based script. Do not edit manually.\n"
-            )
-            # Updated comment to reflect the new sorting
-            f.write(
-                "# Messages are grouped by their unique key and sorted by the first appearance of the string in the scanned files.\n"
-            )
-            f.write(
-                '# Each message lists its original occurrences in the code (file:line: "Original Snippet").\n'
-            )
-            f.write(
-                "# The snippet includes placeholders for f-string expressions ({_FSTRING_EXPR_ERROR_}) and non-string concatenated parts ({_NON_LITERAL_PART_}).\n"
-            )
-            f.write(
-                "# Docstrings and messages within print()/logging()/DB calls are filtered out.\n"
-            )
-            f.write(
-                "# The YAML value for each key represents the standardized literal (non-dynamic) Persian text from its literal parts.\n"
-            )
-            f.write("\n")
-
-            # Keep track of which keys have already been written to the output file
-            written_keys: Set[str] = set()
-
-            debug_print(
-                f"Iterating through all_relevant_strings_with_context ({len(all_relevant_strings_with_context)} items) to determine output order based on first appearance."
-            )
-
-            # Iterate through the list of all relevant strings in the order they were found during the initial scan.
-            # This order dictates the order the unique keys will appear in the output file.
-            for (
-                reconstructed_string_occurrence,  # This specific reconstructed_string occurrence
-                file_path_occurrence,  # The file path for this occurrence
-                line_number_occurrence,  # The line number for this occurrence
-                literal_parts_text_for_keying,
-            ) in all_relevant_strings_with_context:
-
-                stripped_literal_text = literal_parts_text_for_keying.strip()
-                # Skip strings that were marked as ignored (e.g., docstrings, logging)
-                if stripped_literal_text in all_ignored_persian_strings_overall:
-                    debug_print(
-                        f"Saving Pass: Skipping ignored string '{stripped_literal_text}' from {file_path_occurrence}:{line_number_occurrence} during output generation pass."
-                    )
-                    continue
-
-                # Standardize the text to get the identifier used for key generation and uniqueness check
-                standardized_text_for_keying = standardize_for_keying(
-                    literal_parts_text_for_keying
-                )
-
-                # Get the unique key that was generated for this standardized text
-                key = standardized_text_to_key.get(standardized_text_for_keying)
-
-                # Check if a key was successfully generated and if this key hasn't been written yet
-                if key and key not in written_keys:
-                    # This is the first time we encounter a string associated with this unique key
-                    # in the ordered list of all strings. Write this key to the output now.
-                    debug_print(
-                        f"Saving Pass: First encounter of standardized text '{standardized_text_for_keying}' (from {file_path_occurrence}:{line_number_occurrence}), writing key '{key}'."
-                    )
-                    written_keys.add(
-                        key
-                    )  # Mark this key as written so it's not written again
-
-                    # Retrieve the final YAML value for this key (determined in Pass 1)
-                    final_yaml_value = key_to_final_yaml_value.get(
-                        key, "ERROR: VALUE NOT FOUND"
-                    )
-
-                    # Find ALL occurrences for this unique key across ALL files
-                    # We use the messages_by_file_for_yaml_occurrences structure (populated in Pass 2)
-                    # which already groups occurrences by file and key.
-                    all_occurrences_for_key: List[Tuple[str, int, str]] = (
-                        []
-                    )  # Format: (relative_path, line_number, reconstructed_string)
-
-                    # Iterate through the grouping structure to find all instances of this key
-                    # Note: This iteration is just to collect ALL occurrences for the *currently selected* key.
-                    # The order of keys in the output is determined by the outer loop over all_relevant_strings_with_context.
-                    for (
-                        relative_path,
-                        keys_in_file,
-                    ) in messages_by_file_for_yaml_occurrences.items():
-                        if key in keys_in_file:
-                            # Add all occurrences for this key from this specific file
-                            for (
-                                reconstructed_string_for_comment,
-                                line_number_for_comment,
-                            ) in keys_in_file[key]:
-                                all_occurrences_for_key.append(
-                                    (
-                                        relative_path,
-                                        line_number_for_comment,
-                                        reconstructed_string_for_comment,
-                                    )
-                                )
-
-                    # Sort the list of occurrences by file path and line number for consistent comments
-                    all_occurrences_for_key.sort(key=lambda x: (x[0], x[1]))
-
-                    # Write comments listing all occurrences of this key
-                    if all_occurrences_for_key:
-                        f.write(f"# Occurrences:\n")
-                        for (
-                            relative_path,
-                            line_number,
-                            reconstructed_string_for_comment,
-                        ) in all_occurrences_for_key:
-                            # Escape double quotes and replace newlines for the single-line comment format
-                            escaped_snippet = reconstructed_string_for_comment.replace(
-                                '"', '\\"'
-                            ).replace("\n", "\\n")
-                            f.write(
-                                f'# - {relative_path}:{line_number}: "{escaped_snippet}"\n'
-                            )
-                    else:
-                        # This case should ideally not happen if the data structures are consistent,
-                        # as we only attempt to write a key if we found a string for it.
-                        debug_print(
-                            f"Warning: No occurrences found for key '{key}' during write phase. This is unexpected."
-                        )
-                        f.write(f"# Warning: No occurrences found for this key.\n")
-
-                    # Write the main key-value entry for this unique message
-                    # Use a temporary dictionary to dump just the current key-value pair
-                    yaml.dump(
-                        {key: final_yaml_value},
-                        f,
-                        allow_unicode=True,
-                        default_flow_style=False,
-                        sort_keys=False,  # Important: Prevent pyyaml from re-sorting keys alphabetically
-                        Dumper=yaml.SafeDumper,  # Recommended Dumper
-                    )
-                    f.write("\n")  # Add a newline after each entry for readability
-
-                # Else (if key is None or already written), do nothing for this item in the loop.
-                # The key will be handled when its first occurrence is processed.
-
-        print(
-            f"✅ Persian text extraction and filtering (including Docstrings and logging/print/DB) completed successfully."
-        )
-        # Updated success message
-        print(
-            f"✅ Messages saved in organized YAML format (sorted by first appearance in source) to: {output_file_path}"
-        )
-
-    except Exception as e:
-        print(f"❌ Error writing output file {output_file_path}: {e}")
 
 
 # ***** بلوک اصلی برنامه (فراخوانی تابع اصلی) *****
@@ -1378,6 +1331,8 @@ if __name__ == "__main__":
     try:
         main()
     except FileNotFoundError as e:
-        print(f"❌ Error: {e}")
+        print(f"❌ خطای فایل پیدا نشد: {e}")
+        sys.exit(1)
     except Exception as e:
-        print(f"❌ An unexpected error occurred: {type(e).__name__}: {e}")
+        print(f"❌ خطای غیرمنتظره‌ای رخ داد: {type(e).__name__}: {e}")
+        sys.exit(1)
