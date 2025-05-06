@@ -193,3 +193,106 @@ msg_amliat_sbt_mlk_lgho_shd: عملیات ثبت ملک لغو شد.
 # - melk\main.py:398: "^(مسکونی|تجاری|اداری|غیره)$"
 msg_mskoni_tjari_adari_ghirh: ^(مسکونی|تجاری|اداری|غیره)$
 
+customizable_items:
+  - key: msg_shma_ajazh_dstrsi_bh_ain_rbat_ra_ndaryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شما اجازه دسترسی به این ربات را
+      ندارید.')"
+  - key: msg_sbt_mshkhsat_mlk
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ثبت مشخصات ملک')"
+  - key: msg_slam_brai_sbt_mshkhsat_mlk_roi_dkmh_zir_klik_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سلام! برای ثبت مشخصات ملک، روی
+      دکمه زیر کلیک کنید')"
+  - key: msg_ltfaan_aadrs_mlk_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً آدرس ملک را وارد کنید')"
+  - key: error_khta_aadrs_nmitoand_khali_bashd_ltfaan_aadrs_mlk_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا: آدرس نمی‌تواند خالی باشد.
+      لطفاً آدرس ملک را و...')"
+  - key: msg_aadrs_sbt_shd_ltfaan_ghimt_mlk_ra_bh_toman_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'آدرس ثبت شد. لطفاً قیمت ملک را
+      (به تومان) وارد کنی...')"
+  - key: error_khta_ghimt_nmitoand_mnfi_bashd_ltfaan_ghimt_shih_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا: قیمت نمی‌تواند منفی باشد.
+      لطفاً قیمت صحیح را ...')"
+  - key: msg_ghimt_sbt_shd_ltfaan_mtrazh_mlk_ra_bh_mtr_mrba_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت ثبت شد. لطفاً متراژ ملک را
+      (به متر مربع) وارد...')"
+  - key: error_khta_ltfaan_ghimt_ra_fght_bh_sort_add_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا: لطفاً قیمت را فقط به صورت
+      عدد وارد کنید')"
+  - key: error_khta_mtrazh_nmitoand_khali_bashd_ltfaan_mtrazh_mlk_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا: متراژ نمی‌تواند خالی باشد.
+      لطفاً متراژ ملک را...')"
+  - key: msg_mskony
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مسکونی')"
+  - key: msg_tjary
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تجاری')"
+  - key: msg_adary
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اداری')"
+  - key: msg_ghire
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'غیره')"
+  - key: msg_mtrazh_sbt_shd_ltfaan_noa_karbri_mlk_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'متراژ ثبت شد. لطفاً نوع کاربری
+      ملک را انتخاب کنید')"
+  - key: error_khta_ltfaan_mtrazh_ra_bh_hmrah_hdaghl_ik_add_oard_knyd_msla_120_mtr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا: لطفاً متراژ را به همراه حداقل
+      یک عدد وارد کنی...')"
+  - key: msg_noa_karbri_sbt_shd_n_nhala_ltfaan_akshai_mlk_ra_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نوع کاربری ثبت شد: \\n\\nحالا
+      لطفاً عکس‌های ملک را ا...')"
+  - key: msg_paian_arsal_aks
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پایان ارسال عکس')"
+  - key: msg_ltfaan_akshai_mlk_ra_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً عکس‌های ملک را ارسال کنید.')"
+  - key: msg_ltfaan_noa_karbri_mlk_ra_ba_astfadh_az_dkmhhai_zir_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً نوع کاربری ملک را با استفاده
+      از دکمه‌های زیر...')"
+  - key: msg_ltfaan_fght_aks_arsal_knyd_ia_brai_atmam_roi_dkmh_paian_arsal_aks_klik_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً فقط عکس ارسال کنید یا برای
+      اتمام روی دکمه 'پ...')"
+  - key: msg_aksi_driaft_nshd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'عکسی دریافت نشد.')"
+  - key: 
+      msg_mrhlh_arsal_aksha_tmam_shd_ltfaan_link_pst_ainstagram_mrbot_bh_ain_mlk_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مرحله ارسال عکس‌ها تمام شد. لطفاً
+      لینک پست اینستاگ...')"
+  - key: 
+      msg_link_pst_ainstagram_sbt_shd_agr_tozihat_tkmili_daryd_oard_knyd_dr_ghir_ain_sort_roi_skip_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لینک پست اینستاگرام ثبت شد. اگر
+      توضیحات تکمیلی دار...')"
+  - key: success_mshkhsat_mlk_ba_mofghit_driaft_o_brai_admin_arsal_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مشخصات ملک با موفقیت دریافت و
+      برای ادمین ارسال شد.')"
+  - key: msg_ndard
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ندارد')"
+  - key: msg_mshkhsat_mlk_bdon_tozihat_tkmili_driaft_o_brai_admin_arsal_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مشخصات ملک بدون توضیحات تکمیلی
+      دریافت و برای ادمین...')"
+  - key: msg_sbt_mlk_jdyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✨ ثبت ملک جدید ✨')"
+  - key: msg_namshkhs
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نامشخص')"
+  - key: msg_aadrs_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🔑 **آدرس:** \\n')"
+  - key: msg_ghimt_toman_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '💰 **قیمت:** تومان\\n')"
+  - key: msg_mtrazh_mtr_mrba_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📐 **متراژ:** متر مربع\\n')"
+  - key: msg_noa_karbri_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🏢 **نوع کاربری:** \\n')"
+  - key: msg_tadad_akshai_arsali_add_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📸 **تعداد عکس‌های ارسالی:** عدد\\\
+      n')"
+  - key: msg_link_pst_ainstagram_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🔗 **لینک پست اینستاگرام:** \\\
+      n')"
+  - key: msg_tozihat_tkmili_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📝 **توضیحات تکمیلی:** \\n\\n')"
+  - key: msg_link_admin_tnzim_nshdh_ast
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لینک ادمین تنظیم نشده است.')"
+  - key: msg_brai_atlaaat_bishtr_ba_admin_tmas_bgiryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'برای اطلاعات بیشتر با ادمین تماس
+      بگیرید')"
+  - key: msg_amliat_sbt_mlk_lgho_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'عملیات ثبت ملک لغو شد.')"
+  - key: msg_mskoni_tjari_adari_ghirh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '^(مسکونی|تجاری|اداری|غیره)$')"

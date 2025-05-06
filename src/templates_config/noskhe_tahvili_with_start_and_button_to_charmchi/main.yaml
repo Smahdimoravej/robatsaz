@@ -144,3 +144,74 @@ msg_gzarsh_shma_arsal_shd: ✅ گزارش شما ارسال شد.
 # - noskhe_tahvili_with_start_and_button_to_charmchi\main.py:336: "❌ ابتدا با /start لاگین کنید."
 msg_abtda_ba_start_lagin_knyd: ❌ ابتدا با /start لاگین کنید.
 
+customizable_items:
+  - key: msg_nmaish_ozaif
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نمایش وظایف')"
+  - key: add_afzodn_ozife
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'افزودن وظیفه')"
+  - key: add_afzodn_karbr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'افزودن کاربر')"
+  - key: delete_hzf_karbr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'حذف کاربر')"
+  - key: msg_list_karbran
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لیست کاربران')"
+  - key: delete_hzf_ozife
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'حذف وظیفه')"
+  - key: msg_shma_admin_hstyd_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ شما ادمین هستید، انتخاب کنید')"
+  - key: msg_shma_ghblaan_lagin_krdhayd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ شما قبلاً لاگین کرده‌اید، !')"
+  - key: login_orod
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ورود')"
+  - key: msg_ltfaan_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً انتخاب کنید')"
+  - key: msg_ltfa_psord_khod_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفا پسورد خود را وارد کنید')"
+  - key: msg_khosh_aamdyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ خوش آمدید !')"
+  - key: msg_psord_ashtbah_ast_ltfa_dobarh_start_ra_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ پسورد اشتباه است. لطفا دوباره
+      /start را بزنید.')"
+  - key: msg_ltfaan_nam_karmnd_mordnzr_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً نام کارمند موردنظر را انتخاب
+      کنید')"
+  - key: msg_ozaif_shma
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'وظایف شما')"
+  - key: msg_shma_ozifhai_ndaryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شما وظیفه‌ای ندارید.')"
+  - key: msg_ozaif_karbr_iaft_nshd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ وظایف کاربر یافت نشد.')"
+  - key: msg_ozife
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'وظیفه')"
+  - key: msg_ltfaan_karmnd_mordnzr_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً کارمند موردنظر را انتخاب
+      کنید')"
+  - key: msg_ltfaan_mtn_ozifh_brai_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً متن وظیفه برای را وارد کنید')"
+  - key: add_ozifh_azafh_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ وظیفه اضافه شد.')"
+  - key: msg_ozifh_jdyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'وظیفه جدید')"
+  - key: msg_ltfaan_nam_karmnd_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً نام کارمند را وارد کنید')"
+  - key: msg_ltfaan_psord_karmnd_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً پسورد کارمند را وارد کنید')"
+  - key: success_karmnd_ba_mofghit_azafh_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ کارمند با موفقیت اضافه شد.')"
+  - key: add_ain_karmnd_ghblaan_azafh_shdh_ast
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ این کارمند قبلاً اضافه شده است.')"
+  - key: delete_karmnd_hzf_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ کارمند حذف شد.')"
+  - key: msg_list_karmndan_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لیست کارمندان:\\n')"
+  - key: msg_hich_karmndi_sbt_nshdh_ast
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ هیچ کارمندی ثبت نشده است.')"
+  - key: msg_ltfaan_ozifh_mordnzr_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً وظیفه موردنظر را انتخاب
+      کنید')"
+  - key: delete_ozifh_hzf_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ وظیفه '' حذف شد.')"
+  - key: msg_gzarsh_shma_arsal_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ گزارش شما ارسال شد.')"
+  - key: msg_abtda_ba_start_lagin_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ ابتدا با /start لاگین کنید.')"
