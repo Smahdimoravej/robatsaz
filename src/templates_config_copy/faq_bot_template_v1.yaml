@@ -1,0 +1,20 @@
+# Configuration for FAQ Bot Template v1
+
+# اختیاری: این اطلاعات می توانند در YAML هم باشند یا فقط در لیست TEMPLATES در main.py
+# template_id: faq_bot_template_v1
+# template_name: ربات سوالات متداول ساده
+
+# لیست آیتم هایی که کاربر می تواند شخصی سازی کند
+customizable_items:
+  - key: welcome_msg
+    prompt: " لطفاً متن پیام خوش‌آمدگویی ربات را وارد کنید:"
+  # default: خوش آمدید! چگونه می‌توانم به شما کمک کنم؟ # اگر متون پیش‌فرض دارید اضافه کنید
+  - key: btn_1_caption
+    prompt: "لطفاً متن دکمه اول (سوال اول) را وارد کنید:"
+  - key: btn_1_answer
+    prompt: "لطفاً پاسخ سوال اول را وارد کنید:"
+  - key: btn_2_caption
+    prompt: "لطفاً متن دکمه دوم (سوال دوم) را وارد کنید:"
+  - key: btn_2_answer
+    prompt: "لطفاً پاسخ سوال دوم را وارد کنید:"
+  # ... برای هر بخش قابل شخصی سازی در قالب FAQ این الگو را تکرار کنید
