@@ -7,190 +7,193 @@
 # مقدار YAML برای هر کلید، متن فارسی استاندارد شده (غیر پویا) را از بخش‌های literal رشته اصلی نشان می‌دهد.
 
 # Occurrences:
-# - melk\main.py:87: "شما اجازه دسترسی به این ربات را ندارید."
-# - melk\main.py:104: "شما اجازه دسترسی به این ربات را ندارید."
-msg_shma_ajazh_dstrsi_bh_ain_rbat_ra_ndaryd: شما اجازه دسترسی به این ربات را ندارید.
+# - melk/main.py:87: "شما اجازه دسترسی به این ربات را ندارید."
+# - melk/main.py:104: "شما اجازه دسترسی به این ربات را ندارید."
+msg_shma_ajazh_dstrsi_bh_ain_rbat_ra_ndaryd: شما اجازه دسترسی به این ربات را 
+  ندارید.
 
 # Occurrences:
-# - melk\main.py:92: "ثبت مشخصات ملک"
+# - melk/main.py:92: "ثبت مشخصات ملک"
 msg_sbt_mshkhsat_mlk: ثبت مشخصات ملک
 
 # Occurrences:
-# - melk\main.py:95: "سلام! برای ثبت مشخصات ملک، روی دکمه زیر کلیک کنید:"
-msg_slam_brai_sbt_mshkhsat_mlk_roi_dkmh_zir_klik_knyd: سلام! برای ثبت مشخصات ملک،
-  روی دکمه زیر کلیک کنید
+# - melk/main.py:95: "سلام! برای ثبت مشخصات ملک، روی دکمه زیر کلیک کنید:"
+msg_slam_brai_sbt_mshkhsat_mlk_roi_dkmh_zir_klik_knyd: سلام! برای ثبت مشخصات 
+  ملک، روی دکمه زیر کلیک کنید
 
 # Occurrences:
-# - melk\main.py:111: "لطفاً آدرس ملک را وارد کنید:"
+# - melk/main.py:111: "لطفاً آدرس ملک را وارد کنید:"
 msg_ltfaan_aadrs_mlk_ra_oard_knyd: لطفاً آدرس ملک را وارد کنید
 
 # Occurrences:
-# - melk\main.py:126: "خطا: آدرس نمی‌تواند خالی باشد. لطفاً آدرس ملک را وارد کنید:"
+# - melk/main.py:126: "خطا: آدرس نمی‌تواند خالی باشد. لطفاً آدرس ملک را وارد کنید:"
 error_khta_aadrs_nmitoand_khali_bashd_ltfaan_aadrs_mlk_ra_oard_knyd: 'خطا: آدرس نمی‌تواند
   خالی باشد. لطفاً آدرس ملک را وارد کنید'
 
 # Occurrences:
-# - melk\main.py:132: "آدرس ثبت شد. لطفاً قیمت ملک را (به تومان) وارد کنید:"
-msg_aadrs_sbt_shd_ltfaan_ghimt_mlk_ra_bh_toman_oard_knyd: آدرس ثبت شد. لطفاً قیمت
-  ملک را (به تومان) وارد کنید
+# - melk/main.py:132: "آدرس ثبت شد. لطفاً قیمت ملک را (به تومان) وارد کنید:"
+msg_aadrs_sbt_shd_ltfaan_ghimt_mlk_ra_bh_toman_oard_knyd: آدرس ثبت شد. لطفاً 
+  قیمت ملک را (به تومان) وارد کنید
 
 # Occurrences:
-# - melk\main.py:144: "خطا: قیمت نمی‌تواند منفی باشد. لطفاً قیمت صحیح را وارد کنید:"
+# - melk/main.py:144: "خطا: قیمت نمی‌تواند منفی باشد. لطفاً قیمت صحیح را وارد کنید:"
 error_khta_ghimt_nmitoand_mnfi_bashd_ltfaan_ghimt_shih_ra_oard_knyd: 'خطا: قیمت نمی‌تواند
   منفی باشد. لطفاً قیمت صحیح را وارد کنید'
 
 # Occurrences:
-# - melk\main.py:150: "قیمت ثبت شد. لطفاً متراژ ملک را (به متر مربع) وارد کنید:"
-msg_ghimt_sbt_shd_ltfaan_mtrazh_mlk_ra_bh_mtr_mrba_oard_knyd: قیمت ثبت شد. لطفاً متراژ
-  ملک را (به متر مربع) وارد کنید
+# - melk/main.py:150: "قیمت ثبت شد. لطفاً متراژ ملک را (به متر مربع) وارد کنید:"
+msg_ghimt_sbt_shd_ltfaan_mtrazh_mlk_ra_bh_mtr_mrba_oard_knyd: قیمت ثبت شد. لطفاً
+  متراژ ملک را (به متر مربع) وارد کنید
 
 # Occurrences:
-# - melk\main.py:156: "خطا: لطفاً قیمت را فقط به صورت عدد وارد کنید:"
+# - melk/main.py:156: "خطا: لطفاً قیمت را فقط به صورت عدد وارد کنید:"
 error_khta_ltfaan_ghimt_ra_fght_bh_sort_add_oard_knyd: 'خطا: لطفاً قیمت را فقط به
   صورت عدد وارد کنید'
 
 # Occurrences:
-# - melk\main.py:166: "خطا: متراژ نمی‌تواند خالی باشد. لطفاً متراژ ملک را وارد کنید:"
+# - melk/main.py:166: "خطا: متراژ نمی‌تواند خالی باشد. لطفاً متراژ ملک را وارد کنید:"
 error_khta_mtrazh_nmitoand_khali_bashd_ltfaan_mtrazh_mlk_ra_oard_knyd: 'خطا: متراژ
   نمی‌تواند خالی باشد. لطفاً متراژ ملک را وارد کنید'
 
 # Occurrences:
-# - melk\main.py:174: "مسکونی"
-# - melk\main.py:174: "مسکونی"
+# - melk/main.py:174: "مسکونی"
+# - melk/main.py:174: "مسکونی"
 msg_mskony: مسکونی
 
 # Occurrences:
-# - melk\main.py:175: "تجاری"
-# - melk\main.py:175: "تجاری"
+# - melk/main.py:175: "تجاری"
+# - melk/main.py:175: "تجاری"
 msg_tjary: تجاری
 
 # Occurrences:
-# - melk\main.py:176: "اداری"
-# - melk\main.py:176: "اداری"
+# - melk/main.py:176: "اداری"
+# - melk/main.py:176: "اداری"
 msg_adary: اداری
 
 # Occurrences:
-# - melk\main.py:177: "غیره"
-# - melk\main.py:177: "غیره"
+# - melk/main.py:177: "غیره"
+# - melk/main.py:177: "غیره"
 msg_ghire: غیره
 
 # Occurrences:
-# - melk\main.py:182: "متراژ ثبت شد. لطفاً نوع کاربری ملک را انتخاب کنید:"
-msg_mtrazh_sbt_shd_ltfaan_noa_karbri_mlk_ra_antkhab_knyd: متراژ ثبت شد. لطفاً نوع
-  کاربری ملک را انتخاب کنید
+# - melk/main.py:182: "متراژ ثبت شد. لطفاً نوع کاربری ملک را انتخاب کنید:"
+msg_mtrazh_sbt_shd_ltfaan_noa_karbri_mlk_ra_antkhab_knyd: متراژ ثبت شد. لطفاً 
+  نوع کاربری ملک را انتخاب کنید
 
 # Occurrences:
-# - melk\main.py:191: "خطا: لطفاً متراژ را به همراه حداقل یک عدد وارد کنید (مثلا 120 متر)."
+# - melk/main.py:191: "خطا: لطفاً متراژ را به همراه حداقل یک عدد وارد کنید (مثلا 120 متر)."
 error_khta_ltfaan_mtrazh_ra_bh_hmrah_hdaghl_ik_add_oard_knyd_msla_120_mtr: 'خطا: لطفاً
   متراژ را به همراه حداقل یک عدد وارد کنید (مثلا 120 متر).'
 
 # Occurrences:
-# - melk\main.py:204: "نوع کاربری ثبت شد: {usage_type}\n\nحالا لطفاً عکس‌های ملک را ارسال کنید."
+# - melk/main.py:204: "نوع کاربری ثبت شد: {usage_type}\n\nحالا لطفاً عکس‌های ملک را ارسال کنید."
 msg_noa_karbri_sbt_shd_n_nhala_ltfaan_akshai_mlk_ra_arsal_knyd: 'نوع کاربری ثبت شد:
   \n\nحالا لطفاً عکس‌های ملک را ارسال کنید.'
 
 # Occurrences:
-# - melk\main.py:208: "پایان ارسال عکس"
+# - melk/main.py:208: "پایان ارسال عکس"
 msg_paian_arsal_aks: پایان ارسال عکس
 
 # Occurrences:
-# - melk\main.py:215: "لطفاً عکس‌های ملک را ارسال کنید."
+# - melk/main.py:215: "لطفاً عکس‌های ملک را ارسال کنید."
 msg_ltfaan_akshai_mlk_ra_arsal_knyd: لطفاً عکس‌های ملک را ارسال کنید.
 
 # Occurrences:
-# - melk\main.py:225: "لطفاً نوع کاربری ملک را با استفاده از دکمه‌های زیر انتخاب کنید:"
-msg_ltfaan_noa_karbri_mlk_ra_ba_astfadh_az_dkmhhai_zir_antkhab_knyd: لطفاً نوع کاربری
-  ملک را با استفاده از دکمه‌های زیر انتخاب کنید
+# - melk/main.py:225: "لطفاً نوع کاربری ملک را با استفاده از دکمه‌های زیر انتخاب کنید:"
+msg_ltfaan_noa_karbri_mlk_ra_ba_astfadh_az_dkmhhai_zir_antkhab_knyd: لطفاً نوع 
+  کاربری ملک را با استفاده از دکمه‌های زیر انتخاب کنید
 
 # Occurrences:
-# - melk\main.py:247: "لطفاً فقط عکس ارسال کنید یا برای اتمام روی دکمه 'پایان ارسال عکس' کلیک کنید."
-msg_ltfaan_fght_aks_arsal_knyd_ia_brai_atmam_roi_dkmh_paian_arsal_aks_klik_knyd: لطفاً
-  فقط عکس ارسال کنید یا برای اتمام روی دکمه 'پایان ارسال عکس' کلیک کنید.
+# - melk/main.py:247: "لطفاً فقط عکس ارسال کنید یا برای اتمام روی دکمه 'پایان ارسال عکس' کلیک کنید."
+msg_ltfaan_fght_aks_arsal_knyd_ia_brai_atmam_roi_dkmh_paian_arsal_aks_klik_knyd: 
+  لطفاً فقط عکس ارسال کنید یا برای اتمام روی دکمه 'پایان ارسال عکس' کلیک کنید.
 
 # Occurrences:
-# - melk\main.py:264: "عکسی دریافت نشد."
+# - melk/main.py:264: "عکسی دریافت نشد."
 msg_aksi_driaft_nshd: عکسی دریافت نشد.
 
 # Occurrences:
-# - melk\main.py:267: "مرحله ارسال عکس‌ها تمام شد. لطفاً لینک پست اینستاگرام مربوط به این ملک را وارد کنید:"
-msg_mrhlh_arsal_aksha_tmam_shd_ltfaan_link_pst_ainstagram_mrbot_bh_ain_mlk_ra_oard_knyd: مرحله
-  ارسال عکس‌ها تمام شد. لطفاً لینک پست اینستاگرام مربوط به این ملک را وارد کنید
+# - melk/main.py:267: "مرحله ارسال عکس‌ها تمام شد. لطفاً لینک پست اینستاگرام مربوط به این ملک را وارد کنید:"
+msg_mrhlh_arsal_aksha_tmam_shd_ltfaan_link_pst_ainstagram_mrbot_bh_ain_mlk_ra_oard_knyd: 
+  مرحله ارسال عکس‌ها تمام شد. لطفاً لینک پست اینستاگرام مربوط به این ملک را وارد
+  کنید
 
 # Occurrences:
-# - melk\main.py:281: "لینک پست اینستاگرام ثبت شد. اگر توضیحات تکمیلی دارید وارد کنید، در غیر این صورت روی /skip بزنید:"
-msg_link_pst_ainstagram_sbt_shd_agr_tozihat_tkmili_daryd_oard_knyd_dr_ghir_ain_sort_roi_skip_bznyd: لینک
-  پست اینستاگرام ثبت شد. اگر توضیحات تکمیلی دارید وارد کنید، در غیر این صورت روی /skip
-  بزنید
+# - melk/main.py:281: "لینک پست اینستاگرام ثبت شد. اگر توضیحات تکمیلی دارید وارد کنید، در غیر این صورت روی /skip بزنید:"
+msg_link_pst_ainstagram_sbt_shd_agr_tozihat_tkmili_daryd_oard_knyd_dr_ghir_ain_sort_roi_skip_bznyd: 
+  لینک پست اینستاگرام ثبت شد. اگر توضیحات تکمیلی دارید وارد کنید، در غیر این 
+  صورت روی /skip بزنید
 
 # Occurrences:
-# - melk\main.py:296: "مشخصات ملک با موفقیت دریافت و برای ادمین ارسال شد."
-success_mshkhsat_mlk_ba_mofghit_driaft_o_brai_admin_arsal_shd: مشخصات ملک با موفقیت
-  دریافت و برای ادمین ارسال شد.
+# - melk/main.py:296: "مشخصات ملک با موفقیت دریافت و برای ادمین ارسال شد."
+success_mshkhsat_mlk_ba_mofghit_driaft_o_brai_admin_arsal_shd: مشخصات ملک با 
+  موفقیت دریافت و برای ادمین ارسال شد.
 
 # Occurrences:
-# - melk\main.py:302: "ندارد"
-# - melk\main.py:328: "ندارد"
+# - melk/main.py:302: "ندارد"
+# - melk/main.py:328: "ندارد"
 msg_ndard: ندارد
 
 # Occurrences:
-# - melk\main.py:307: "مشخصات ملک بدون توضیحات تکمیلی دریافت و برای ادمین ارسال شد."
-msg_mshkhsat_mlk_bdon_tozihat_tkmili_driaft_o_brai_admin_arsal_shd: مشخصات ملک بدون
-  توضیحات تکمیلی دریافت و برای ادمین ارسال شد.
+# - melk/main.py:307: "مشخصات ملک بدون توضیحات تکمیلی دریافت و برای ادمین ارسال شد."
+msg_mshkhsat_mlk_bdon_tozihat_tkmili_driaft_o_brai_admin_arsal_shd: مشخصات ملک 
+  بدون توضیحات تکمیلی دریافت و برای ادمین ارسال شد.
 
 # Occurrences:
-# - melk\main.py:320: "✨ ثبت ملک جدید ✨\n\n"
+# - melk/main.py:320: "✨ ثبت ملک جدید ✨\n\n"
 msg_sbt_mlk_jdyd: ✨ ثبت ملک جدید ✨
 
 # Occurrences:
-# - melk\main.py:321: "نامشخص"
-# - melk\main.py:322: "نامشخص"
-# - melk\main.py:323: "نامشخص"
-# - melk\main.py:324: "نامشخص"
-# - melk\main.py:327: "نامشخص"
+# - melk/main.py:321: "نامشخص"
+# - melk/main.py:322: "نامشخص"
+# - melk/main.py:323: "نامشخص"
+# - melk/main.py:324: "نامشخص"
+# - melk/main.py:327: "نامشخص"
 msg_namshkhs: نامشخص
 
 # Occurrences:
-# - melk\main.py:321: "🔑 **آدرس:** {_FSTRING_EXPR_ERROR_}\n"
+# - melk/main.py:321: "🔑 **آدرس:** {_FSTRING_EXPR_ERROR_}\n"
 msg_aadrs_n: 🔑 **آدرس:** \n
 
 # Occurrences:
-# - melk\main.py:322: "💰 **قیمت:** {_FSTRING_EXPR_ERROR_} تومان\n"
+# - melk/main.py:322: "💰 **قیمت:** {_FSTRING_EXPR_ERROR_} تومان\n"
 msg_ghimt_toman_n: 💰 **قیمت:** تومان\n
 
 # Occurrences:
-# - melk\main.py:323: "📐 **متراژ:** {_FSTRING_EXPR_ERROR_} متر مربع\n"
+# - melk/main.py:323: "📐 **متراژ:** {_FSTRING_EXPR_ERROR_} متر مربع\n"
 msg_mtrazh_mtr_mrba_n: 📐 **متراژ:** متر مربع\n
 
 # Occurrences:
-# - melk\main.py:324: "🏢 **نوع کاربری:** {_FSTRING_EXPR_ERROR_}\n"
+# - melk/main.py:324: "🏢 **نوع کاربری:** {_FSTRING_EXPR_ERROR_}\n"
 msg_noa_karbri_n: 🏢 **نوع کاربری:** \n
 
 # Occurrences:
-# - melk\main.py:325: "📸 **تعداد عکس‌های ارسالی:** {photo_count} عدد\n"
+# - melk/main.py:325: "📸 **تعداد عکس‌های ارسالی:** {photo_count} عدد\n"
 msg_tadad_akshai_arsali_add_n: 📸 **تعداد عکس‌های ارسالی:** عدد\n
 
 # Occurrences:
-# - melk\main.py:327: "🔗 **لینک پست اینستاگرام:** {_FSTRING_EXPR_ERROR_}\n"
+# - melk/main.py:327: "🔗 **لینک پست اینستاگرام:** {_FSTRING_EXPR_ERROR_}\n"
 msg_link_pst_ainstagram_n: 🔗 **لینک پست اینستاگرام:** \n
 
 # Occurrences:
-# - melk\main.py:328: "📝 **توضیحات تکمیلی:** {_FSTRING_EXPR_ERROR_}\n\n"
+# - melk/main.py:328: "📝 **توضیحات تکمیلی:** {_FSTRING_EXPR_ERROR_}\n\n"
 msg_tozihat_tkmili_n_n: 📝 **توضیحات تکمیلی:** \n\n
 
 # Occurrences:
-# - melk\main.py:329: "لینک ادمین تنظیم نشده است."
+# - melk/main.py:329: "لینک ادمین تنظیم نشده است."
 msg_link_admin_tnzim_nshdh_ast: لینک ادمین تنظیم نشده است.
 
 # Occurrences:
-# - melk\main.py:329: "برای اطلاعات بیشتر با ادمین تماس بگیرید: {_FSTRING_EXPR_ERROR_}"
-msg_brai_atlaaat_bishtr_ba_admin_tmas_bgiryd: برای اطلاعات بیشتر با ادمین تماس بگیرید
+# - melk/main.py:329: "برای اطلاعات بیشتر با ادمین تماس بگیرید: {_FSTRING_EXPR_ERROR_}"
+msg_brai_atlaaat_bishtr_ba_admin_tmas_bgiryd: برای اطلاعات بیشتر با ادمین تماس 
+  بگیرید
 
 # Occurrences:
-# - melk\main.py:373: "عملیات ثبت ملک لغو شد."
+# - melk/main.py:373: "عملیات ثبت ملک لغو شد."
 msg_amliat_sbt_mlk_lgho_shd: عملیات ثبت ملک لغو شد.
 
 # Occurrences:
-# - melk\main.py:398: "^(مسکونی|تجاری|اداری|غیره)$"
+# - melk/main.py:398: "^(مسکونی|تجاری|اداری|غیره)$"
 msg_mskoni_tjari_adari_ghirh: ^(مسکونی|تجاری|اداری|غیره)$
 
 customizable_items:
@@ -233,7 +236,8 @@ customizable_items:
   - key: msg_mtrazh_sbt_shd_ltfaan_noa_karbri_mlk_ra_antkhab_knyd
     prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'متراژ ثبت شد. لطفاً نوع کاربری
       ملک را انتخاب کنید')"
-  - key: error_khta_ltfaan_mtrazh_ra_bh_hmrah_hdaghl_ik_add_oard_knyd_msla_120_mtr
+  - key: 
+      error_khta_ltfaan_mtrazh_ra_bh_hmrah_hdaghl_ik_add_oard_knyd_msla_120_mtr
     prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا: لطفاً متراژ را به همراه حداقل
       یک عدد وارد کنی...')"
   - key: msg_noa_karbri_sbt_shd_n_nhala_ltfaan_akshai_mlk_ra_arsal_knyd
@@ -246,7 +250,8 @@ customizable_items:
   - key: msg_ltfaan_noa_karbri_mlk_ra_ba_astfadh_az_dkmhhai_zir_antkhab_knyd
     prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً نوع کاربری ملک را با استفاده
       از دکمه‌های زیر...')"
-  - key: msg_ltfaan_fght_aks_arsal_knyd_ia_brai_atmam_roi_dkmh_paian_arsal_aks_klik_knyd
+  - key: 
+      msg_ltfaan_fght_aks_arsal_knyd_ia_brai_atmam_roi_dkmh_paian_arsal_aks_klik_knyd
     prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً فقط عکس ارسال کنید یا برای
       اتمام روی دکمه 'پ...')"
   - key: msg_aksi_driaft_nshd

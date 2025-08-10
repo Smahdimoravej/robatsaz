@@ -1,0 +1,1061 @@
+# این فایل به صورت خودکار توسط اسکریپت CST تولید شده است. آن را دستی ویرایش نکنید.
+# پیام‌های موجود در این فایل از یک فایل منبع پایتون استخراج شده‌اند.
+# پیام‌ها بر اساس کلید منحصر به فردشان گروه‌بندی و بر اساس اولین رخداد در فایل منبع مرتب شده‌اند.
+# هر پیام، رخدادهای اصلی خود در کد (مسیر_فایل_نسبی:شماره_خط: "Snippet اصلی") را لیست می‌کند.
+# Snippet شامل جایگزین‌هایی برای عبارت‌های f-string ({_FSTRING_EXPR_ERROR_}) و بخش‌های غیر رشته‌ای الحاق شده ({_NON_LITERAL_PART_}) است.
+# Docstringها و پیام‌های داخل فراخوانی print()/logging()/DB فیلتر شده‌اند.
+# مقدار YAML برای هر کلید، متن فارسی استاندارد شده (غیر پویا) را از بخش‌های literal رشته اصلی نشان می‌دهد.
+
+# Occurrences:
+# - cloth/main.py:33: "ADMIN_CHAT_ID با مقدار {ADMIN_CHAT_ID} تنظیم شده است."
+msg_admin_chat_id_ba_mghdar_tnzim_shdh_ast: ADMIN_CHAT_ID با مقدار تنظیم شده 
+  است.
+
+# Occurrences:
+# - cloth/main.py:60: "لنین"
+msg_lnin: لنین
+
+# Occurrences:
+# - cloth/main.py:61: "کرپ"
+msg_krp: کرپ
+
+# Occurrences:
+# - cloth/main.py:62: "ریون"
+msg_rion: ریون
+
+# Occurrences:
+# - cloth/main.py:65: "پنبه"
+# - cloth/main.py:75: "پنبه"
+msg_pnbe: پنبه
+
+# Occurrences:
+# - cloth/main.py:66: "ابریشم"
+msg_abrishm: ابریشم
+
+# Occurrences:
+# - cloth/main.py:67: "ویسکوز"
+msg_oiskoz: ویسکوز
+
+# Occurrences:
+# - cloth/main.py:70: "جین"
+# - cloth/main.py:94: "جین"
+msg_jin: جین
+
+# Occurrences:
+# - cloth/main.py:71: "گاباردین"
+msg_gabardin: گاباردین
+
+# Occurrences:
+# - cloth/main.py:72: "کشی"
+msg_kshy: کشی
+
+# Occurrences:
+# - cloth/main.py:76: "حریر"
+msg_hrir: حریر
+
+# Occurrences:
+# - cloth/main.py:77: "مخمل"
+msg_mkhml: مخمل
+
+# Occurrences:
+# - cloth/main.py:84: "بلند رسمی"
+msg_blnd_rsmy: بلند رسمی
+
+# Occurrences:
+# - cloth/main.py:85: "کوتاه کژوال"
+msg_kotah_kzhoal: کوتاه کژوال
+
+# Occurrences:
+# - cloth/main.py:86: "اسپرت"
+msg_asprt: اسپرت
+
+# Occurrences:
+# - cloth/main.py:89: "شب"
+msg_shb: شب
+
+# Occurrences:
+# - cloth/main.py:90: "روزمره"
+msg_rozmre: روزمره
+
+# Occurrences:
+# - cloth/main.py:91: "کوکتل"
+msg_koktl: کوکتل
+
+# Occurrences:
+# - cloth/main.py:95: "پارچه‌ای رسمی"
+msg_parchehai_rsmy: پارچه‌ای رسمی
+
+# Occurrences:
+# - cloth/main.py:96: "اسپرت (گرمکن)"
+msg_asprt_grmkn: اسپرت (گرمکن)
+
+# Occurrences:
+# - cloth/main.py:99: "پلیسه"
+msg_plise: پلیسه
+
+# Occurrences:
+# - cloth/main.py:100: "مدادی"
+msg_mdady: مدادی
+
+# Occurrences:
+# - cloth/main.py:101: "میدی"
+msg_mydy: میدی
+
+# Occurrences:
+# - cloth/main.py:110: "مشکی"
+msg_mshky: مشکی
+
+# Occurrences:
+# - cloth/main.py:110: "سفید"
+msg_sfyd: سفید
+
+# Occurrences:
+# - cloth/main.py:110: "آبی"
+msg_aaby: آبی
+
+# Occurrences:
+# - cloth/main.py:111: "قرمز"
+msg_ghrmz: قرمز
+
+# Occurrences:
+# - cloth/main.py:111: "سبز"
+msg_sbz: سبز
+
+# Occurrences:
+# - cloth/main.py:111: "زرد"
+msg_zrd: زرد
+
+# Occurrences:
+# - cloth/main.py:112: "قهوه‌ای"
+msg_ghhohay: قهوه‌ای
+
+# Occurrences:
+# - cloth/main.py:112: "طوسی"
+msg_tosy: طوسی
+
+# Occurrences:
+# - cloth/main.py:112: "صورتی"
+msg_sorty: صورتی
+
+# Occurrences:
+# - cloth/main.py:113: "بنفش"
+msg_bnfsh: بنفش
+
+# Occurrences:
+# - cloth/main.py:113: "نارنجی"
+msg_narnjy: نارنجی
+
+# Occurrences:
+# - cloth/main.py:113: "زرشکی"
+msg_zrshky: زرشکی
+
+# Occurrences:
+# - cloth/main.py:117: "آذربایجان شرقی"
+msg_aazrbaijan_shrghy: آذربایجان شرقی
+
+# Occurrences:
+# - cloth/main.py:117: "آذربایجان غربی"
+msg_aazrbaijan_ghrby: آذربایجان غربی
+
+# Occurrences:
+# - cloth/main.py:117: "اردبیل"
+msg_ardbil: اردبیل
+
+# Occurrences:
+# - cloth/main.py:118: "اصفهان"
+msg_asfhan: اصفهان
+
+# Occurrences:
+# - cloth/main.py:118: "البرز"
+msg_albrz: البرز
+
+# Occurrences:
+# - cloth/main.py:118: "ایلام"
+msg_ailam: ایلام
+
+# Occurrences:
+# - cloth/main.py:119: "بوشهر"
+msg_boshhr: بوشهر
+
+# Occurrences:
+# - cloth/main.py:119: "تهران"
+msg_thran: تهران
+
+# Occurrences:
+# - cloth/main.py:119: "چهارمحال و بختیاری"
+msg_cheharmhal_o_bkhtiary: چهارمحال و بختیاری
+
+# Occurrences:
+# - cloth/main.py:120: "خراسان جنوبی"
+msg_khrasan_jnoby: خراسان جنوبی
+
+# Occurrences:
+# - cloth/main.py:120: "خراسان رضوی"
+msg_khrasan_rzoy: خراسان رضوی
+
+# Occurrences:
+# - cloth/main.py:120: "خراسان شمالی"
+msg_khrasan_shmaly: خراسان شمالی
+
+# Occurrences:
+# - cloth/main.py:121: "خوزستان"
+msg_khozstan: خوزستان
+
+# Occurrences:
+# - cloth/main.py:121: "زنجان"
+msg_znjan: زنجان
+
+# Occurrences:
+# - cloth/main.py:121: "سمنان"
+msg_smnan: سمنان
+
+# Occurrences:
+# - cloth/main.py:122: "سیستان و بلوچستان"
+msg_sistan_o_blochstan: سیستان و بلوچستان
+
+# Occurrences:
+# - cloth/main.py:122: "فارس"
+msg_fars: فارس
+
+# Occurrences:
+# - cloth/main.py:122: "قزوین"
+msg_ghzoin: قزوین
+
+# Occurrences:
+# - cloth/main.py:123: "قم"
+msg_ghm: قم
+
+# Occurrences:
+# - cloth/main.py:123: "کردستان"
+msg_krdstan: کردستان
+
+# Occurrences:
+# - cloth/main.py:123: "کرمان"
+msg_krman: کرمان
+
+# Occurrences:
+# - cloth/main.py:124: "کرمانشاه"
+msg_krmanshae: کرمانشاه
+
+# Occurrences:
+# - cloth/main.py:124: "کهگیلویه و بویراحمد"
+msg_khgiloih_o_boirahmd: کهگیلویه و بویراحمد
+
+# Occurrences:
+# - cloth/main.py:124: "گلستان"
+msg_glstan: گلستان
+
+# Occurrences:
+# - cloth/main.py:125: "گیلان"
+msg_gilan: گیلان
+
+# Occurrences:
+# - cloth/main.py:125: "لرستان"
+msg_lrstan: لرستان
+
+# Occurrences:
+# - cloth/main.py:125: "مازندران"
+msg_mazndran: مازندران
+
+# Occurrences:
+# - cloth/main.py:126: "مرکزی"
+msg_mrkzy: مرکزی
+
+# Occurrences:
+# - cloth/main.py:126: "هرمزگان"
+msg_hrmzgan: هرمزگان
+
+# Occurrences:
+# - cloth/main.py:126: "همدان"
+msg_hmdan: همدان
+
+# Occurrences:
+# - cloth/main.py:127: "یزد"
+msg_izd: یزد
+
+# Occurrences:
+# - cloth/main.py:133: "۲ تا ۳ روز کاری"
+msg_ta_roz_kary: ۲ تا ۳ روز کاری
+
+# Occurrences:
+# - cloth/main.py:134: "۳ تا ۴ روز کاری"
+msg_ta_roz_kary_1: ۳ تا ۴ روز کاری
+
+# Occurrences:
+# - cloth/main.py:135: "۴ تا ۵ روز کاری"
+msg_ta_roz_kary_2: ۴ تا ۵ روز کاری
+
+# Occurrences:
+# - cloth/main.py:144: "کاربر {_FSTRING_EXPR_ERROR_} مکالمه را شروع کرد."
+msg_karbr_mkalmh_ra_shroa_krd: کاربر مکالمه را شروع کرد.
+
+# Occurrences:
+# - cloth/main.py:146: "سلام {_FSTRING_EXPR_ERROR_}! برای ثبت سفارش لباس، لطفا نوع لباس مورد نظرتون رو انتخاب کنید.\n\n"
+msg_slam_brai_sbt_sfarsh_lbas_ltfa_noa_lbas_mord_nzrton_ro_antkhab_knyd_n_n: 
+  سلام ! برای ثبت سفارش لباس، لطفا نوع لباس مورد نظرتون رو انتخاب کنید.\n\n
+
+# Occurrences:
+# - cloth/main.py:147: "هر زمان خواستید سفارش را لغو کنید، از دستور /cancel استفاده کنید."
+msg_hr_zman_khoastyd_sfarsh_ra_lgho_knyd_az_dstor_cancel_astfadh_knyd: هر زمان 
+  خواستید سفارش را لغو کنید، از دستور /cancel استفاده کنید.
+
+# Occurrences:
+# - cloth/main.py:151: "مانتو"
+# - cloth/main.py:173: "مانتو"
+# - cloth/main.py:457: "مانتو"
+msg_manto: مانتو
+
+# Occurrences:
+# - cloth/main.py:152: "پیراهن"
+# - cloth/main.py:173: "پیراهن"
+# - cloth/main.py:457: "پیراهن"
+msg_pirahn: پیراهن
+
+# Occurrences:
+# - cloth/main.py:153: "شلوار"
+# - cloth/main.py:173: "شلوار"
+# - cloth/main.py:457: "شلوار"
+msg_shloar: شلوار
+
+# Occurrences:
+# - cloth/main.py:154: "دامن"
+# - cloth/main.py:173: "دامن"
+# - cloth/main.py:457: "دامن"
+msg_damn: دامن
+
+# Occurrences:
+# - cloth/main.py:159: "لطفا نوع لباس را انتخاب کنید:"
+msg_ltfa_noa_lbas_ra_antkhab_knyd: لطفا نوع لباس را انتخاب کنید
+
+# Occurrences:
+# - cloth/main.py:184: "متاسفانه برای این نوع لباس، گزینه جنس پارچه تعریف نشده است. لطفا با پشتیبانی تماس بگیرید یا از /cancel استفاده کنید."
+msg_mtasfanh_brai_ain_noa_lbas_gzinh_jns_parcheh_tarif_nshdh_ast_ltfa_ba_pshtibani_tmas_bgiryd_ia_az_cancel_astfadh_knyd: 
+  متاسفانه برای این نوع لباس، گزینه جنس پارچه تعریف نشده است. لطفا با پشتیبانی 
+  تماس بگیرید یا از /cancel استفاده کنید.
+
+# Occurrences:
+# - cloth/main.py:194: "✅ نوع لباس '{chosen_item_type_name}' انتخاب شد.\n\nحالا لطفا جنس پارچه مورد نظرتان را انتخاب کنید:"
+msg_noa_lbas_antkhab_shd_n_nhala_ltfa_jns_parcheh_mord_nzrtan_ra_antkhab_knyd: ✅
+  نوع لباس '' انتخاب شد.\n\nحالا لطفا جنس پارچه مورد نظرتان را انتخاب کنید
+
+# Occurrences:
+# - cloth/main.py:211: "خطا در بازیابی اطلاعات لباس. لطفا از /start مجددا شروع کنید."
+# - cloth/main.py:260: "خطا در بازیابی اطلاعات لباس. لطفا از /start مجددا شروع کنید."
+error_khta_dr_baziabi_atlaaat_lbas_ltfa_az_start_mjdda_shroa_knyd: خطا در 
+  بازیابی اطلاعات لباس. لطفا از /start مجددا شروع کنید.
+
+# Occurrences:
+# - cloth/main.py:219: "جنس پارچه نامعتبر برای {chosen_item_type_id}: {fabric_id}"
+msg_jns_parcheh_namatbr_bray: جنس پارچه نامعتبر برای
+
+# Occurrences:
+# - cloth/main.py:220: "جنس پارچه نامعتبر. لطفا دوباره انتخاب کنید."
+msg_jns_parcheh_namatbr_ltfa_dobarh_antkhab_knyd: جنس پارچه نامعتبر. لطفا دوباره
+  انتخاب کنید.
+
+# Occurrences:
+# - cloth/main.py:233: "متاسفانه برای این نوع لباس، گزینه مدل/استایل تعریف نشده است. لطفا با پشتیبانی تماس بگیرید یا از /cancel استفاده کنید."
+msg_mtasfanh_brai_ain_noa_lbas_gzinh_mdl_astail_tarif_nshdh_ast_ltfa_ba_pshtibani_tmas_bgiryd_ia_az_cancel_astfadh_knyd: 
+  متاسفانه برای این نوع لباس، گزینه مدل/استایل تعریف نشده است. لطفا با پشتیبانی 
+  تماس بگیرید یا از /cancel استفاده کنید.
+
+# Occurrences:
+# - cloth/main.py:243: "✅ جنس پارچه '{chosen_fabric_name}' انتخاب شد.\n\nلطفا استایل/مدل لباس را انتخاب کنید:"
+msg_jns_parcheh_antkhab_shd_n_nltfa_astail_mdl_lbas_ra_antkhab_knyd: ✅ جنس پارچه
+  '' انتخاب شد.\n\nلطفا استایل/مدل لباس را انتخاب کنید
+
+# Occurrences:
+# - cloth/main.py:268: "استایل نامعتبر برای {chosen_item_type_id}: {style_id}"
+msg_astail_namatbr_bray: استایل نامعتبر برای
+
+# Occurrences:
+# - cloth/main.py:269: "استایل نامعتبر. لطفا دوباره انتخاب کنید."
+msg_astail_namatbr_ltfa_dobarh_antkhab_knyd: استایل نامعتبر. لطفا دوباره انتخاب 
+  کنید.
+
+# Occurrences:
+# - cloth/main.py:280: "✅ استایل '{chosen_style_name}' انتخاب شد.\n\nلطفا سایز لباس را وارد کنید (مثال: M یا 40):"
+msg_astail_antkhab_shd_n_nltfa_saiz_lbas_ra_oard_knyd_msal_m_ia_40: "✅ استایل '' انتخاب
+  شد.\\n\\nلطفا سایز لباس را وارد کنید (مثال: M یا 40)"
+
+# Occurrences:
+# - cloth/main.py:291: "سایز وارد شده معتبر نیست. لطفا یکی از سایزهای {_FSTRING_EXPR_ERROR_} را وارد کنید."
+msg_saiz_oard_shdh_matbr_nist_ltfa_iki_az_saizhai_ra_oard_knyd: سایز وارد شده 
+  معتبر نیست. لطفا یکی از سایزهای را وارد کنید.
+
+# Occurrences:
+# - cloth/main.py:310: "✅ سایز شما ثبت شد.\n\nحالا لطفا رنگ مورد نظرتان را انتخاب کنید:"
+msg_saiz_shma_sbt_shd_n_nhala_ltfa_rng_mord_nzrtan_ra_antkhab_knyd: ✅ سایز شما 
+  ثبت شد.\n\nحالا لطفا رنگ مورد نظرتان را انتخاب کنید
+
+# Occurrences:
+# - cloth/main.py:326: "ورودی نامعتبر. لطفا دوباره رنگ را انتخاب کنید یا /cancel کنید."
+login_orodi_namatbr_ltfa_dobarh_rng_ra_antkhab_knyd_ia_cancel_knyd: ورودی 
+  نامعتبر. لطفا دوباره رنگ را انتخاب کنید یا /cancel کنید.
+
+# Occurrences:
+# - cloth/main.py:333: "مشکلی در انتخاب رنگ پیش آمد. لطفا دوباره تلاش کنید یا /cancel کنید."
+msg_mshkli_dr_antkhab_rng_pish_aamd_ltfa_dobarh_tlash_knyd_ia_cancel_knyd: مشکلی
+  در انتخاب رنگ پیش آمد. لطفا دوباره تلاش کنید یا /cancel کنید.
+
+# Occurrences:
+# - cloth/main.py:336: "کاربر رنگ را انتخاب کرد: {chosen_color_name} (شناسه: {color_id})"
+msg_karbr_rng_ra_antkhab_krd_shnash: 'کاربر رنگ را انتخاب کرد: (شناسه: )'
+
+# Occurrences:
+# - cloth/main.py:352: "✅ رنگ '{chosen_color_name}' ثبت شد.\n\nلطفا استان خود را از لیست زیر انتخاب کنید:"
+msg_rng_sbt_shd_n_nltfa_astan_khod_ra_az_list_zir_antkhab_knyd: ✅ رنگ '' ثبت 
+  شد.\n\nلطفا استان خود را از لیست زیر انتخاب کنید
+
+# Occurrences:
+# - cloth/main.py:368: "ورودی نامعتبر. لطفا دوباره استان را انتخاب کنید یا /cancel کنید."
+login_orodi_namatbr_ltfa_dobarh_astan_ra_antkhab_knyd_ia_cancel_knyd: ورودی 
+  نامعتبر. لطفا دوباره استان را انتخاب کنید یا /cancel کنید.
+
+# Occurrences:
+# - cloth/main.py:376: "مشکلی در انتخاب استان پیش آمد. لطفا دوباره تلاش کنید یا /cancel کنید."
+msg_mshkli_dr_antkhab_astan_pish_aamd_ltfa_dobarh_tlash_knyd_ia_cancel_knyd: 
+  مشکلی در انتخاب استان پیش آمد. لطفا دوباره تلاش کنید یا /cancel کنید.
+
+# Occurrences:
+# - cloth/main.py:379: "کاربر مکان را انتخاب کرد: {chosen_province_name} (شناسه: {location_id})"
+msg_karbr_mkan_ra_antkhab_krd_shnash: 'کاربر مکان را انتخاب کرد: (شناسه: )'
+
+# Occurrences:
+# - cloth/main.py:384: "۴ تا ۷ روز کاری"
+msg_ta_roz_kary_3: ۴ تا ۷ روز کاری
+
+# Occurrences:
+# - cloth/main.py:388: "نامشخص"
+# - cloth/main.py:391: "نامشخص"
+# - cloth/main.py:395: "نامشخص"
+# - cloth/main.py:398: "نامشخص"
+# - cloth/main.py:399: "نامشخص"
+# - cloth/main.py:463: "نامشخص"
+# - cloth/main.py:470: "نامشخص"
+# - cloth/main.py:535: "نامشخص"
+# - cloth/main.py:541: "نامشخص"
+# - cloth/main.py:542: "نامشخص"
+# - cloth/main.py:543: "نامشخص"
+# - cloth/main.py:544: "نامشخص"
+# - cloth/main.py:545: "نامشخص"
+# - cloth/main.py:546: "نامشخص"
+msg_namshkhs: نامشخص
+
+# Occurrences:
+# - cloth/main.py:403: "جزئیات محاسبه در دسترس نیست."
+# - cloth/main.py:536: "جزئیات محاسبه در دسترس نیست."
+msg_jzyeiat_mhasbh_dr_dstrs_nist: جزئیات محاسبه در دسترس نیست.
+
+# Occurrences:
+# - cloth/main.py:413: "{final_price_value} تومان"
+msg_toman: تومان
+
+# Occurrences:
+# - cloth/main.py:420: "✨ **خلاصه سفارش شما:**\n\n"
+msg_khlash_sfarsh_shma: ✨ **خلاصه سفارش شما:**
+
+# Occurrences:
+# - cloth/main.py:421: "نوع لباس: **{chosen_item_type_name}**\n"
+msg_noa_lbas_n_1: 'نوع لباس: ****\n'
+
+# Occurrences:
+# - cloth/main.py:422: "جنس پارچه: **{chosen_fabric_name}**\n"
+msg_jns_parcheh_n_1: 'جنس پارچه: ****\n'
+
+# Occurrences:
+# - cloth/main.py:423: "مدل/استایل: **{chosen_style_name}**\n"
+msg_mdl_astail_n_1: 'مدل/استایل: ****\n'
+
+# Occurrences:
+# - cloth/main.py:424: "سایز: **{chosen_size}**\n"
+msg_saiz_n_1: 'سایز: ****\n'
+
+# Occurrences:
+# - cloth/main.py:425: "رنگ: **{chosen_color_name}**\n"
+msg_rng_n_1: 'رنگ: ****\n'
+
+# Occurrences:
+# - cloth/main.py:426: "استان مقصد: **{chosen_province_name}**\n"
+msg_astan_mghsd_n: 'استان مقصد: ****\n'
+
+# Occurrences:
+# - cloth/main.py:427: "زمان تقریبی ارسال: **{approx_delivery_time}**\n\n"
+msg_zman_tghribi_arsal_n_n: 'زمان تقریبی ارسال: ****\n\n'
+
+# Occurrences:
+# - cloth/main.py:428: "**قیمت نهایی: {final_price_formatted}**\n\n"
+msg_ghimt_nhaii_n_n: '**قیمت نهایی: **\n\n'
+
+# Occurrences:
+# - cloth/main.py:429: "**جزئیات محاسبه قیمت:**\n{price_calculation_details}\n\n"
+msg_jzyeiat_mhasbh_ghimt_n_n_n: '**جزئیات محاسبه قیمت:**\n\n\n'
+
+# Occurrences:
+# - cloth/main.py:430: "\nآیا اطلاعات فوق را تأیید می‌کنید؟"
+msg_aaia_atlaaat_fogh_ra_taiyd_miknyd: آیا اطلاعات فوق را تأیید می‌کنید؟
+
+# Occurrences:
+# - cloth/main.py:434: "✅ تأیید و ثبت سفارش"
+msg_taiyd_o_sbt_sfarsh: ✅ تأیید و ثبت سفارش
+
+# Occurrences:
+# - cloth/main.py:435: "❌ لغو سفارش"
+msg_lgho_sfarsh: ❌ لغو سفارش
+
+# Occurrences:
+# - cloth/main.py:459: "قیمت پایه ({item_type_name_display}): {base_price} تومان"
+msg_ghimt_paih_toman: 'قیمت پایه (): تومان'
+
+# Occurrences:
+# - cloth/main.py:465: "هزینه پارچه {fabric_name_display}: +{fabric_surcharge} تومان"
+msg_hzinh_parcheh_toman: 'هزینه پارچه : + تومان'
+
+# Occurrences:
+# - cloth/main.py:467: "پارچه {fabric_name_display}: بدون هزینه اضافی"
+msg_parcheh_bdon_hzinh_azafy: 'پارچه : بدون هزینه اضافی'
+
+# Occurrences:
+# - cloth/main.py:472: "هزینه استایل {style_name_display}: +{style_surcharge} تومان"
+msg_hzinh_astail_toman: 'هزینه استایل : + تومان'
+
+# Occurrences:
+# - cloth/main.py:474: "استایل {style_name_display}: بدون هزینه اضافی"
+msg_astail_bdon_hzinh_azafy: 'استایل : بدون هزینه اضافی'
+
+# Occurrences:
+# - cloth/main.py:493: "✅ سفارش شما با موفقیت تأیید شد! 🙏\n\n"
+success_sfarsh_shma_ba_mofghit_taiyd_shd: ✅ سفارش شما با موفقیت تأیید شد! 🙏
+
+# Occurrences:
+# - cloth/main.py:494: "برای نهایی کردن سفارش، لطفاً مبلغ را به اطلاعات زیر واریز کرده و سپس عکس رسید پرداخت را برای ربات ارسال کنید:\n\n"
+msg_brai_nhaii_krdn_sfarsh_ltfaan_mblgh_ra_bh_atlaaat_zir_oariz_krdh_o_sps_aks_rsyd_prdakht_ra_brai_rbat_arsal_knyd: 
+  برای نهایی کردن سفارش، لطفاً مبلغ را به اطلاعات زیر واریز کرده و سپس عکس رسید 
+  پرداخت را برای ربات ارسال کنید
+
+# Occurrences:
+# - cloth/main.py:495: "🏦 **اطلاعات حساب بانکی:**\n"
+msg_atlaaat_hsab_banki: 🏦 **اطلاعات حساب بانکی:**
+
+# Occurrences:
+# - cloth/main.py:496: "شماره کارت: `XXXXXXXXXXXXYYYY`\n"
+msg_shmarh_kart_xxxxxxxxxxxxyyyy: 'شماره کارت: `XXXXXXXXXXXXYYYY`'
+
+# Occurrences:
+# - cloth/main.py:497: "شماره حساب: `ZZZZZZZZ`\n"
+msg_shmarh_hsab_zzzzzzzz: 'شماره حساب: `ZZZZZZZZ`'
+
+# Occurrences:
+# - cloth/main.py:498: "نام صاحب حساب: `نام و نام خانوادگی`\n"
+msg_nam_sahb_hsab_nam_o_nam_khanoadgi: 'نام صاحب حساب: `نام و نام خانوادگی`'
+
+# Occurrences:
+# - cloth/main.py:499: "نام بانک: `نام بانک`\n\n"
+msg_nam_bank_nam_bank: 'نام بانک: `نام بانک`'
+
+# Occurrences:
+# - cloth/main.py:500: "بعد از واریز، **عکس رسید پرداخت** را مستقیماً برای ربات ارسال کنید.\n\n"
+msg_bad_az_oariz_aks_rsyd_prdakht_ra_mstghimaan_brai_rbat_arsal_knyd: بعد از 
+  واریز، **عکس رسید پرداخت** را مستقیماً برای ربات ارسال کنید.
+
+# Occurrences:
+# - cloth/main.py:501: "هر زمان خواستید، می‌توانید با دستور /cancel سفارش را لغو کنید."
+msg_hr_zman_khoastyd_mitoanyd_ba_dstor_cancel_sfarsh_ra_lgho_knyd: هر زمان 
+  خواستید، می‌توانید با دستور /cancel سفارش را لغو کنید.
+
+# Occurrences:
+# - cloth/main.py:520: "کاربر {_FSTRING_EXPR_ERROR_} پیامی ارسال کرد که عکس نیست یا عکس ندارد. Message ID: {_FSTRING_EXPR_ERROR_}"
+msg_karbr_piami_arsal_krd_kh_aks_nist_ia_aks_ndard_message_id: کاربر پیامی ارسال
+  کرد که عکس نیست یا عکس ندارد. Message ID
+
+# Occurrences:
+# - cloth/main.py:521: "لطفاً یک عکس معتبر برای رسید پرداخت ارسال کنید."
+msg_ltfaan_ik_aks_matbr_brai_rsyd_prdakht_arsal_knyd: لطفاً یک عکس معتبر برای 
+  رسید پرداخت ارسال کنید.
+
+# Occurrences:
+# - cloth/main.py:525: "کاربر {_FSTRING_EXPR_ERROR_} عکس پرداخت را ارسال کرد. File ID: {photo_file_id}"
+msg_karbr_aks_prdakht_ra_arsal_krd_file_id: کاربر عکس پرداخت را ارسال کرد. File 
+  ID
+
+# Occurrences:
+# - cloth/main.py:539: "✅ **رسید پرداخت جدید دریافت شد!**\n"
+msg_rsyd_prdakht_jdyd_driaft_shd_n: ✅ **رسید پرداخت جدید دریافت شد!**\n
+
+# Occurrences:
+# - cloth/main.py:540: "**از کاربر:** [{_FSTRING_EXPR_ERROR_}](tg://user?id={_FSTRING_EXPR_ERROR_})\n"
+msg_az_karbr_tg_user_id_n: '**از کاربر:** [](tg://user?id=)\n'
+
+# Occurrences:
+# - cloth/main.py:541: "**نوع لباس:** {_FSTRING_EXPR_ERROR_}\n"
+msg_noa_lbas_n: '**نوع لباس:** \n'
+
+# Occurrences:
+# - cloth/main.py:542: "**جنس پارچه:** {_FSTRING_EXPR_ERROR_}\n"
+msg_jns_parcheh_n: '**جنس پارچه:** \n'
+
+# Occurrences:
+# - cloth/main.py:543: "**مدل/استایل:** {_FSTRING_EXPR_ERROR_}\n"
+msg_mdl_astail_n: '**مدل/استایل:** \n'
+
+# Occurrences:
+# - cloth/main.py:544: "**سایز:** {_FSTRING_EXPR_ERROR_}\n"
+msg_saiz_n: '**سایز:** \n'
+
+# Occurrences:
+# - cloth/main.py:545: "**رنگ:** {_FSTRING_EXPR_ERROR_}\n"
+msg_rng_n: '**رنگ:** \n'
+
+# Occurrences:
+# - cloth/main.py:546: "**استان:** {_FSTRING_EXPR_ERROR_}\n"
+msg_astan_n: '**استان:** \n'
+
+# Occurrences:
+# - cloth/main.py:547: "**قیمت نهایی:** **{final_order_price_formatted}**\n"
+msg_ghimt_nhaii_n: '**قیمت نهایی:** ****\n'
+
+# Occurrences:
+# - cloth/main.py:548: "**جزئیات محاسبه:**\n{price_calculation_details_for_admin}\n"
+msg_jzyeiat_mhasbh_n_n: '**جزئیات محاسبه:**\n\n'
+
+# Occurrences:
+# - cloth/main.py:549: "**اطلاعات کامل:** `{_FSTRING_EXPR_ERROR_}`"
+msg_atlaaat_kaml: '**اطلاعات کامل:** ``'
+
+# Occurrences:
+# - cloth/main.py:557: "عکس پرداخت از کاربر {_FSTRING_EXPR_ERROR_} به ادمین {ADMIN_CHAT_ID} فوروارد شد و اطلاعات سفارش ارسال گردید."
+msg_aks_prdakht_az_karbr_bh_admin_foroard_shd_o_atlaaat_sfarsh_arsal_grdyd: عکس 
+  پرداخت از کاربر به ادمین فوروارد شد و اطلاعات سفارش ارسال گردید.
+
+# Occurrences:
+# - cloth/main.py:560: "متاسفانه مشکلی در ارسال رسید به ادمین پیش آمد. لطفا با پشتیبانی تماس بگیرید."
+# - cloth/main.py:563: "متاسفانه مشکلی در ارسال رسید به ادمین پیش آمد. لطفا با پشتیبانی تماس بگیرید."
+msg_mtasfanh_mshkli_dr_arsal_rsyd_bh_admin_pish_aamd_ltfa_ba_pshtibani_tmas_bgiryd: 
+  متاسفانه مشکلی در ارسال رسید به ادمین پیش آمد. لطفا با پشتیبانی تماس بگیرید.
+
+# Occurrences:
+# - cloth/main.py:568: "✅ عکس رسید پرداخت شما دریافت شد. سپاسگزارم! 🙏\n\n"
+msg_aks_rsyd_prdakht_shma_driaft_shd_spasgzarm: ✅ عکس رسید پرداخت شما دریافت شد.
+  سپاسگزارم! 🙏
+
+# Occurrences:
+# - cloth/main.py:569: "سفارش شما در حال بررسی است. در اسرع وقت با شما تماس خواهیم گرفت.\n"
+msg_sfarsh_shma_dr_hal_brrsi_ast_dr_asra_oght_ba_shma_tmas_khoahim_grft: سفارش 
+  شما در حال بررسی است. در اسرع وقت با شما تماس خواهیم گرفت.
+
+# Occurrences:
+# - cloth/main.py:570: "برای ثبت سفارش جدید، از دستور /start استفاده کنید."
+msg_brai_sbt_sfarsh_jdyd_az_dstor_start_astfadh_knyd: برای ثبت سفارش جدید، از 
+  دستور /start استفاده کنید.
+
+# Occurrences:
+# - cloth/main.py:579: "متاسفانه مشکلی داخلی پیش آمد. لطفا دوباره تلاش کنید یا با /cancel سفارش را لغو کنید."
+msg_mtasfanh_mshkli_dakhli_pish_aamd_ltfa_dobarh_tlash_knyd_ia_ba_cancel_sfarsh_ra_lgho_knyd: 
+  متاسفانه مشکلی داخلی پیش آمد. لطفا دوباره تلاش کنید یا با /cancel سفارش را لغو
+  کنید.
+
+# Occurrences:
+# - cloth/main.py:584: "ورودی غیرمنتظره در وضعیت WAITING_FOR_PAYMENT_PHOTO از کاربر {_FSTRING_EXPR_ERROR_}: {_FSTRING_EXPR_ERROR_}"
+login_orodi_ghirmntzrh_dr_ozait_waiting_for_payment_photo_az_karbr: ورودی 
+  غیرمنتظره در وضعیت WAITING_FOR_PAYMENT_PHOTO از کاربر
+
+# Occurrences:
+# - cloth/main.py:586: "لطفا عکس رسید پرداخت را برای نهایی کردن سفارش ارسال کنید.\n"
+msg_ltfa_aks_rsyd_prdakht_ra_brai_nhaii_krdn_sfarsh_arsal_knyd: لطفا عکس رسید 
+  پرداخت را برای نهایی کردن سفارش ارسال کنید.
+
+# Occurrences:
+# - cloth/main.py:587: "اگر می‌خواهید سفارش را لغو کنید، از دستور /cancel استفاده کنید."
+msg_agr_mikhoahyd_sfarsh_ra_lgho_knyd_az_dstor_cancel_astfadh_knyd: اگر 
+  می‌خواهید سفارش را لغو کنید، از دستور /cancel استفاده کنید.
+
+# Occurrences:
+# - cloth/main.py:595: "کاربر {_FSTRING_EXPR_ERROR_} مکالمه را لغو کرد."
+msg_karbr_mkalmh_ra_lgho_krd: کاربر مکالمه را لغو کرد.
+
+# Occurrences:
+# - cloth/main.py:598: "❌ گفتگو لغو شد. برای شروع مجدد از دستور /start استفاده کنید."
+# - cloth/main.py:606: "❌ گفتگو لغو شد. برای شروع مجدد از دستور /start استفاده کنید."
+# - cloth/main.py:612: "❌ گفتگو لغو شد. برای شروع مجدد از دستور /start استفاده کنید."
+msg_gftgo_lgho_shd_brai_shroa_mjdd_az_dstor_start_astfadh_knyd: ❌ گفتگو لغو شد. 
+  برای شروع مجدد از دستور /start استفاده کنید.
+
+# Occurrences:
+# - cloth/main.py:603: "گفتگو لغو شد."
+msg_gftgo_lgho_shd: گفتگو لغو شد.
+
+# Occurrences:
+# - cloth/main.py:620: "ورودی ناشناخته در وضعیت WAITING_FOR_PAYMENT_PHOTO از کاربر {_FSTRING_EXPR_ERROR_}. نوع پیام: {_FSTRING_EXPR_ERROR_}. Content: {_FSTRING_EXPR_ERROR_}"
+login_orodi_nashnakhth_dr_ozait_waiting_for_payment_photo_az_karbr_noa_piam_content: 'ورودی
+  ناشناخته در وضعیت WAITING_FOR_PAYMENT_PHOTO از کاربر . نوع پیام: . Content'
+
+# Occurrences:
+# - cloth/main.py:622: "لطفاً فقط عکس رسید پرداخت را ارسال کنید. اگر می‌خواهید سفارش را لغو کنید، از دستور /cancel استفاده کنید."
+msg_ltfaan_fght_aks_rsyd_prdakht_ra_arsal_knyd_agr_mikhoahyd_sfarsh_ra_lgho_knyd_az_dstor_cancel_astfadh_knyd: 
+  لطفاً فقط عکس رسید پرداخت را ارسال کنید. اگر می‌خواهید سفارش را لغو کنید، از 
+  دستور /cancel استفاده کنید.
+
+customizable_items:
+  - key: msg_admin_chat_id_ba_mghdar_tnzim_shdh_ast
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ADMIN_CHAT_ID با مقدار تنظیم شده
+      است.')"
+  - key: msg_lnin
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لنین')"
+  - key: msg_krp
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کرپ')"
+  - key: msg_rion
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ریون')"
+  - key: msg_pnbe
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پنبه')"
+  - key: msg_abrishm
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ابریشم')"
+  - key: msg_oiskoz
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ویسکوز')"
+  - key: msg_jin
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'جین')"
+  - key: msg_gabardin
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'گاباردین')"
+  - key: msg_kshy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کشی')"
+  - key: msg_hrir
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'حریر')"
+  - key: msg_mkhml
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مخمل')"
+  - key: msg_blnd_rsmy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'بلند رسمی')"
+  - key: msg_kotah_kzhoal
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کوتاه کژوال')"
+  - key: msg_asprt
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اسپرت')"
+  - key: msg_shb
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شب')"
+  - key: msg_rozmre
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'روزمره')"
+  - key: msg_koktl
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کوکتل')"
+  - key: msg_parchehai_rsmy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پارچه‌ای رسمی')"
+  - key: msg_asprt_grmkn
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اسپرت (گرمکن)')"
+  - key: msg_plise
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پلیسه')"
+  - key: msg_mdady
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مدادی')"
+  - key: msg_mydy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'میدی')"
+  - key: msg_mshky
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مشکی')"
+  - key: msg_sfyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سفید')"
+  - key: msg_aaby
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'آبی')"
+  - key: msg_ghrmz
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قرمز')"
+  - key: msg_sbz
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سبز')"
+  - key: msg_zrd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'زرد')"
+  - key: msg_ghhohay
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قهوه‌ای')"
+  - key: msg_tosy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'طوسی')"
+  - key: msg_sorty
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'صورتی')"
+  - key: msg_bnfsh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'بنفش')"
+  - key: msg_narnjy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نارنجی')"
+  - key: msg_zrshky
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'زرشکی')"
+  - key: msg_aazrbaijan_shrghy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'آذربایجان شرقی')"
+  - key: msg_aazrbaijan_ghrby
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'آذربایجان غربی')"
+  - key: msg_ardbil
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اردبیل')"
+  - key: msg_asfhan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اصفهان')"
+  - key: msg_albrz
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'البرز')"
+  - key: msg_ailam
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ایلام')"
+  - key: msg_boshhr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'بوشهر')"
+  - key: msg_thran
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تهران')"
+  - key: msg_cheharmhal_o_bkhtiary
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'چهارمحال و بختیاری')"
+  - key: msg_khrasan_jnoby
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خراسان جنوبی')"
+  - key: msg_khrasan_rzoy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خراسان رضوی')"
+  - key: msg_khrasan_shmaly
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خراسان شمالی')"
+  - key: msg_khozstan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خوزستان')"
+  - key: msg_znjan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'زنجان')"
+  - key: msg_smnan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سمنان')"
+  - key: msg_sistan_o_blochstan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سیستان و بلوچستان')"
+  - key: msg_fars
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'فارس')"
+  - key: msg_ghzoin
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قزوین')"
+  - key: msg_ghm
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قم')"
+  - key: msg_krdstan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کردستان')"
+  - key: msg_krman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کرمان')"
+  - key: msg_krmanshae
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کرمانشاه')"
+  - key: msg_khgiloih_o_boirahmd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کهگیلویه و بویراحمد')"
+  - key: msg_glstan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'گلستان')"
+  - key: msg_gilan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'گیلان')"
+  - key: msg_lrstan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لرستان')"
+  - key: msg_mazndran
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مازندران')"
+  - key: msg_mrkzy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مرکزی')"
+  - key: msg_hrmzgan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'هرمزگان')"
+  - key: msg_hmdan
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'همدان')"
+  - key: msg_izd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'یزد')"
+  - key: msg_ta_roz_kary
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '۲ تا ۳ روز کاری')"
+  - key: msg_ta_roz_kary_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '۳ تا ۴ روز کاری')"
+  - key: msg_ta_roz_kary_2
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '۴ تا ۵ روز کاری')"
+  - key: msg_karbr_mkalmh_ra_shroa_krd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کاربر مکالمه را شروع کرد.')"
+  - key: 
+      msg_slam_brai_sbt_sfarsh_lbas_ltfa_noa_lbas_mord_nzrton_ro_antkhab_knyd_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سلام ! برای ثبت سفارش لباس، لطفا
+      نوع لباس مورد نظر...')"
+  - key: msg_hr_zman_khoastyd_sfarsh_ra_lgho_knyd_az_dstor_cancel_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'هر زمان خواستید سفارش را لغو کنید،
+      از دستور /cance...')"
+  - key: msg_manto
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مانتو')"
+  - key: msg_pirahn
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پیراهن')"
+  - key: msg_shloar
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شلوار')"
+  - key: msg_damn
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'دامن')"
+  - key: msg_ltfa_noa_lbas_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفا نوع لباس را انتخاب کنید')"
+  - key: 
+      msg_mtasfanh_brai_ain_noa_lbas_gzinh_jns_parcheh_tarif_nshdh_ast_ltfa_ba_pshtibani_tmas_bgiryd_ia_az_cancel_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'متاسفانه برای این نوع لباس، گزینه
+      جنس پارچه تعریف ...')"
+  - key: 
+      msg_noa_lbas_antkhab_shd_n_nhala_ltfa_jns_parcheh_mord_nzrtan_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ نوع لباس '' انتخاب شد.\\n\\\
+      nحالا لطفا جنس پارچه مو...')"
+  - key: error_khta_dr_baziabi_atlaaat_lbas_ltfa_az_start_mjdda_shroa_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا در بازیابی اطلاعات لباس. لطفا
+      از /start مجددا ...')"
+  - key: msg_jns_parcheh_namatbr_bray
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'جنس پارچه نامعتبر برای')"
+  - key: msg_jns_parcheh_namatbr_ltfa_dobarh_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'جنس پارچه نامعتبر. لطفا دوباره
+      انتخاب کنید.')"
+  - key: 
+      msg_mtasfanh_brai_ain_noa_lbas_gzinh_mdl_astail_tarif_nshdh_ast_ltfa_ba_pshtibani_tmas_bgiryd_ia_az_cancel_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'متاسفانه برای این نوع لباس، گزینه
+      مدل/استایل تعریف...')"
+  - key: msg_jns_parcheh_antkhab_shd_n_nltfa_astail_mdl_lbas_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ جنس پارچه '' انتخاب شد.\\n\\
+      nلطفا استایل/مدل لباس ...')"
+  - key: msg_astail_namatbr_bray
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'استایل نامعتبر برای')"
+  - key: msg_astail_namatbr_ltfa_dobarh_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'استایل نامعتبر. لطفا دوباره انتخاب
+      کنید.')"
+  - key: msg_astail_antkhab_shd_n_nltfa_saiz_lbas_ra_oard_knyd_msal_m_ia_40
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ استایل '' انتخاب شد.\\n\\nلطفا
+      سایز لباس را وارد ک...')"
+  - key: msg_saiz_oard_shdh_matbr_nist_ltfa_iki_az_saizhai_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سایز وارد شده معتبر نیست. لطفا
+      یکی از سایزهای را و...')"
+  - key: msg_saiz_shma_sbt_shd_n_nhala_ltfa_rng_mord_nzrtan_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ سایز شما ثبت شد.\\n\\nحالا لطفا
+      رنگ مورد نظرتان را...')"
+  - key: login_orodi_namatbr_ltfa_dobarh_rng_ra_antkhab_knyd_ia_cancel_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ورودی نامعتبر. لطفا دوباره رنگ
+      را انتخاب کنید یا /...')"
+  - key: 
+      msg_mshkli_dr_antkhab_rng_pish_aamd_ltfa_dobarh_tlash_knyd_ia_cancel_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مشکلی در انتخاب رنگ پیش آمد. لطفا
+      دوباره تلاش کنید...')"
+  - key: msg_karbr_rng_ra_antkhab_krd_shnash
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کاربر رنگ را انتخاب کرد: (شناسه:
+      )')"
+  - key: msg_rng_sbt_shd_n_nltfa_astan_khod_ra_az_list_zir_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ رنگ '' ثبت شد.\\n\\nلطفا استان
+      خود را از لیست زیر ...')"
+  - key: login_orodi_namatbr_ltfa_dobarh_astan_ra_antkhab_knyd_ia_cancel_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ورودی نامعتبر. لطفا دوباره استان
+      را انتخاب کنید یا...')"
+  - key: 
+      msg_mshkli_dr_antkhab_astan_pish_aamd_ltfa_dobarh_tlash_knyd_ia_cancel_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مشکلی در انتخاب استان پیش آمد.
+      لطفا دوباره تلاش کن...')"
+  - key: msg_karbr_mkan_ra_antkhab_krd_shnash
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کاربر مکان را انتخاب کرد: (شناسه:
+      )')"
+  - key: msg_ta_roz_kary_3
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '۴ تا ۷ روز کاری')"
+  - key: msg_namshkhs
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نامشخص')"
+  - key: msg_jzyeiat_mhasbh_dr_dstrs_nist
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'جزئیات محاسبه در دسترس نیست.')"
+  - key: msg_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تومان')"
+  - key: msg_khlash_sfarsh_shma
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✨ **خلاصه سفارش شما:**')"
+  - key: msg_noa_lbas_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نوع لباس: ****\\n')"
+  - key: msg_jns_parcheh_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'جنس پارچه: ****\\n')"
+  - key: msg_mdl_astail_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'مدل/استایل: ****\\n')"
+  - key: msg_saiz_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سایز: ****\\n')"
+  - key: msg_rng_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'رنگ: ****\\n')"
+  - key: msg_astan_mghsd_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'استان مقصد: ****\\n')"
+  - key: msg_zman_tghribi_arsal_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'زمان تقریبی ارسال: ****\\n\\n')"
+  - key: msg_ghimt_nhaii_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**قیمت نهایی: **\\n\\n')"
+  - key: msg_jzyeiat_mhasbh_ghimt_n_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**جزئیات محاسبه قیمت:**\\n\\n\\\
+      n')"
+  - key: msg_aaia_atlaaat_fogh_ra_taiyd_miknyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'آیا اطلاعات فوق را تأیید می‌کنید؟')"
+  - key: msg_taiyd_o_sbt_sfarsh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ تأیید و ثبت سفارش')"
+  - key: msg_lgho_sfarsh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لغو سفارش')"
+  - key: msg_ghimt_paih_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت پایه (): تومان')"
+  - key: msg_hzinh_parcheh_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'هزینه پارچه : + تومان')"
+  - key: msg_parcheh_bdon_hzinh_azafy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پارچه : بدون هزینه اضافی')"
+  - key: msg_hzinh_astail_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'هزینه استایل : + تومان')"
+  - key: msg_astail_bdon_hzinh_azafy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'استایل : بدون هزینه اضافی')"
+  - key: success_sfarsh_shma_ba_mofghit_taiyd_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ سفارش شما با موفقیت تأیید شد!
+      🙏')"
+  - key: 
+      msg_brai_nhaii_krdn_sfarsh_ltfaan_mblgh_ra_bh_atlaaat_zir_oariz_krdh_o_sps_aks_rsyd_prdakht_ra_brai_rbat_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'برای نهایی کردن سفارش، لطفاً مبلغ
+      را به اطلاعات زی...')"
+  - key: msg_atlaaat_hsab_banki
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🏦 **اطلاعات حساب بانکی:**')"
+  - key: msg_shmarh_kart_xxxxxxxxxxxxyyyy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شماره کارت: `XXXXXXXXXXXXYYYY`')"
+  - key: msg_shmarh_hsab_zzzzzzzz
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شماره حساب: `ZZZZZZZZ`')"
+  - key: msg_nam_sahb_hsab_nam_o_nam_khanoadgi
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نام صاحب حساب: `نام و نام خانوادگی`')"
+  - key: msg_nam_bank_nam_bank
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'نام بانک: `نام بانک`')"
+  - key: msg_bad_az_oariz_aks_rsyd_prdakht_ra_mstghimaan_brai_rbat_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'بعد از واریز، **عکس رسید پرداخت**
+      را مستقیماً برای...')"
+  - key: msg_hr_zman_khoastyd_mitoanyd_ba_dstor_cancel_sfarsh_ra_lgho_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'هر زمان خواستید، می‌توانید با
+      دستور /cancel سفارش ...')"
+  - key: msg_karbr_piami_arsal_krd_kh_aks_nist_ia_aks_ndard_message_id
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کاربر پیامی ارسال کرد که عکس نیست
+      یا عکس ندارد. Me...')"
+  - key: msg_ltfaan_ik_aks_matbr_brai_rsyd_prdakht_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً یک عکس معتبر برای رسید پرداخت
+      ارسال کنید.')"
+  - key: msg_karbr_aks_prdakht_ra_arsal_krd_file_id
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کاربر عکس پرداخت را ارسال کرد.
+      File ID')"
+  - key: msg_rsyd_prdakht_jdyd_driaft_shd_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ **رسید پرداخت جدید دریافت شد!**\\\
+      n')"
+  - key: msg_az_karbr_tg_user_id_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**از کاربر:** [](tg://user?id=)\\\
+      n')"
+  - key: msg_noa_lbas_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**نوع لباس:** \\n')"
+  - key: msg_jns_parcheh_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**جنس پارچه:** \\n')"
+  - key: msg_mdl_astail_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**مدل/استایل:** \\n')"
+  - key: msg_saiz_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**سایز:** \\n')"
+  - key: msg_rng_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**رنگ:** \\n')"
+  - key: msg_astan_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**استان:** \\n')"
+  - key: msg_ghimt_nhaii_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**قیمت نهایی:** ****\\n')"
+  - key: msg_jzyeiat_mhasbh_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**جزئیات محاسبه:**\\n\\n')"
+  - key: msg_atlaaat_kaml
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '**اطلاعات کامل:** ``')"
+  - key: 
+      msg_aks_prdakht_az_karbr_bh_admin_foroard_shd_o_atlaaat_sfarsh_arsal_grdyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'عکس پرداخت از کاربر به ادمین فوروارد
+      شد و اطلاعات ...')"
+  - key: 
+      msg_mtasfanh_mshkli_dr_arsal_rsyd_bh_admin_pish_aamd_ltfa_ba_pshtibani_tmas_bgiryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'متاسفانه مشکلی در ارسال رسید به
+      ادمین پیش آمد. لطف...')"
+  - key: msg_aks_rsyd_prdakht_shma_driaft_shd_spasgzarm
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ عکس رسید پرداخت شما دریافت شد.
+      سپاسگزارم! 🙏')"
+  - key: msg_sfarsh_shma_dr_hal_brrsi_ast_dr_asra_oght_ba_shma_tmas_khoahim_grft
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سفارش شما در حال بررسی است. در
+      اسرع وقت با شما تما...')"
+  - key: msg_brai_sbt_sfarsh_jdyd_az_dstor_start_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'برای ثبت سفارش جدید، از دستور
+      /start استفاده کنید.')"
+  - key: 
+      msg_mtasfanh_mshkli_dakhli_pish_aamd_ltfa_dobarh_tlash_knyd_ia_ba_cancel_sfarsh_ra_lgho_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'متاسفانه مشکلی داخلی پیش آمد.
+      لطفا دوباره تلاش کنی...')"
+  - key: login_orodi_ghirmntzrh_dr_ozait_waiting_for_payment_photo_az_karbr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ورودی غیرمنتظره در وضعیت WAITING_FOR_PAYMENT_PHOTO...')"
+  - key: msg_ltfa_aks_rsyd_prdakht_ra_brai_nhaii_krdn_sfarsh_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفا عکس رسید پرداخت را برای نهایی
+      کردن سفارش ارسا...')"
+  - key: msg_agr_mikhoahyd_sfarsh_ra_lgho_knyd_az_dstor_cancel_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اگر می‌خواهید سفارش را لغو کنید،
+      از دستور /cancel ...')"
+  - key: msg_karbr_mkalmh_ra_lgho_krd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کاربر مکالمه را لغو کرد.')"
+  - key: msg_gftgo_lgho_shd_brai_shroa_mjdd_az_dstor_start_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ گفتگو لغو شد. برای شروع مجدد
+      از دستور /start است...')"
+  - key: msg_gftgo_lgho_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'گفتگو لغو شد.')"
+  - key: 
+      login_orodi_nashnakhth_dr_ozait_waiting_for_payment_photo_az_karbr_noa_piam_content
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ورودی ناشناخته در وضعیت WAITING_FOR_PAYMENT_PHOTO
+      ...')"
+  - key: 
+      msg_ltfaan_fght_aks_rsyd_prdakht_ra_arsal_knyd_agr_mikhoahyd_sfarsh_ra_lgho_knyd_az_dstor_cancel_astfadh_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً فقط عکس رسید پرداخت را ارسال
+      کنید. اگر می‌خو...')"

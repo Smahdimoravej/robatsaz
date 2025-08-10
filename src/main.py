@@ -90,47 +90,47 @@ def load_templates_dynamically() -> list[dict]:
                     # --- بارگذاری داده‌ها از فایل تنظیمات YAML ---
                     config_data = {}
                     try:
-                         with open(config_filepath_abs, 'r', encoding='utf-8') as cf:
-                              # استفاده از safe_load برای امنیت در خواندن داده‌های YAML
-                              config_data = yaml.safe_load(cf) or {}
+                        with open(config_filepath_abs, 'r', encoding='utf-8') as cf:
+                            # استفاده از safe_load برای امنیت در خواندن داده‌های YAML
+                            config_data = yaml.safe_load(cf) or {}
 
-                         # اطمینان از اینکه customizable_items یک لیست است و بارگذاری آن
-                         customizable_items = config_data.get('customizable_items', [])
-                         if not isinstance(customizable_items, list):
-                              logger.warning(f"⚠️ فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' شامل customizable_items معتبر (لیست) نیست. این قالب نادیده گرفته می‌شود.")
-                              skipped_count += 1
-                              continue # نادیده گرفتن این قالب اگر customizable_items درست نیست
+                        # اطمینان از اینکه customizable_items یک لیست است و بارگذاری آن
+                        customizable_items = config_data.get('customizable_items', [])
+                        if not isinstance(customizable_items, list):
+                            logger.warning(f"⚠️ فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' شامل customizable_items معتبر (لیست) نیست. این قالب نادیده گرفته می‌شود.")
+                            skipped_count += 1
+                            continue # نادیده گرفتن این قالب اگر customizable_items درست نیست
 
-                         # --- ساخت ورودی دیکشنری برای لیست TEMPLATES ---
-                         # نکته مهم: name, description, username در فایل‌های YAML فعلی شما وجود ندارند.
-                         # در اینجا از مقادیر پیش‌فرض یا مشتق شده از ID استفاده می‌کنیم.
-                         # اگر نیاز دارید این اطلاعات را مشخص کنید، باید آن‌ها را به فایل‌های YAML اضافه کنید
-                         # یا از یک فایل Metadata جداگانه برای هر قالب بخوانید.
-                         template_name = template_id.replace('_', ' ').title() # نام مشتق شده از ID
-                         template_description = f"توضیحات برای قالب {template_name}" # توضیحات پیش‌فرض
-                         template_username = f"{template_id}_bot" # نام کاربری ربات مشتق شده
+                        # --- ساخت ورودی دیکشنری برای لیست TEMPLATES ---
+                        # نکته مهم: name, description, username در فایل‌های YAML فعلی شما وجود ندارند.
+                        # در اینجا از مقادیر پیش‌فرض یا مشتق شده از ID استفاده می‌کنیم.
+                        # اگر نیاز دارید این اطلاعات را مشخص کنید، باید آن‌ها را به فایل‌های YAML اضافه کنید
+                        # یا از یک فایل Metadata جداگانه برای هر قالب بخوانید.
+                        template_name = template_id.replace('_', ' ').title() # نام مشتق شده از ID
+                        template_description = f"توضیحات برای قالب {template_name}" # توضیحات پیش‌فرض
+                        template_username = f"{template_id}_bot" # نام کاربری ربات مشتق شده
 
 
-                         template_entry = {
-                             'id': template_id,
-                             'name': template_name, # استفاده از نام مشتق شده (یا نام واقعی اگر از YAML بارگذاری شود)
-                             'description': template_description, # استفاده از توضیحات پیش‌فرض (یا واقعی)
-                             'username': template_username, # استفاده از نام کاربری مشتق شده (یا واقعی)
-                             'template_file': relative_jinja_path, # مسیر فایل Jinja (نسبی به JINJA_TEMPLATES_BASE_DIR) - این فایل فقط برای تعیین ID استفاده می‌شود.
-                             'config_file': relative_config_path, # مسیر فایل تنظیمات YAML (نسبی به CONFIG_BASE_DIR) - این فایل اصلی تنظیمات برای این قالب است.
-                             'customization_steps': customizable_items # بارگذاری لیست customizable_items
-                         }
-                         templates_list.append(template_entry) # اضافه کردن قالب به لیست اصلی
-                         processed_count += 1
-                         logger.info(f"✅ با موفقیت قالب بارگذاری شد: ID='{template_id}', نام='{template_name}'")
+                        template_entry = {
+                            'id': template_id,
+                            'name': template_name, # استفاده از نام مشتق شده (یا نام واقعی اگر از YAML بارگذاری شود)
+                            'description': template_description, # استفاده از توضیحات پیش‌فرض (یا واقعی)
+                            'username': template_username, # استفاده از نام کاربری مشتق شده (یا واقعی)
+                            'template_file': relative_jinja_path, # مسیر فایل Jinja (نسبی به JINJA_TEMPLATES_BASE_DIR) - این فایل فقط برای تعیین ID استفاده می‌شود.
+                            'config_file': relative_config_path, # مسیر فایل تنظیمات YAML (نسبی به CONFIG_BASE_DIR) - این فایل اصلی تنظیمات برای این قالب است.
+                            'customization_steps': customizable_items # بارگذاری لیست customizable_items
+                        }
+                        templates_list.append(template_entry) # اضافه کردن قالب به لیست اصلی
+                        processed_count += 1
+                        logger.info(f"✅ با موفقیت قالب بارگذاری شد: ID='{template_id}', نام='{template_name}'")
 
                     except FileNotFoundError:
-                         # این بخش نباید اجرا شود چون قبلاً با os.path.isfile چک کردیم، اما برای اطمینان.
-                         logger.error(f"❌ فایل تنظیمات در حین بارگذاری پیدا نشد: {os.path.relpath(config_filepath_abs, PROJECT_ROOT)}")
-                         skipped_count += 1
+                        # این بخش نباید اجرا شود چون قبلاً با os.path.isfile چک کردیم، اما برای اطمینان.
+                        logger.error(f"❌ فایل تنظیمات در حین بارگذاری پیدا نشد: {os.path.relpath(config_filepath_abs, PROJECT_ROOT)}")
+                        skipped_count += 1
                     except Exception as e:
-                         logger.error(f"❌ خطا در بارگذاری یا پارس فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}': {e}")
-                         skipped_count += 1
+                        logger.error(f"❌ خطا در بارگذاری یا پارس فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}': {e}")
+                        skipped_count += 1
 
                 else:
                     # اگر فایل YAML متناظر وجود ندارد، این قالب Jinja را نادیده بگیر.
@@ -161,10 +161,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     keyboard = []
     # استفاده از لیست TEMPLATES که به صورت پویا بارگذاری شده است.
     if not TEMPLATES:
-         # استفاده از context.bot.send_message برای ارسال پیام، که در هر دو حالت Message و CallbackQuery کار می‌کند.
-         await context.bot.send_message(chat_id=update.effective_chat.id, text="متاسفم، در حال حاضر هیچ قالبی در دسترس نیست.")
-         logger.warning("لیست قالب‌ها خالی است. هیچ قالبی برای نمایش وجود ندارد.")
-         return ConversationHandler.END # پایان مکالمه اگر قالبی وجود ندارد
+        # استفاده از context.bot.send_message برای ارسال پیام، که در هر دو حالت Message و CallbackQuery کار می‌کند.
+        await context.bot.send_message(chat_id=update.effective_chat.id, text="متاسفم، در حال حاضر هیچ قالبی در دسترس نیست.")
+        logger.warning("لیست قالب‌ها خالی است. هیچ قالبی برای نمایش وجود ندارد.")
+        return ConversationHandler.END # پایان مکالمه اگر قالبی وجود ندارد
 
     for template in TEMPLATES:
         # callback_data باید به صورت یکتا قالب را مشخص کند (استفاده از ID قالب)
@@ -212,10 +212,10 @@ async def select_template(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     # --- اضافه کردن: بارگذاری فایل تنظیمات YAML اصلی اینجا و ذخیره مقادیر پیش‌فرض ---
     config_file_relative_path = selected_template.get('config_file')
     if not config_file_relative_path:
-         logger.error(f"مسیر فایل پیکربندی برای قالب '{template_id}' ناقص است در select_template.")
-         await query.edit_message_text("مشکلی در اطلاعات قالب وجود دارد. لطفاً با توسعه‌دهنده تماس بگیرید.")
-         context.user_data.clear()
-         return CHOOSING_TEMPLATE # یا پایان مکالمه ConversationHandler.END
+        logger.error(f"مسیر فایل پیکربندی برای قالب '{template_id}' ناقص است در select_template.")
+        await query.edit_message_text("مشکلی در اطلاعات قالب وجود دارد. لطفاً با توسعه‌دهنده تماس بگیرید.")
+        context.user_data.clear()
+        return CHOOSING_TEMPLATE # یا پایان مکالمه ConversationHandler.END
 
     config_filepath_abs = os.path.join(CONFIG_BASE_DIR, config_file_relative_path) # مسیر کامل فایل تنظیمات
     try:
@@ -224,10 +224,10 @@ async def select_template(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             full_config_data = yaml.safe_load(cf) or {}
             # اطمینان از اینکه داده‌های بارگذاری شده دیکشنری هستند.
             if not isinstance(full_config_data, dict):
-                 logger.error(f"فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' از نوع دیکشنری نیست در select_template.")
-                 await query.edit_message_text("مشکلی در فایل پیکربندی قالب وجود دارد. لطفاً با توسعه‌دهنده تماس بگیرید.")
-                 context.user_data.clear()
-                 return CHOOSING_TEMPLATE
+                logger.error(f"فایل تنظیمات '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' از نوع دیکشنری نیست در select_template.")
+                await query.edit_message_text("مشکلی در فایل پیکربندی قالب وجود دارد. لطفاً با توسعه‌دهنده تماس بگیرید.")
+                context.user_data.clear()
+                return CHOOSING_TEMPLATE
 
             # ذخیره مقادیر پیش‌فرض (به جز customizable_items) در user_data
             context.user_data['default_config_values'] = {
@@ -277,10 +277,10 @@ async def handle_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE
         customization_steps = selected_template.get('customization_steps')
         # بررسی اینکه اطلاعات قالب و customizable_items وجود دارند و مقادیر پیش‌فرض بارگذاری شده‌اند.
         if not selected_template or not customization_steps or 'default_config_values' not in context.user_data:
-             logger.error("اطلاعات قالب، customizable_items یا default_config_values در start_customize پیدا نشد.")
-             await query.edit_message_text("مشکلی در بارگذاری اطلاعات شخصی‌سازی قالب وجود دارد. لطفاً قالب دیگری انتخاب کنید.")
-             context.user_data.clear()
-             return await start(update, context) # برگشت به نمایش لیست قالب‌ها
+            logger.error("اطلاعات قالب، customizable_items یا default_config_values در start_customize پیدا نشد.")
+            await query.edit_message_text("مشکلی در بارگذاری اطلاعات شخصی‌سازی قالب وجود دارد. لطفاً قالب دیگری انتخاب کنید.")
+            context.user_data.clear()
+            return await start(update, context) # برگشت به نمایش لیست قالب‌ها
 
         # شروع فرآیند شخصی‌سازی
         # ویرایش پیام تأیید برای نشان دادن شروع شخصی‌سازی
@@ -309,47 +309,68 @@ async def ask_for_customization_input(update: Update, context: ContextTypes.DEFA
         original_prompt_text = current_step.get('prompt', f"لطفا برای مورد '{current_step.get('key', 'نامشخص')}' مقداری وارد کنید:")
         key = current_step.get('key') # کلید مربوط به این مرحله شخصی‌سازی
         if not key:
-             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
-             await context.bot.send_message(chat_id=update.effective_chat.id, text="مشکلی در اطلاعات شخصی‌سازی قالب وجود دارد. لطفاً از نو شروع کنید.")
-             context.user_data.clear()
-             return ConversationHandler.END
+            logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
+            await context.bot.send_message(chat_id=update.effective_chat.id, text="مشکلی در اطلاعات شخصی‌سازی قالب وجود دارد. لطفاً از نو شروع کنید.")
+            context.user_data.clear()
+            return ConversationHandler.END
 
 
-        # --- تغییر: اضافه کردن شماره مرحله فعلی، تعداد کل مراحل، و مقدار پیش‌فرض به پیام پرامپت و افزودن دکمه نادیده گرفتن ---
+        # --- تغییر: اضافه کردن شماره مرحله فعلی، تعداد کل مراحل، مقدار پیش‌فرض و ورودی فعلی کاربر به پیام پرامپت و افزودن دکمه‌ها ---
         current_step_number = current_index + 1
         total_steps = len(customization_steps)
 
-        # گرفتن مقدار پیش‌فرض برای این کلید از default_config_values
+        # گرفتن مقدار پیش‌فرض برای این کلید
         default_value = default_config_values.get(key, "[مقدار پیش‌فرض یافت نشد]")
-        # نمایش مقدار پیش‌فرض به صورت خوانا
-        default_value_display = default_value if isinstance(default_value, (str, int, float, bool)) else str(default_value) # نمایش انواع ساده
-        # کوتاه کردن رشته‌های بلند برای نمایش در پرامپت
-        if isinstance(default_value_display, str) and len(default_value_display) > 50:
-             default_value_display = default_value_display[:47] + '...'
+        # گرفتن ورودی فعلی کاربر برای این کلید (اگر وجود دارد)
+        current_user_input = context.user_data['user_inputs'].get(key)
 
-        # ساخت متن جدید پرامپت شامل شماره مرحله و مقدار پیش‌فرض با استفاده از HTML برای قالب‌بندی
+        # نمایش مقدار پیش‌فرض و ورودی فعلی کاربر به صورت خوانا
+        default_value_display = default_value if isinstance(default_value, (str, int, float, bool)) else str(default_value) # نمایش انواع ساده
+        if isinstance(default_value_display, str) and len(default_value_display) > 50:
+            default_value_display = default_value_display[:47] + '...'
+
+        # ساخت متن جدید پرامپت با استفاده از HTML
         formatted_prompt_lines = [
             f"<b>مرحله {current_step_number} از {total_steps}:</b>", # مرحله را بولد می‌کنیم
             html.escape(original_prompt_text), # متن پرامپت اصلی را برای HTML Escape می‌کنیم
-            f"مقدار پیش‌فرض: <code>{html.escape(default_value_display)}</code>", # نمایش مقدار پیش‌فرض در کد بلاک و Escape برای HTML
         ]
-        # اضافه کردن دستورالعمل برای نادیده گرفتن
-        formatted_prompt_lines.append("برای استفاده از مقدار پیش‌فرض، روی دکمه 'نادیده گرفتن این مرحله' کلیک کنید.")
+
+        # اضافه کردن اطلاعات مقدار پیش‌فرض و ورودی فعلی کاربر (اگر وجود دارد)
+        formatted_prompt_lines.append(f"مقدار پیش‌فرض: <code>{html.escape(default_value_display)}</code>")
+        if current_user_input is not None:
+            current_user_input_display = current_user_input if isinstance(current_user_input, (str, int, float, bool)) else str(current_user_input)
+            if isinstance(current_user_input_display, str) and len(current_user_input_display) > 50:
+                current_user_input_display = current_user_input_display[:47] + '...'
+            formatted_prompt_lines.append(f"ورودی فعلی شما: <code>{html.escape(current_user_input_display)}</code>")
+
+
+        # اضافه کردن دستورالعمل‌ها و دکمه‌ها
+        formatted_prompt_lines.append("\nبرای استفاده از مقدار پیش‌فرض، روی دکمه 'نادیده گرفتن این مرحله' کلیک کنید.")
 
         formatted_prompt = "\n".join(formatted_prompt_lines) # استفاده از \n برای خط جدید در متن پیام تلگرام
 
-        # دکمه Inline برای نادیده گرفتن مرحله
-        keyboard = [
-            # --- اصلاح: استفاده از current_index در callback_data به جای key کامل برای جلوگیری از Button_data_invalid ---
-            [InlineKeyboardButton("نادیده گرفتن این مرحله", callback_data=f"skip_step_{current_index}")], # استفاده از اندیس مرحله در callback data
-            # می‌توانید دکمه‌های دیگری مثل Cancel هم اضافه کنید.
-        ]
+        # دکمه‌های Inline: مرحله قبل، نادیده گرفتن
+        keyboard_buttons = []
+
+        # افزودن دکمه "مرحله قبل" اگر در مرحله اول نباشیم
+        if current_index > 0:
+            # callback data شامل اندیس مرحله قبلی
+            keyboard_buttons.append(InlineKeyboardButton("← مرحله قبل", callback_data=f"back_step_{current_index - 1}"))
+
+        # افزودن دکمه "نادیده گرفتن این مرحله"
+        # callback data شامل اندیس مرحله فعلی
+        keyboard_buttons.append(InlineKeyboardButton("نادیده گرفتن این مرحله", callback_data=f"skip_step_{current_index}"))
+
+
+        # ساخت ردیف دکمه‌ها (می‌توان در یک ردیف یا چند ردیف باشند)
+        keyboard = [keyboard_buttons] # قرار دادن همه دکمه‌ها در یک ردیف. می‌توانید به صورت [button1], [button2] هم بگذارید برای چند ردیف.
+
         reply_markup = InlineKeyboardMarkup(keyboard)
         # --- پایان تغییر ---
 
-        logger.info(f"Requesting input for key '{key}' (Step {current_step_number}/{total_steps}). Default: '{default_value_display}'")
+        logger.info(f"Requesting input for key '{key}' (Step {current_step_number}/{total_steps}). Default: '{default_value_display}'. Current Input: '{current_user_input}'")
 
-        # ارسال پیام پرامپت با دکمه نادیده گرفتن و parse_mode=HTML
+        # ارسال پیام پرامپت با دکمه‌ها و parse_mode=HTML
         await context.bot.send_message(
             chat_id=update.effective_chat.id,
             text=formatted_prompt,
@@ -363,18 +384,93 @@ async def ask_for_customization_input(update: Update, context: ContextTypes.DEFA
     else:
         # تمام مراحل شخصی‌سازی انجام شده‌اند
         logger.info("All customization steps completed. Proceeding to template generation.")
-        await context.bot.send_message(chat_id=update.effective_chat.id, text="✅ فرآیند شخصی‌سازی به پایان رسید. در حال تولید اسکریپت شما...")
+        # پیام "فرآیند شخصی‌سازی به پایان رسید..." قبلاً در handle_confirmation یا handle_customizing_input ارسال شده است.
+        # اینجا فقط لاگ می‌کنیم و به تابع generate_and_send_template می‌رویم.
         return await generate_and_send_template(update, context) # رفتن به تابع تولید خروجی
 
 
+# --- تابع جدید برای مدیریت کلیک روی دکمه بازگشت به مرحله قبل ---
+async def handle_back_customization(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    """مدیریت کلیک کاربر روی دکمه 'مرحله قبل' در حین شخصی‌سازی."""
+    query = update.callback_query
+    # ارسال پاسخ به Callback Query
+    await query.answer("بازگشت به مرحله قبل.")
+
+    # --- استخراج اندیس مرحله قبلی از callback data (فرمت: back_step_index) ---
+    callback_data_parts = query.data.split('_')
+    # بررسی فرمت callback data
+    if len(callback_data_parts) != 3 or callback_data_parts[0] != 'back' or callback_data_parts[1] != 'step':
+        logger.error(f"callback data نامعتبر برای بازگشت به مرحله قبل: {query.data}")
+        await query.edit_message_text("<b>خطا در پردازش درخواست بازگشت.</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
+        context.user_data.clear()
+        return ConversationHandler.END
+
+    try:
+        # استخراج اندیس مرحله قبلی و تبدیل آن به عدد صحیح
+        prev_index = int(callback_data_parts[2])
+    except ValueError:
+        logger.error(f"اندیس مرحله نامعتبر در callback data برای بازگشت: {query.data}")
+        await query.edit_message_text("<b>خطا در پردازش درخواست بازگشت (اندیس نامعتبر).</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
+        context.user_data.clear()
+        return ConversationHandler.END
+    # --- پایان استخراج اندیس ---
+
+
+    selected_template = context.user_data.get('selected_template')
+    # --- اصلاح: گرفتن customization_steps در ابتدای تابع ---
+    customization_steps = selected_template.get('customization_steps', [])
+    # --- پایان اصلاح ---
+
+    # اندیس فعلی در user_data باید برابر با اندیس مرحله بعدی (یعنی prev_index + 1) باشد.
+    current_expected_index = context.user_data.get('current_customization_index', 0)
+
+
+    # بررسی اینکه اندیس دریافت شده معتبر است و یک قدم از اندیس فعلی عقب‌تر است.
+    if selected_template and 0 <= prev_index < len(customization_steps) and current_expected_index == prev_index + 1:
+
+        # تنظیم اندیس مرحله فعلی به اندیس مرحله قبلی
+        context.user_data['current_customization_index'] = prev_index
+        logger.info(f"بازگشت به مرحله با اندیس {prev_index}.")
+
+        # نیازی به حذف ورودی قبلی برای این مرحله نیست، چون ask_for_customization_input آن را در پرامپت نمایش می‌دهد.
+
+        # ویرایش پیام قبلی (که دکمه "مرحله قبل" روی آن کلیک شده) یا ارسال پیام جدید
+        # می‌توانیم پیام قبلی (که پرامپت مرحله فعلی بود) را حذف کرده و پیام پرامپت مرحله قبلی را ارسال کنیم.
+        # یا پیام قبلی را ویرایش کرده و محتوای پرامپت مرحله قبلی را در آن قرار دهیم.
+        # ویرایش پیام معمولاً بهتر است.
+
+        try:
+            # تلاش برای ویرایش پیام قبلی برای نمایش پرامپت مرحله قبلی
+            # محتوای پیام ویرایش شده در ask_for_customization_input تولید خواهد شد.
+            # ما فقط نیاز داریم که query را پاس دهیم تا ویرایش انجام شود.
+            # await query.edit_message_text(...) # این کار را ask_for_customization_input انجام می‌دهد.
+            pass # فقط لاگ می‌کنیم و به ask_for_customization_input می‌رویم.
+        except Exception as e:
+            logger.warning(f"خطا در ویرایش پیام در handle_back_customization قبل از فراخوانی ask_for_customization_input: {e}")
+            # در این حالت، ask_for_customization_input به جای ویرایش، پیام جدیدی ارسال خواهد کرد که مشکلی ندارد.
+
+
+        # فراخوانی ask_for_customization_input برای نمایش پرامپت مرحله قبلی (که حالا مرحله فعلی است)
+        # ask_for_customization_input از context.user_data['current_customization_index'] استفاده می‌کند.
+        return await ask_for_customization_input(update, context)
+
+    else:
+        # اگر اندیس موجود در callback data با اندیس فعلی در user_data مطابقت نداشت.
+        logger.error(f"عدم تطابق یا اندیس نامعتبر در بازگشت به مرحله قبل: Current index = {current_expected_index}, Prev index from callback = {prev_index}. Customization steps length: {len(customization_steps)}")
+        await query.edit_message_text("<b>خطا در بازگشت به مرحله قبل.</b> لطفاً از نو شروع کنید.", parse_mode='HTML') # استفاده از HTML
+        context.user_data.clear()
+        return ConversationHandler.END
+
+
 # --- تابع جدید برای مدیریت کلیک روی دکمه نادیده گرفتن مرحله شخصی‌سازی ---
+# این تابع کمی به‌روز شد تا پیام ویرایش شده را نیز با \n به جای <br/> بفرستد.
 async def handle_skip_customization(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """مدیریت کلیک کاربر روی دکمه 'نادیده گرفتن این مرحله' در حین شخصی‌سازی."""
     query = update.callback_query
     # ارسال پاسخ به Callback Query برای برداشتن حالت بارگذاری از روی دکمه
     await query.answer("مرحله نادیده گرفته شد. استفاده از مقدار پیش‌فرض.")
 
-    # --- اصلاح: استخراج اندیس از callback data (فرمت: skip_step_index) ---
+    # --- استخراج اندیس از callback data (فرمت: skip_step_index) ---
     callback_data_parts = query.data.split('_')
     # بررسی فرمت callback data (باید شامل 'skip', 'step', و اندیس باشد)
     if len(callback_data_parts) != 3 or callback_data_parts[0] != 'skip' or callback_data_parts[1] != 'step':
@@ -393,7 +489,7 @@ async def handle_skip_customization(update: Update, context: ContextTypes.DEFAUL
         await query.edit_message_text("<b>خطا در پردازش درخواست نادیده گرفتن (اندیس نامعتبر).</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
         context.user_data.clear()
         return ConversationHandler.END
-    # --- پایان اصلاح ---
+    # --- پایان استخراج اندیس ---
 
 
     selected_template = context.user_data.get('selected_template')
@@ -401,7 +497,7 @@ async def handle_skip_customization(update: Update, context: ContextTypes.DEFAUL
     customization_steps = selected_template.get('customization_steps', [])
     default_config_values = context.user_data.get('default_config_values', {}) # گرفتن مقادیر پیش‌فرض
 
-    # --- اصلاح: بررسی اینکه اندیس موجود در callback data با اندیس مرحله فعلی در user_data مطابقت دارد ---
+    # --- بررسی اینکه اندیس موجود در callback data با اندیس مرحله فعلی در user_data مطابقت دارد ---
     # این بررسی ایمنی است تا مطمئن شویم کاربر روی دکمه مرحله درست کلیک کرده است.
     if current_index < len(customization_steps) and skipped_index == current_index:
         # گرفتن اطلاعات مرحله فعلی با استفاده از اندیس معتبر
@@ -409,10 +505,10 @@ async def handle_skip_customization(update: Update, context: ContextTypes.DEFAUL
         key = current_step.get('key') # گرفتن کلید مربوط به این مرحله
 
         if not key:
-             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی با اندیس {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
-             await query.edit_message_text("<b>خطا در اطلاعات شخصی‌سازی قالب.</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
-             context.user_data.clear()
-             return ConversationHandler.END
+            logger.error(f"کلید 'key' برای مرحله شخصی‌سازی با اندیس {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
+            await query.edit_message_text("<b>خطا در اطلاعات شخصی‌سازی قالب.</b> لطفاً از نو شروع کنید.", parse_mode='HTML')
+            context.user_data.clear()
+            return ConversationHandler.END
 
         # گرفتن مقدار پیش‌فرض برای کلید مرحله نادیده گرفته شده
         default_value = default_config_values.get(key, "[مقدار پیش‌فرض یافت نشد]")
@@ -428,7 +524,7 @@ async def handle_skip_customization(update: Update, context: ContextTypes.DEFAUL
         original_prompt_text = current_step.get('prompt', f"لطفا برای مورد '{key}' مقداری وارد کنید:") # استفاده از کلید به‌دست‌آمده
         default_value_display = default_value if isinstance(default_value, (str, int, float, bool)) else str(default_value)
         if isinstance(default_value_display, str) and len(default_value_display) > 50:
-             default_value_display = default_value_display[:47] + '...'
+            default_value_display = default_value_display[:47] + '...'
 
         # ساخت متن ویرایش شده با استفاده از HTML و خطوط جدید (\n\n)
         edited_message_text_fixed = f"<b>مرحله {current_index + 1} از {len(customization_steps)}:</b> {html.escape(original_prompt_text)}\n\n<b>نادیده گرفته شد. استفاده از مقدار پیش‌فرض:</b> <code>{html.escape(default_value_display)}</code>"
@@ -439,11 +535,11 @@ async def handle_skip_customization(update: Update, context: ContextTypes.DEFAUL
             await query.edit_message_text(text=edited_message_text_fixed, parse_mode='HTML') # استفاده از HTML parse mode
 
         except Exception as e:
-             logger.error(f"خطا در ویرایش پیام پس از نادیده گرفتن مرحله شخصی‌سازی (HTML): {e}")
-             # در صورت شکست در ویرایش، پیام جدیدی با متن نادیده گرفتن ارسال کن.
-             # استفاده از \n\n برای خط جدید در HTML به جای <br/> در پیام جدید.
-             new_message_text_fixed = f"<b>مرحله {current_index + 1} از {len(customization_steps)}:</b> {html.escape(original_prompt_text)}\n\n<b>نادیده گرفته شد. استفاده از مقدار پیش‌فرض:</b> <code>{html.escape(default_value_display)}</code>"
-             await context.bot.send_message(chat_id=update.effective_chat.id, text=new_message_text_fixed, parse_mode='HTML')
+            logger.error(f"خطا در ویرایش پیام پس از نادیده گرفتن مرحله شخصی‌سازی (HTML): {e}")
+            # در صورت شکست در ویرایش، پیام جدیدی با متن نادیده گرفتن ارسال کن.
+            # استفاده از \n\n برای خط جدید در HTML به جای <br/> در پیام جدید.
+            new_message_text_fixed = f"<b>مرحله {current_index + 1} از {len(customization_steps)}:</b> {html.escape(original_prompt_text)}\n\n<b>نادیده گرفته شد. استفاده از مقدار پیش‌فرض:</b> <code>{html.escape(default_value_display)}</code>"
+            await context.bot.send_message(chat_id=update.effective_chat.id, text=new_message_text_fixed, parse_mode='HTML')
 
 
         # ادامه به مرحله بعدی (یا رفتن به تولید) - این فراخوانی از اندیس جدید استفاده خواهد کرد
@@ -491,10 +587,10 @@ async def handle_customizing_input(update: Update, context: ContextTypes.DEFAULT
             return await ask_for_customization_input(update, context)
 
         else:
-             logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
-             await update.message.reply_text("مشکلی در اطلاعات شخصی‌سازی این مرحله وجود دارد. لطفاً از نو شروع کنید.")
-             context.user_data.clear()
-             return ConversationHandler.END
+            logger.error(f"کلید 'key' برای مرحله شخصی‌سازی {current_index} در قالب {selected_template.get('id', 'نامشخص')} پیدا نشد.")
+            await update.message.reply_text("مشکلی در اطلاعات شخصی‌سازی این مرحله وجود دارد. لطفاً از نو شروع کنید.")
+            context.user_data.clear()
+            return ConversationHandler.END
 
     else:
         # این حالت نباید رخ دهد اگر منطق ask_for_customization_input درست باشد.
@@ -510,21 +606,21 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
     user_inputs = context.user_data.get('user_inputs', {}) # ورودی‌های جمع‌آوری شده از کاربر
 
     if not selected_template:
-         logger.error("اطلاعات selected_template در generate_and_send_template پیدا نشد.")
-         # استفاده از context.bot.send_message برای ارسال پیام در هر دو حالت Message و CallbackQuery.
-         await context.bot.send_message(chat_id=update.effective_chat.id, text="اطلاعات قالب پیدا نشد. لطفاً از نو شروع کنید.")
-         context.user_data.clear()
-         return ConversationHandler.END
+        logger.error("اطلاعات selected_template در generate_and_send_template پیدا نشد.")
+        # استفاده از context.bot.send_message برای ارسال پیام در هر دو حالت Message و CallbackQuery.
+        await context.bot.send_message(chat_id=update.effective_chat.id, text="اطلاعات قالب پیدا نشد. لطفاً از نو شروع کنید.")
+        context.user_data.clear()
+        return ConversationHandler.END
 
     template_id = selected_template.get('id', 'generated_template')
     # مسیر فایل تنظیمات YAML اصلی برای این قالب
     config_file_relative_path = selected_template.get('config_file')
 
     if not config_file_relative_path:
-         logger.error(f"مسیر فایل پیکربندی برای قالب '{template_id}' ناقص است.")
-         await context.bot.send_message(chat_id=update.effective_chat.id, text="مسیر فایل پیکربندی ناقص است. لطفاً با توسعه‌دهنده تماس بگیرید.")
-         context.user_data.clear()
-         return ConversationHandler.END
+        logger.error(f"مسیر فایل پیکربندی برای قالب '{template_id}' ناقص است.")
+        await context.bot.send_message(chat_id=update.effective_chat.id, text="مسیر فایل پیکربندی ناقص است. لطفاً با توسعه‌دهنده تماس بگیرید.")
+        context.user_data.clear()
+        return ConversationHandler.END
 
     # --- بارگذاری فایل تنظیمات YAML نهایی (اصلی) برای گرفتن تمام جفت‌های کلید-مقدار ---
     # مقادیر پیش‌فرض قبلاً در select_template بارگذاری شده‌اند، اما برای اطمینان و دسترسی به همه چیز، دوباره بارگذاری می‌کنیم.
@@ -533,17 +629,17 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
     config_filepath_abs = os.path.join(CONFIG_BASE_DIR, config_file_relative_path) # مسیر مطلق فایل تنظیمات
     final_config_data = {}
     try:
-         with open(config_filepath_abs, 'r', encoding='utf-8') as cf:
-              final_config_data = yaml.safe_load(cf) or {}
-         # اطمینان از اینکه final_config_data یک دیکشنری است.
-         if not isinstance(final_config_data, dict):
-             logger.error(f"فایل تنظیمات نهایی '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' از نوع دیکشنری نیست.")
-             raise ValueError("Config data is not a dictionary.") # ایجاد خطا برای رفتن به بخش Exception
+        with open(config_filepath_abs, 'r', encoding='utf-8') as cf:
+            final_config_data = yaml.safe_load(cf) or {}
+        # اطمینان از اینکه final_config_data یک دیکشنری است.
+        if not isinstance(final_config_data, dict):
+            logger.error(f"فایل تنظیمات نهایی '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}' از نوع دیکشنری نیست.")
+            raise ValueError("Config data is not a dictionary.") # ایجاد خطا برای رفتن به بخش Exception
     except Exception as e:
-         logger.error(f"❌ خطا در بارگذاری فایل تنظیمات نهایی '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}': {e}")
-         await context.bot.send_message(chat_id=update.effective_chat.id, text="خطا در بارگذاری فایل پیکربندی نهایی. لطفاً با توسعه‌دهنده تماس بگیرید.")
-         context.user_data.clear()
-         return ConversationHandler.END
+        logger.error(f"❌ خطا در بارگذاری فایل تنظیمات نهایی '{os.path.relpath(config_filepath_abs, PROJECT_ROOT)}': {e}")
+        await context.bot.send_message(chat_id=update.effective_chat.id, text="خطا در بارگذاری فایل پیکربندی نهایی. لطفاً با توسعه‌دهنده تماس بگیرید.")
+        context.user_data.clear()
+        return ConversationHandler.END
 
 
     # --- ترکیب مقادیر پیش‌فرض از YAML با ورودی‌های کاربر ---
@@ -588,28 +684,28 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
             # --- پیمایش پوشه منبع اصلی قالب برای پیدا کردن تمام فایل‌های .py ---
             # از مسیر نسبی فایل در پوشه منبع اصلی قالب برای ساختار داخل ZIP استفاده می‌کنیم.
             for dirpath, _, filenames in os.walk(original_source_template_base_dir):
-                 # محاسبه مسیر نسبی پوشه فعلی در داخل ساختار قالب اصلی
-                 relative_dir_within_template = os.path.relpath(dirpath, original_source_template_base_dir)
+                # محاسبه مسیر نسبی پوشه فعلی در داخل ساختار قالب اصلی
+                relative_dir_within_template = os.path.relpath(dirpath, original_source_template_base_dir)
 
-                 for filename in filenames:
-                      # فقط فایل‌های پایتون را پردازش و اضافه می‌کنیم.
-                      if filename.endswith('.py'):
-                           original_py_filepath_abs = os.path.join(dirpath, filename)
+                for filename in filenames:
+                    # فقط فایل‌های پایتون را پردازش و اضافه می‌کنیم.
+                    if filename.endswith('.py'):
+                        original_py_filepath_abs = os.path.join(dirpath, filename)
 
-                           # --- محاسبه مسیر فایل Jinja متناظر (اگر وجود دارد) ---
-                           # مسیر نسبی فایل پایتون اصلی از پوشه اصلی قالب‌های منبع
-                           relative_path_from_source_base = os.path.relpath(original_py_filepath_abs, SOURCE_TEMPLATES_STRUCTURE_DIR) # مثال: subdir/file.py
-                           # مسیر متناظر در پوشه Jinja با تغییر پسوند .py به .py.jinja
-                           jinja_filepath_abs = os.path.join(JINJA_TEMPLATES_BASE_DIR, relative_path_from_source_base.replace('.py', '.py.jinja')) # مسیر کامل فایل Jinja متناظر احتمالی
+                        # --- محاسبه مسیر فایل Jinja متناظر (اگر وجود دارد) ---
+                        # مسیر نسبی فایل پایتون اصلی از پوشه اصلی قالب‌های منبع
+                        relative_path_from_source_base = os.path.relpath(original_py_filepath_abs, SOURCE_TEMPLATES_STRUCTURE_DIR) # مثال: subdir/file.py
+                        # مسیر متناظر در پوشه Jinja با تغییر پسوند .py به .py.jinja
+                        jinja_filepath_abs = os.path.join(JINJA_TEMPLATES_BASE_DIR, relative_path_from_source_base.replace('.py', '.py.jinja')) # مسیر کامل فایل Jinja متناظر احتمالی
 
 
-                           file_content = None # محتوایی که در نهایت در ZIP قرار می‌گیرد.
-                           # مسیری که فایل در داخل ZIP خواهد داشت (حفظ ساختار پوشه اصلی قالب)
-                           output_filename_in_zip = os.path.join(relative_dir_within_template, filename)
+                        file_content = None # محتوایی که در نهایت در ZIP قرار می‌گیرد.
+                        # مسیری که فایل در داخل ZIP خواهد داشت (حفظ ساختار پوشه اصلی قالب)
+                        output_filename_in_zip = os.path.join(relative_dir_within_template, filename)
 
-                           # --- بررسی اینکه آیا یک قالب Jinja برای این فایل خاص وجود دارد ---
-                           # اگر فایل .py.jinja متناظر وجود داشته باشد، آن را رندر می‌کنیم.
-                           if os.path.isfile(jinja_filepath_abs):
+                        # --- بررسی اینکه آیا یک قالب Jinja برای این فایل خاص وجود دارد ---
+                        # اگر فایل .py.jinja متناظر وجود داشته باشد، آن را رندر می‌کنیم.
+                        if os.path.isfile(jinja_filepath_abs):
                                 # بارگذاری و رندر کردن قالب Jinja برای این فایل خاص
                                 try:
                                     # مسیر فایل Jinja نسبت به پوشه پایه Jinja (برای Loader)
@@ -621,38 +717,38 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
                                     logger.debug(f"رندر شد Jinja برای {os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}")
 
                                 except Exception as e:
-                                     # اگر رندر کردن قالب Jinja شکست خورد، به جای آن محتوای فایل پایتون اصلی خام را قرار بده.
-                                     logger.error(f"❌ خطا در رندر کردن قالب Jinja برای فایل '{os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}': {e}")
-                                     try:
-                                         with open(original_py_filepath_abs, 'r', encoding='utf-8') as f_orig:
-                                              file_content = f_orig.read()
-                                         logger.warning(f"محتوای فایل پایتون اصلی خام به دلیل خطای رندر Jinja جایگزین شد.")
-                                     except Exception as read_e:
-                                         logger.error(f"❌ خطا در خواندن فایل پایتون اصلی '{os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}' پس از خطای Jinja: {read_e}. این فایل در خروجی Zip نادیده گرفته می‌شود.")
-                                         file_content = None # اگر حتی فایل اصلی هم خوانده نشد، این فایل را در ZIP قرار نده.
+                                    # اگر رندر کردن قالب Jinja شکست خورد، به جای آن محتوای فایل پایتون اصلی خام را قرار بده.
+                                    logger.error(f"❌ خطا در رندر کردن قالب Jinja برای فایل '{os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}': {e}")
+                                    try:
+                                        with open(original_py_filepath_abs, 'r', encoding='utf-8') as f_orig:
+                                            file_content = f_orig.read()
+                                        logger.warning(f"محتوای فایل پایتون اصلی خام به دلیل خطای رندر Jinja جایگزین شد.")
+                                    except Exception as read_e:
+                                        logger.error(f"❌ خطا در خواندن فایل پایتون اصلی '{os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}' پس از خطای Jinja: {read_e}. این فایل در خروجی Zip نادیده گرفته می‌شود.")
+                                        file_content = None # اگر حتی فایل اصلی هم خوانده نشد، این فایل را در ZIP قرار نده.
 
 
-                           else:
+                        else:
                                 # اگر قالب Jinja متناظر وجود ندارد، محتوای فایل پایتون اصلی خام را بخوان و در ZIP قرار بده.
                                 try:
-                                     with open(original_py_filepath_abs, 'r', encoding='utf-8') as f_orig:
-                                          file_content = f_orig.read()
-                                     logger.debug(f"اضافه شد فایل پایتون اصلی خام (بدون Jinja) برای {os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}")
+                                    with open(original_py_filepath_abs, 'r', encoding='utf-8') as f_orig:
+                                        file_content = f_orig.read()
+                                    logger.debug(f"اضافه شد فایل پایتون اصلی خام (بدون Jinja) برای {os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}")
                                 except Exception as read_e:
-                                     logger.error(f"❌ خطا در خواندن فایل پایتون اصلی '{os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}' (بدون Jinja): {read_e}. این فایل در خروجی Zip نادیده گرفته می‌شود.")
-                                     file_content = None # اگر فایل اصلی خوانده نشد، این فایل را در ZIP قرار نده.
+                                    logger.error(f"❌ خطا در خواندن فایل پایتون اصلی '{os.path.relpath(original_py_filepath_abs, PROJECT_ROOT)}' (بدون Jinja): {read_e}. این فایل در خروجی Zip نادیده گرفته می‌شود.")
+                                    file_content = None # اگر فایل اصلی خوانده نشد، این فایل را در ZIP قرار نده.
 
 
-                           # اگر محتوایی برای این فایل به دست آمده است، آن را به فایل ZIP اضافه کن.
-                           if file_content is not None:
-                                zipf.writestr(output_filename_in_zip, file_content)
-                                logger.debug(f"اضافه شد '{output_filename_in_zip}' به فایل ZIP.")
+                        # اگر محتوایی برای این فایل به دست آمده است، آن را به فایل ZIP اضافه کن.
+                        if file_content is not None:
+                            zipf.writestr(output_filename_in_zip, file_content)
+                            logger.debug(f"اضافه شد '{output_filename_in_zip}' به فایل ZIP.")
 
         # --- ارسال فایل ZIP به کاربر ---
         # باز کردن فایل ZIP موقت در حالت باینری برای ارسال
         with open(temp_zip_filepath, 'rb') as f_zip:
-             # ارسال فایل ZIP به کاربر در تلگرام
-             await context.bot.send_document(chat_id=update.effective_chat.id, document=f_zip, filename=f"{template_id}_generated_template.zip")
+            # ارسال فایل ZIP به کاربر در تلگرام
+            await context.bot.send_document(chat_id=update.effective_chat.id, document=f_zip, filename=f"{template_id}_generated_template.zip")
         logger.info(f"✅ فایل ZIP قالب '{template_id}' با موفقیت به کاربر ارسال شد.")
 
 
@@ -664,8 +760,8 @@ async def generate_and_send_template(update: Update, context: ContextTypes.DEFAU
     finally:
         # پاکسازی فایل ZIP موقت در هر صورت (چه موفقیت چه خطا)
         if temp_zip_filepath and os.path.exists(temp_zip_filepath):
-             os.remove(temp_zip_filepath)
-             logger.debug(f"فایل ZIP موقت حذف شد: {temp_zip_filepath}")
+            os.remove(temp_zip_filepath)
+            logger.debug(f"فایل ZIP موقت حذف شد: {temp_zip_filepath}")
 
 
     # پایان مکالمه و پاک کردن داده‌های کاربر
@@ -720,8 +816,11 @@ def main() -> None:
             CUSTOMIZING: [
                 # Handler برای ورودی متنی از کاربر
                 MessageHandler(filters.TEXT & ~filters.COMMAND, handle_customizing_input),
-                # Handler جدید برای کلیک روی دکمه نادیده گرفتن مرحله
-                CallbackQueryHandler(handle_skip_customization, pattern='^skip_step_') # *** اصلاح: pattern به ^skip_step_ تغییر یافت ***
+                # Handler برای کلیک روی دکمه نادیده گرفتن مرحله
+                CallbackQueryHandler(handle_skip_customization, pattern='^skip_step_'),
+                 # --- اضافه شدن: Handler جدید برای کلیک روی دکمه مرحله قبل ---
+                CallbackQueryHandler(handle_back_customization, pattern='^back_step_')
+                # --- پایان اضافه شدن ---
             ],
         },
 

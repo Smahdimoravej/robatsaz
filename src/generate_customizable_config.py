@@ -7,7 +7,7 @@
 from ruamel.yaml import YAML
 import os
 import sys
-
+import tempfile
 # --- تنظیمات ---
 # پوشه اصلی برای پیمایش و یافتن فایل‌های پیکربندی قالب YAML.
 # اسکریپت تمام فایل‌های با پسوند .yaml را در این پوشه و زیرپوشه‌های آن پردازش می‌کند.
@@ -130,19 +130,31 @@ def process_all_template_configs():
                 # یا یک کامنت قبل از این بخش اضافه کنید:
                 # target_config_data.yaml_set_comment_before_after_key('customizable_items', before="--- Customizable Items ---")
 
+            try:
+                # استفاده از فایل موقت برای نوشتن ایمن‌تر
+                with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', delete=False, dir=os.path.dirname(file_path)) as temp_f:
+                    yaml_parser.dump(target_config_data, temp_f)
 
+                # جایگزینی فایل اصلی با فایل موقت (عملیات اتمیک)
+                os.replace(temp_f.name, file_path)
+
+                print(f"  فایل '{file_path}' با لیست customizable_items به‌روز شد. ({len(customizable_items_list)} آیتم). کامنت‌ها حفظ شدند.")
+                processed_count += 1
+            except Exception as e:
+                print(f"  خطا در نوشتن فایل ({file_path}): {e}")
+                error_count += 1
                 # 4. نوشتن محتوای به‌روز شده در همان فایل پیکربندی هدف با ruamel.yaml
-                try:
-                    # استفاده از dumper مربوط به ruamel.yaml که کامنت‌ها و فرمت‌بندی را حفظ می‌کند.
-                    with open(file_path, 'w', encoding='utf-8') as f:
-                         # ruamel.yaml خودش اجازه یونیکد و تورفتگی را بر اساس تنظیمات yaml_parser مدیریت می‌کند.
-                         yaml_parser.dump(target_config_data, f)
+                # try:
+                #     # استفاده از dumper مربوط به ruamel.yaml که کامنت‌ها و فرمت‌بندی را حفظ می‌کند.
+                #     with open(file_path, 'w', encoding='utf-8') as f:
+                #          # ruamel.yaml خودش اجازه یونیکد و تورفتگی را بر اساس تنظیمات yaml_parser مدیریت می‌کند.
+                #          yaml_parser.dump(target_config_data, f)
 
-                    print(f"  فایل '{file_path}' با لیست customizable_items به‌روز شد. ({len(customizable_items_list)} آیتم). کامنت‌ها حفظ شدند.")
-                    processed_count += 1
-                except IOError as e:
-                    print(f"  خطا در نوشتن فایل ({file_path}): {e}")
-                    error_count += 1
+                #     print(f"  فایل '{file_path}' با لیست customizable_items به‌روز شد. ({len(customizable_items_list)} آیتم). کامنت‌ها حفظ شدند.")
+                #     processed_count += 1
+                # except IOError as e:
+                #     print(f"  خطا در نوشتن فایل ({file_path}): {e}")
+                #     error_count += 1
 
     print("\nپایان پردازش.")
     print(f"تعداد فایل‌های پردازش شده موفق: {processed_count}")
