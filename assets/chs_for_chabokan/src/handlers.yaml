@@ -1,0 +1,870 @@
+# این فایل به صورت خودکار توسط اسکریپت CST تولید شده است. آن را دستی ویرایش نکنید.
+# پیام‌های موجود در این فایل از یک فایل منبع پایتون استخراج شده‌اند.
+# پیام‌ها بر اساس کلید منحصر به فردشان گروه‌بندی و بر اساس اولین رخداد در فایل منبع مرتب شده‌اند.
+# هر پیام، رخدادهای اصلی خود در کد (مسیر_فایل_نسبی:شماره_خط: "Snippet اصلی") را لیست می‌کند.
+# Snippet شامل جایگزین‌هایی برای عبارت‌های f-string ({_FSTRING_EXPR_ERROR_}) و بخش‌های غیر رشته‌ای الحاق شده ({_NON_LITERAL_PART_}) است.
+# Docstringها و پیام‌های داخل فراخوانی print()/logging()/DB فیلتر شده‌اند.
+# مقدار YAML برای هر کلید، متن فارسی استاندارد شده (غیر پویا) را از بخش‌های literal رشته اصلی نشان می‌دهد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:103: "📜 مشاهده/ویرایش/حذف سوابق"
+# - chs_for_chabokan/src/handlers.py:232: "📜 مشاهده/ویرایش/حذف سوابق"
+edit_mshahdh_oiraish_hzf_soabgh: 📜 مشاهده/ویرایش/حذف سوابق
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:110: "سلام! به ربات بازارچه مرغ خوش آمدید.\n"
+# - chs_for_chabokan/src/handlers.py:239: "سلام! به ربات بازارچه مرغ خوش آمدید.\n"
+msg_slam_bh_rbat_bazarcheh_mrgh_khosh_aamdyd: سلام! به ربات بازارچه مرغ خوش 
+  آمدید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:111: "لطفاً یکی از گزینه‌های زیر را انتخاب کنید:"
+# - chs_for_chabokan/src/handlers.py:240: "لطفاً یکی از گزینه‌های زیر را انتخاب کنید:"
+msg_ltfaan_iki_az_gzinhhai_zir_ra_antkhab_knyd: لطفاً یکی از گزینه‌های زیر را 
+  انتخاب کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:135: "شما هیچ سابقه ثبت شده‌ای ندارید."
+msg_shma_hich_sabghh_sbt_shdhai_ndaryd: شما هیچ سابقه ثبت شده‌ای ندارید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:138: "📜 **سوابق ثبت شده شما:**\n\n"
+msg_soabgh_sbt_shdh_shma: 📜 **سوابق ثبت شده شما:**
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:142: "--- **فروش‌ها** ---\n"
+msg_froshha: '--- **فروش‌ها** ---'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:146: "🔹 **شناسه:** {req_id}\n"
+msg_shnash_n_1: 🔹 **شناسه:** \n
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:147: "   تعداد: {_FSTRING_EXPR_ERROR_}\n"
+msg_tadad_n: 'تعداد: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:148: "   قیمت هر عدد: {_FSTRING_EXPR_ERROR_} تومان\n"
+msg_ghimt_hr_add_toman_n: 'قیمت هر عدد: تومان\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:149: "   تماس: {_FSTRING_EXPR_ERROR_}\n"
+# - chs_for_chabokan/src/handlers.py:173: "   تماس: {_FSTRING_EXPR_ERROR_}\n"
+msg_tmas_n: 'تماس: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:150: "ندارد"
+# - chs_for_chabokan/src/handlers.py:174: "ندارد"
+# - chs_for_chabokan/src/handlers.py:337: "ندارد"
+# - chs_for_chabokan/src/handlers.py:444: "ندارد"
+# - chs_for_chabokan/src/handlers.py:543: "ندارد"
+# - chs_for_chabokan/src/handlers.py:546: "ندارد"
+# - chs_for_chabokan/src/handlers.py:879: "ندارد"
+# - chs_for_chabokan/src/handlers.py:880: "ندارد"
+# - chs_for_chabokan/src/handlers.py:925: "ندارد"
+# - chs_for_chabokan/src/handlers.py:959: "ندارد"
+# - chs_for_chabokan/src/handlers.py:966: "ندارد"
+# - chs_for_chabokan/src/handlers.py:1269: "ندارد"
+# - chs_for_chabokan/src/handlers.py:1270: "ندارد"
+# - chs_for_chabokan/src/handlers.py:1313: "ندارد"
+# - chs_for_chabokan/src/handlers.py:1350: "ندارد"
+# - chs_for_chabokan/src/handlers.py:1357: "ندارد"
+msg_ndard: ندارد
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:150: "   توضیحات: {_FSTRING_EXPR_ERROR_}\n\n"
+# - chs_for_chabokan/src/handlers.py:174: "   توضیحات: {_FSTRING_EXPR_ERROR_}\n\n"
+msg_tozihat_n_n: 'توضیحات: \n\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:155: "✏️ ویرایش فروش #{req_id}"
+edit_oiraish_frosh: '✏️ ویرایش فروش #'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:159: "❌ حذف فروش #{req_id}"
+delete_hzf_frosh: '❌ حذف فروش #'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:166: "--- **خریدها** ---\n"
+msg_khrydha: '--- **خریدها** ---'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:170: "🔸 **شناسه:** {req_id}\n"
+msg_shnash_n: 🔸 **شناسه:** \n
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:171: "   تعداد مورد نیاز: {_FSTRING_EXPR_ERROR_}\n"
+msg_tadad_mord_niaz_n: 'تعداد مورد نیاز: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:172: "   حداکثر قیمت پیشنهادی: {_FSTRING_EXPR_ERROR_} تومان\n"
+msg_hdaksr_ghimt_pishnhadi_toman_n: 'حداکثر قیمت پیشنهادی: تومان\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:179: "✏️ ویرایش خرید #{req_id}"
+edit_oiraish_khryd: '✏️ ویرایش خرید #'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:182: "❌ حذف خرید #{req_id}"
+delete_hzf_khryd: '❌ حذف خرید #'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:189: "🔙 بازگشت به منوی اصلی"
+msg_bazgsht_bh_mnoi_asly: 🔙 بازگشت به منوی اصلی
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:219: "ثبت به عنوان فروشنده"
+msg_sbt_bh_anoan_froshnde: ثبت به عنوان فروشنده
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:224: "ثبت به عنوان خریدار"
+msg_sbt_bh_anoan_khrydar: ثبت به عنوان خریدار
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:258: "خطای داخلی: الگوی حذف نامعتبر است."
+error_khtai_dakhli_algoi_hzf_namatbr_ast: 'خطای داخلی: الگوی حذف نامعتبر است.'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:276: "✅ درخواست {req_type} با شناسه {req_id} با موفقیت حذف شد."
+success_drkhoast_ba_shnash_ba_mofghit_hzf_shd: ✅ درخواست با شناسه با موفقیت حذف 
+  شد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:285: "❌ خطا در حذف درخواست {req_type} با شناسه {req_id}. ممکن است این درخواست متعلق به شما نباشد یا قبلاً حذف شده باشد."
+error_khta_dr_hzf_drkhoast_ba_shnash_mmkn_ast_ain_drkhoast_mtalgh_bh_shma_nbashd_ia_ghblaan_hzf_shdh_bashd: 
+  ❌ خطا در حذف درخواست با شناسه . ممکن است این درخواست متعلق به شما نباشد یا 
+  قبلاً حذف شده باشد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:302: "خطای داخلی: الگوی ویرایش نامعتبر است."
+error_khtai_dakhli_algoi_oiraish_namatbr_ast: 'خطای داخلی: الگوی ویرایش نامعتبر است.'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:323: "❌ خطا: درخواست مورد نظر یافت نشد یا متعلق به شما نیست."
+error_khta_drkhoast_mord_nzr_iaft_nshd_ia_mtalgh_bh_shma_nist: '❌ خطا: درخواست مورد
+  نظر یافت نشد یا متعلق به شما نیست.'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:332: "ویرایش درخواست {req_type} با شناسه {req_id}:\n"
+# - chs_for_chabokan/src/handlers.py:644: "ویرایش درخواست {req_type} با شناسه {req_id}:\n"
+edit_oiraish_drkhoast_ba_shnash_n: ویرایش درخواست با شناسه :\n
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:333: " - تعداد فعلی: {_FSTRING_EXPR_ERROR_}\n"
+msg_tadad_fali_n: '- تعداد فعلی: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:334: " - قیمت فعلی: {_FSTRING_EXPR_ERROR_} تومان\n"
+msg_ghimt_fali_toman_n: '- قیمت فعلی: تومان\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:335: " - تماس فعلی: {_FSTRING_EXPR_ERROR_}\n"
+msg_tmas_fali_n: '- تماس فعلی: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:337: " - توضیحات فعلی: {_FSTRING_EXPR_ERROR_}\n\n"
+msg_tozihat_fali_n_n: '- توضیحات فعلی: \n\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:339: "کدام مورد را می‌خواهید ویرایش کنید؟"
+edit_kdam_mord_ra_mikhoahyd_oiraish_knyd: کدام مورد را می‌خواهید ویرایش کنید؟
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:342: "تعداد"
+# - chs_for_chabokan/src/handlers.py:366: "تعداد"
+# - chs_for_chabokan/src/handlers.py:391: "تعداد"
+# - chs_for_chabokan/src/handlers.py:649: "تعداد"
+msg_tadad: تعداد
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:343: "قیمت"
+# - chs_for_chabokan/src/handlers.py:414: "قیمت"
+# - chs_for_chabokan/src/handlers.py:650: "قیمت"
+msg_ghimt: قیمت
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:344: "شماره تماس"
+# - chs_for_chabokan/src/handlers.py:441: "شماره تماس"
+# - chs_for_chabokan/src/handlers.py:651: "شماره تماس"
+msg_shmarh_tmas: شماره تماس
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:345: "توضیحات"
+# - chs_for_chabokan/src/handlers.py:469: "توضیحات"
+# - chs_for_chabokan/src/handlers.py:652: "توضیحات"
+msg_tozihat: توضیحات
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:346: "لغو ویرایش"
+# - chs_for_chabokan/src/handlers.py:653: "لغو ویرایش"
+edit_lgho_oiraish: لغو ویرایش
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:367: "قیمت (به تومان)"
+msg_ghimt_bh_toman: قیمت (به تومان)
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:368: "شماره تماس (یا ۱ برای رد شدن)"
+msg_shmarh_tmas_ia_brai_rd_shdn: شماره تماس (یا ۱ برای رد شدن)
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:369: "توضیحات (یا 'ندارد' برای حذف)"
+delete_tozihat_ia_ndard_brai_hzf: توضیحات (یا 'ندارد' برای حذف)
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:371: "فیلد نامشخص"
+msg_fild_namshkhs: فیلد نامشخص
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:371: "لطفاً مقدار جدید برای **{_FSTRING_EXPR_ERROR_}** را وارد کنید:"
+msg_ltfaan_mghdar_jdyd_brai_ra_oard_knyd: لطفاً مقدار جدید برای **** را وارد 
+  کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:395: "❌ لطفاً {editing_field_fa} را به صورت عدد صحیح مثبت وارد کنید."
+msg_ltfaan_ra_bh_sort_add_shih_msbt_oard_knyd: ❌ لطفاً را به صورت عدد صحیح مثبت 
+  وارد کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:419: "❌ لطفاً {editing_field_fa} را به صورت عدد صحیح مثبت (تومان) وارد کنید."
+msg_ltfaan_ra_bh_sort_add_shih_msbt_toman_oard_knyd: ❌ لطفاً را به صورت عدد صحیح
+  مثبت (تومان) وارد کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:451: "❌ شماره موبایل نامعتبر است. باید با 09 شروع شده و 11 رقم باشد یا عدد 1 را ارسال کنید."
+msg_shmarh_mobail_namatbr_ast_bayd_ba_09_shroa_shdh_o_11_rghm_bashd_ia_add_1_ra_arsal_knyd: 
+  ❌ شماره موبایل نامعتبر است. باید با 09 شروع شده و 11 رقم باشد یا عدد 1 را 
+  ارسال کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:473: "❌ لطفاً {editing_field_fa} را وارد کنید یا بنویسید 'ندارد'."
+msg_ltfaan_ra_oard_knyd_ia_bnoisyd_ndard: ❌ لطفاً را وارد کنید یا بنویسید 
+  'ندارد'.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:494: "لطفاً تغییرات زیر را برای درخواست {req_type} با شناسه {req_id} تایید کنید:\n\n"
+msg_ltfaan_tghiirat_zir_ra_brai_drkhoast_ba_shnash_taiyd_knyd_n_n: لطفاً تغییرات
+  زیر را برای درخواست با شناسه تایید کنید:\n\n
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:516: "تعداد: {_FSTRING_EXPR_ERROR_} ⬅️ {_FSTRING_EXPR_ERROR_}\n"
+msg_tadad_n_1: 'تعداد: ⬅️ \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:519: "تعداد: {_FSTRING_EXPR_ERROR_} (بدون تغییر)\n"
+msg_tadad_bdon_tghiir_n: 'تعداد: (بدون تغییر)\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:526: "قیمت: {_FSTRING_EXPR_ERROR_} ⬅️ {_FSTRING_EXPR_ERROR_}\n"
+msg_ghimt_n: 'قیمت: ⬅️ \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:529: "قیمت: {_FSTRING_EXPR_ERROR_} (بدون تغییر)\n"
+msg_ghimt_bdon_tghiir_n: 'قیمت: (بدون تغییر)\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:535: "تماس: {_FSTRING_EXPR_ERROR_} ⬅️ {_FSTRING_EXPR_ERROR_}\n"
+msg_tmas_n_1: 'تماس: ⬅️ \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:538: "تماس: {_FSTRING_EXPR_ERROR_} (بدون تغییر)\n"
+msg_tmas_bdon_tghiir_n: 'تماس: (بدون تغییر)\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:543: "توضیحات: {_FSTRING_EXPR_ERROR_} ⬅️ {_FSTRING_EXPR_ERROR_}\n"
+msg_tozihat_n: 'توضیحات: ⬅️ \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:546: "توضیحات: {_FSTRING_EXPR_ERROR_} (بدون تغییر)\n"
+msg_tozihat_bdon_tghiir_n: 'توضیحات: (بدون تغییر)\n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:552: "✅ تایید و ذخیره تغییرات"
+msg_taiyd_o_zkhirh_tghiirat: ✅ تایید و ذخیره تغییرات
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:557: "✏️ ویرایش فیلد دیگر"
+edit_oiraish_fild_digr: ✏️ ویرایش فیلد دیگر
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:560: "❌ لغو کامل ویرایش"
+edit_lgho_kaml_oiraish: ❌ لغو کامل ویرایش
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:591: "❌ خطای داخلی: اطلاعات ویرایش یافت نشد. لطفاً دوباره تلاش کنید."
+error_khtai_dakhli_atlaaat_oiraish_iaft_nshd_ltfaan_dobarh_tlash_knyd: '❌ خطای داخلی:
+  اطلاعات ویرایش یافت نشد. لطفاً دوباره تلاش کنید.'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:621: "✅ درخواست {req_type} با شناسه {req_id} با موفقیت به‌روزرسانی شد."
+success_drkhoast_ba_shnash_ba_mofghit_bhrozrsani_shd: ✅ درخواست با شناسه با 
+  موفقیت به‌روزرسانی شد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:625: "❌ خطا در ذخیره تغییرات. لطفاً دوباره تلاش کنید."
+error_khta_dr_zkhirh_tghiirat_ltfaan_dobarh_tlash_knyd: ❌ خطا در ذخیره تغییرات. 
+  لطفاً دوباره تلاش کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:646: "\nکدام مورد دیگر را می‌خواهید ویرایش کنید؟"
+edit_kdam_mord_digr_ra_mikhoahyd_oiraish_knyd: کدام مورد دیگر را می‌خواهید 
+  ویرایش کنید؟
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:677: "عملیات ویرایش لغو شد."
+edit_amliat_oiraish_lgho_shd: عملیات ویرایش لغو شد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:711: "سایر موارد"
+# - chs_for_chabokan/src/handlers.py:747: "سایر موارد"
+# - chs_for_chabokan/src/handlers.py:779: "سایر موارد"
+# - chs_for_chabokan/src/handlers.py:1123: "سایر موارد"
+# - chs_for_chabokan/src/handlers.py:1156: "سایر موارد"
+# - chs_for_chabokan/src/handlers.py:1193: "سایر موارد"
+msg_sair_moard: سایر موارد
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:715: "تعداد مرغ‌های خود را برای فروش انتخاب کنید:"
+msg_tadad_mrghhai_khod_ra_brai_frosh_antkhab_knyd: تعداد مرغ‌های خود را برای 
+  فروش انتخاب کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:733: "لطفاً تعداد مورد نظر خود را وارد کنید:"
+# - chs_for_chabokan/src/handlers.py:1140: "لطفاً تعداد مورد نظر خود را وارد کنید:"
+msg_ltfaan_tadad_mord_nzr_khod_ra_oard_knyd: لطفاً تعداد مورد نظر خود را وارد 
+  کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:751: "تعداد انتخاب شده: {quantity}\nقیمت هر مرغ را انتخاب کنید (به تومان):"
+msg_tadad_antkhab_shdh_nghimt_hr_mrgh_ra_antkhab_knyd_bh_toman: 'تعداد انتخاب شده:
+  \nقیمت هر مرغ را انتخاب کنید (به تومان)'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:760: "❌ مقدار وارد شده نامعتبر است. لطفاً دوباره تلاش کنید."
+# - chs_for_chabokan/src/handlers.py:827: "❌ مقدار وارد شده نامعتبر است.\nلطفاً دوباره تلاش کنید."
+# - chs_for_chabokan/src/handlers.py:1169: "❌ مقدار وارد شده نامعتبر است. لطفاً دوباره تلاش کنید."
+msg_mghdar_oard_shdh_namatbr_ast_ltfaan_dobarh_tlash_knyd: ❌ مقدار وارد شده 
+  نامعتبر است. لطفاً دوباره تلاش کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:771: "❌ لطفاً فقط عدد وارد کنید."
+# - chs_for_chabokan/src/handlers.py:1183: "❌ لطفاً فقط عدد وارد کنید."
+msg_ltfaan_fght_add_oard_knyd: ❌ لطفاً فقط عدد وارد کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:783: "تعداد وارد شده: {text}\nقیمت هر مرغ را انتخاب کنید (به تومان):"
+msg_tadad_oard_shdh_nghimt_hr_mrgh_ra_antkhab_knyd_bh_toman: 'تعداد وارد شده: \nقیمت
+  هر مرغ را انتخاب کنید (به تومان)'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:802: "لطفاً قیمت مورد نظر خود را وارد کنید:"
+# - chs_for_chabokan/src/handlers.py:805: "لطفاً قیمت مورد نظر خود را وارد کنید:"
+msg_ltfaan_ghimt_mord_nzr_khod_ra_oard_knyd: لطفاً قیمت مورد نظر خود را وارد 
+  کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:816: "ندارم"
+# - chs_for_chabokan/src/handlers.py:845: "ندارم"
+# - chs_for_chabokan/src/handlers.py:861: "ندارم"
+# - chs_for_chabokan/src/handlers.py:1218: "ندارم"
+# - chs_for_chabokan/src/handlers.py:1239: "ندارم"
+# - chs_for_chabokan/src/handlers.py:1253: "ندارم"
+msg_ndarm: ندارم
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:820: "تعداد انتخاب شده: {price} تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را ارسال کنید:  یا برای رد شدن دکمه زیر را بزنید"
+? msg_tadad_antkhab_shdh_toman_nshmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+: 'تعداد انتخاب شده: تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت عدد
+  1 را ارسال کنید: یا برای رد شدن دکمه زیر را بزنید'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:841: "❌ لطفاً قیمت را فقط با عدد وارد کنید."
+# - chs_for_chabokan/src/handlers.py:1236: "❌ لطفاً قیمت را فقط با عدد وارد کنید."
+msg_ltfaan_ghimt_ra_fght_ba_add_oard_knyd: ❌ لطفاً قیمت را فقط با عدد وارد کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:848: "قیمت وارد شده: {text} تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را ارسال کنید:  یا برای رد شدن دکمه زیر را بزنید"
+# - chs_for_chabokan/src/handlers.py:1242: "قیمت وارد شده: {text} تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را ارسال کنید:  یا برای رد شدن دکمه زیر را بزنید"
+? msg_ghimt_oard_shdh_toman_nshmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+: 'قیمت وارد شده: تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را
+  ارسال کنید: یا برای رد شدن دکمه زیر را بزنید'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:864: "لطفاً شماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را ارسال کنید: یا برای رد شدن دکمه زیر را بزنید"
+msg_ltfaan_shmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd: 'لطفاً
+  شماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را ارسال کنید: یا برای رد
+  شدن دکمه زیر را بزنید'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:882: "توضیحات اضافی را وارد کنید:"
+# - chs_for_chabokan/src/handlers.py:906: "توضیحات اضافی را وارد کنید:"
+# - chs_for_chabokan/src/handlers.py:927: "توضیحات اضافی را وارد کنید:"
+msg_tozihat_azafi_ra_oard_knyd: توضیحات اضافی را وارد کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:887: "توضیحاتی ندارم"
+# - chs_for_chabokan/src/handlers.py:911: "توضیحاتی ندارم"
+# - chs_for_chabokan/src/handlers.py:932: "توضیحاتی ندارم"
+# - chs_for_chabokan/src/handlers.py:1277: "توضیحاتی ندارم"
+# - chs_for_chabokan/src/handlers.py:1299: "توضیحاتی ندارم"
+# - chs_for_chabokan/src/handlers.py:1320: "توضیحاتی ندارم"
+msg_tozihati_ndarm: توضیحاتی ندارم
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:898: "❌ شماره موبایل باید با 09 شروع شده و 11 رقم باشد.\nلطفاً دوباره وارد کنید:"
+# - chs_for_chabokan/src/handlers.py:1289: "❌ شماره موبایل باید با 09 شروع شده و 11 رقم باشد.\nلطفاً دوباره وارد کنید:"
+msg_shmarh_mobail_bayd_ba_09_shroa_shdh_o_11_rghm_bashd_ltfaan_dobarh_oard_knyd: 
+  ❌ شماره موبایل باید با 09 شروع شده و 11 رقم باشد. لطفاً دوباره وارد کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:946: "توضیحات اضافی را بنویسید (اختیاری):"
+msg_tozihat_azafi_ra_bnoisyd_akhtiari: توضیحات اضافی را بنویسید (اختیاری)
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:987: "💾 تابع insert_seller فراخوانی شد برای user_id: {user_id} با داده‌ها: {seller_data}"
+msg_taba_insert_seller_frakhoani_shd_brai_user_id_ba_dadhha: '💾 تابع insert_seller
+  فراخوانی شد برای user_id: با داده‌ها'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:993: "💾 تلاش برای ذخیره داده‌های فروشنده user_id={user_id}: {seller_data}. Success: {success}"
+msg_tlash_brai_zkhirh_dadhhai_froshndh_user_id_success: '💾 تلاش برای ذخیره داده‌های
+  فروشنده user_id=: . Success'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:998: "✅ درخواست فروش شما با موفقیت ثبت شد."
+success_drkhoast_frosh_shma_ba_mofghit_sbt_shd: ✅ درخواست فروش شما با موفقیت ثبت
+  شد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1013: "🔍 پیشنهاد خریدار برای: تعداد={seller_quantity}, قیمت={seller_price}"
+msg_pishnhad_khrydar_brai_tadad_ghimt: '🔍 پیشنهاد خریدار برای: تعداد=, قیمت='
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1027: "تعداد نزدیک"
+# - chs_for_chabokan/src/handlers.py:1420: "تعداد نزدیک"
+msg_tadad_nzdik: تعداد نزدیک
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1029: "قیمت مناسب یا بالاتر"
+msg_ghimt_mnasb_ia_balatr: قیمت مناسب یا بالاتر
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1033: "📢 خریداران مرتبط با درخواست شما:\n"
+msg_khrydaran_mrtbt_ba_drkhoast_shma: 📢 خریداران مرتبط با درخواست شما
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1050: "تعداد مورد نیاز: {quantity}, حداکثر قیمت: {price} تومان, تماس: {contact}, توضیحات: {description}\n"
+msg_tadad_mord_niaz_hdaksr_ghimt_toman_tmas_tozihat_n: 'تعداد مورد نیاز: , حداکثر
+  قیمت: تومان, تماس: , توضیحات: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1053: "خطا در نمایش اطلاعات خریدار\n"
+error_khta_dr_nmaish_atlaaat_khrydar_n: خطا در نمایش اطلاعات خریدار\n
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1072: "در حال حاضر خریدار مرتبطی با درخواست شما وجود ندارد."
+msg_dr_hal_hazr_khrydar_mrtbti_ba_drkhoast_shma_ojod_ndard: در حال حاضر خریدار 
+  مرتبطی با درخواست شما وجود ندارد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1077: "❌ خطایی در ثبت درخواست فروش رخ داد.\nلطفاً دوباره تلاش کنید یا با ادمین تماس بگیرید."
+error_khtaii_dr_sbt_drkhoast_frosh_rkh_dad_ltfaan_dobarh_tlash_knyd_ia_ba_admin_tmas_bgiryd: 
+  ❌ خطایی در ثبت درخواست فروش رخ داد. لطفاً دوباره تلاش کنید یا با ادمین تماس 
+  بگیرید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1091: "عملیات ثبت فروشنده لغو شد."
+msg_amliat_sbt_froshndh_lgho_shd: عملیات ثبت فروشنده لغو شد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1104: "برای شروع ثبت نام خریدار، لطفاً روی دکمه زیر کلیک کنید."
+signup_brai_shroa_sbt_nam_khrydar_ltfaan_roi_dkmh_zir_klik_knyd: برای شروع ثبت 
+  نام خریدار، لطفاً روی دکمه زیر کلیک کنید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1109: "شروع ثبت خریدار"
+msg_shroa_sbt_khrydar: شروع ثبت خریدار
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1127: "چه تعداد مرغ برای خرید مد نظر دارید؟"
+msg_cheh_tadad_mrgh_brai_khryd_md_nzr_daryd: چه تعداد مرغ برای خرید مد نظر 
+  دارید؟
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1160: "تعداد مورد نظر: {quantity}\nحداکثر قیمتی که برای هر مرغ در نظر دارید را انتخاب کنید (به تومان):"
+msg_tadad_mord_nzr_nhdaksr_ghimti_kh_brai_hr_mrgh_dr_nzr_daryd_ra_antkhab_knyd_bh_toman: 'تعداد
+  مورد نظر: \nحداکثر قیمتی که برای هر مرغ در نظر دارید را انتخاب کنید (به تومان)'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1197: "تعداد وارد شده: {text}\nحداکثر قیمتی که برای هر مرغ در نظر دارید را انتخاب کنید (به تومان):"
+msg_tadad_oard_shdh_nhdaksr_ghimti_kh_brai_hr_mrgh_dr_nzr_daryd_ra_antkhab_knyd_bh_toman: 'تعداد
+  وارد شده: \nحداکثر قیمتی که برای هر مرغ در نظر دارید را انتخاب کنید (به تومان)'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1214: "لطفاً حداکثر قیمت مورد نظر خود را وارد کنید:"
+msg_ltfaan_hdaksr_ghimt_mord_nzr_khod_ra_oard_knyd: لطفاً حداکثر قیمت مورد نظر 
+  خود را وارد کنید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1221: "حداکثر قیمت انتخاب شده: {price} تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت عدد 1 را ارسال کنید:  یا برای رد شدن دکمه زیر را بزنید"
+? msg_hdaksr_ghimt_antkhab_shdh_toman_nshmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+: 'حداکثر قیمت انتخاب شده: تومان\nشماره تماس خود را وارد کنید و در غیر این این صورت
+  عدد 1 را ارسال کنید: یا برای رد شدن دکمه زیر را بزنید'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1256: "لطفاً شماره تماس خود را وارد کنید (مثال: 09123456789) یا برای رد شدن از این مرحله دکمه زیر را بزنید:"
+msg_ltfaan_shmarh_tmas_khod_ra_oard_knyd_msal_09123456789_ia_brai_rd_shdn_az_ain_mrhlh_dkmh_zir_ra_bznyd: 'لطفاً
+  شماره تماس خود را وارد کنید (مثال: 09123456789) یا برای رد شدن از این مرحله دکمه
+  زیر را بزنید'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1272: "توضیحات اضافی را وارد کنید (اختیاری):"
+# - chs_for_chabokan/src/handlers.py:1294: "توضیحات اضافی را وارد کنید (اختیاری):"
+# - chs_for_chabokan/src/handlers.py:1315: "توضیحات اضافی را وارد کنید (اختیاری):"
+msg_tozihat_azafi_ra_oard_knyd_akhtiari: توضیحات اضافی را وارد کنید (اختیاری)
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1335: "توضیحات اضافی را بنویسید:"
+# - chs_for_chabokan/src/handlers.py:1337: "توضیحات اضافی را بنویسید:"
+msg_tozihat_azafi_ra_bnoisyd: توضیحات اضافی را بنویسید
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1379: "💾 تابع insert_buyer فراخوانی شد برای user_id: {user_id} با داده‌ها: {buyer_data}"
+msg_taba_insert_buyer_frakhoani_shd_brai_user_id_ba_dadhha: '💾 تابع insert_buyer فراخوانی
+  شد برای user_id: با داده‌ها'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1385: "💾 تلاش برای ذخیره اطلاعات خریدار user_id={user_id}: {buyer_data}. Success: {success}"
+msg_tlash_brai_zkhirh_atlaaat_khrydar_user_id_success: '💾 تلاش برای ذخیره اطلاعات
+  خریدار user_id=: . Success'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1390: "✅ درخواست خرید شما با موفقیت ثبت شد."
+success_drkhoast_khryd_shma_ba_mofghit_sbt_shd: ✅ درخواست خرید شما با موفقیت ثبت
+  شد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1433: "قیمت مناسب"
+msg_ghimt_mnasb: قیمت مناسب
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1438: "📢 فروشندگان مرتبط با درخواست شما:\n"
+msg_froshndgan_mrtbt_ba_drkhoast_shma: 📢 فروشندگان مرتبط با درخواست شما
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1452: "تعداد: {quantity}, قیمت هر مرغ: {price} تومان, تماس: {contact}, توضیحات: {description}\n"
+msg_tadad_ghimt_hr_mrgh_toman_tmas_tozihat_n: 'تعداد: , قیمت هر مرغ: تومان, تماس:
+  , توضیحات: \n'
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1455: "خطا در نمایش اطلاعات فروشنده\n"
+error_khta_dr_nmaish_atlaaat_froshndh_n: خطا در نمایش اطلاعات فروشنده\n
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1474: "در حال حاضر فروشنده مرتبطی با درخواست شما وجود ندارد."
+msg_dr_hal_hazr_froshndh_mrtbti_ba_drkhoast_shma_ojod_ndard: در حال حاضر فروشنده
+  مرتبطی با درخواست شما وجود ندارد.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1480: "❌ خطایی در ثبت درخواست خرید رخ داد.\nلطفاً دوباره تلاش کنید یا با ادمین تماس بگیرید."
+error_khtaii_dr_sbt_drkhoast_khryd_rkh_dad_ltfaan_dobarh_tlash_knyd_ia_ba_admin_tmas_bgiryd: 
+  ❌ خطایی در ثبت درخواست خرید رخ داد. لطفاً دوباره تلاش کنید یا با ادمین تماس 
+  بگیرید.
+
+# Occurrences:
+# - chs_for_chabokan/src/handlers.py:1491: "عملیات ثبت خریدار لغو شد."
+msg_amliat_sbt_khrydar_lgho_shd: عملیات ثبت خریدار لغو شد.
+
+customizable_items:
+  - key: edit_mshahdh_oiraish_hzf_soabgh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📜 مشاهده/ویرایش/حذف سوابق')"
+  - key: msg_slam_bh_rbat_bazarcheh_mrgh_khosh_aamdyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سلام! به ربات بازارچه مرغ خوش
+      آمدید.')"
+  - key: msg_ltfaan_iki_az_gzinhhai_zir_ra_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً یکی از گزینه‌های زیر را
+      انتخاب کنید')"
+  - key: msg_shma_hich_sabghh_sbt_shdhai_ndaryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شما هیچ سابقه ثبت شده‌ای ندارید.')"
+  - key: msg_soabgh_sbt_shdh_shma
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📜 **سوابق ثبت شده شما:**')"
+  - key: msg_froshha
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '--- **فروش‌ها** ---')"
+  - key: msg_shnash_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🔹 **شناسه:** \\n')"
+  - key: msg_tadad_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد: \\n')"
+  - key: msg_ghimt_hr_add_toman_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت هر عدد: تومان\\n')"
+  - key: msg_tmas_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تماس: \\n')"
+  - key: msg_ndard
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ندارد')"
+  - key: msg_tozihat_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات: \\n\\n')"
+  - key: edit_oiraish_frosh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✏️ ویرایش فروش #')"
+  - key: delete_hzf_frosh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ حذف فروش #')"
+  - key: msg_khrydha
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '--- **خریدها** ---')"
+  - key: msg_shnash_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🔸 **شناسه:** \\n')"
+  - key: msg_tadad_mord_niaz_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد مورد نیاز: \\n')"
+  - key: msg_hdaksr_ghimt_pishnhadi_toman_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'حداکثر قیمت پیشنهادی: تومان\\\
+      n')"
+  - key: edit_oiraish_khryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✏️ ویرایش خرید #')"
+  - key: delete_hzf_khryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ حذف خرید #')"
+  - key: msg_bazgsht_bh_mnoi_asly
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🔙 بازگشت به منوی اصلی')"
+  - key: msg_sbt_bh_anoan_froshnde
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ثبت به عنوان فروشنده')"
+  - key: msg_sbt_bh_anoan_khrydar
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ثبت به عنوان خریدار')"
+  - key: error_khtai_dakhli_algoi_hzf_namatbr_ast
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطای داخلی: الگوی حذف نامعتبر
+      است.')"
+  - key: success_drkhoast_ba_shnash_ba_mofghit_hzf_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ درخواست با شناسه با موفقیت حذف
+      شد.')"
+  - key: 
+      error_khta_dr_hzf_drkhoast_ba_shnash_mmkn_ast_ain_drkhoast_mtalgh_bh_shma_nbashd_ia_ghblaan_hzf_shdh_bashd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ خطا در حذف درخواست با شناسه
+      . ممکن است این درخوا...')"
+  - key: error_khtai_dakhli_algoi_oiraish_namatbr_ast
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطای داخلی: الگوی ویرایش نامعتبر
+      است.')"
+  - key: error_khta_drkhoast_mord_nzr_iaft_nshd_ia_mtalgh_bh_shma_nist
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ خطا: درخواست مورد نظر یافت نشد
+      یا متعلق به شما ن...')"
+  - key: edit_oiraish_drkhoast_ba_shnash_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ویرایش درخواست با شناسه :\\n')"
+  - key: msg_tadad_fali_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '- تعداد فعلی: \\n')"
+  - key: msg_ghimt_fali_toman_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '- قیمت فعلی: تومان\\n')"
+  - key: msg_tmas_fali_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '- تماس فعلی: \\n')"
+  - key: msg_tozihat_fali_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '- توضیحات فعلی: \\n\\n')"
+  - key: edit_kdam_mord_ra_mikhoahyd_oiraish_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کدام مورد را می‌خواهید ویرایش
+      کنید؟')"
+  - key: msg_tadad
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد')"
+  - key: msg_ghimt
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت')"
+  - key: msg_shmarh_tmas
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شماره تماس')"
+  - key: msg_tozihat
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات')"
+  - key: edit_lgho_oiraish
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لغو ویرایش')"
+  - key: msg_ghimt_bh_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت (به تومان)')"
+  - key: msg_shmarh_tmas_ia_brai_rd_shdn
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شماره تماس (یا ۱ برای رد شدن)')"
+  - key: delete_tozihat_ia_ndard_brai_hzf
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات (یا 'ندارد' برای حذف)')"
+  - key: msg_fild_namshkhs
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'فیلد نامشخص')"
+  - key: msg_ltfaan_mghdar_jdyd_brai_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً مقدار جدید برای **** را
+      وارد کنید')"
+  - key: msg_ltfaan_ra_bh_sort_add_shih_msbt_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لطفاً را به صورت عدد صحیح مثبت
+      وارد کنید.')"
+  - key: msg_ltfaan_ra_bh_sort_add_shih_msbt_toman_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لطفاً را به صورت عدد صحیح مثبت
+      (تومان) وارد کنید...')"
+  - key: 
+      msg_shmarh_mobail_namatbr_ast_bayd_ba_09_shroa_shdh_o_11_rghm_bashd_ia_add_1_ra_arsal_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ شماره موبایل نامعتبر است. باید
+      با 09 شروع شده و ...')"
+  - key: msg_ltfaan_ra_oard_knyd_ia_bnoisyd_ndard
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لطفاً را وارد کنید یا بنویسید
+      'ندارد'.')"
+  - key: msg_ltfaan_tghiirat_zir_ra_brai_drkhoast_ba_shnash_taiyd_knyd_n_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً تغییرات زیر را برای درخواست
+      با شناسه تایید ک...')"
+  - key: msg_tadad_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد: ⬅️ \\n')"
+  - key: msg_tadad_bdon_tghiir_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد: (بدون تغییر)\\n')"
+  - key: msg_ghimt_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت: ⬅️ \\n')"
+  - key: msg_ghimt_bdon_tghiir_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت: (بدون تغییر)\\n')"
+  - key: msg_tmas_n_1
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تماس: ⬅️ \\n')"
+  - key: msg_tmas_bdon_tghiir_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تماس: (بدون تغییر)\\n')"
+  - key: msg_tozihat_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات: ⬅️ \\n')"
+  - key: msg_tozihat_bdon_tghiir_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات: (بدون تغییر)\\n')"
+  - key: msg_taiyd_o_zkhirh_tghiirat
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ تایید و ذخیره تغییرات')"
+  - key: edit_oiraish_fild_digr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✏️ ویرایش فیلد دیگر')"
+  - key: edit_lgho_kaml_oiraish
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لغو کامل ویرایش')"
+  - key: error_khtai_dakhli_atlaaat_oiraish_iaft_nshd_ltfaan_dobarh_tlash_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ خطای داخلی: اطلاعات ویرایش یافت
+      نشد. لطفاً دوبار...')"
+  - key: success_drkhoast_ba_shnash_ba_mofghit_bhrozrsani_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ درخواست با شناسه با موفقیت به‌روزرسانی
+      شد.')"
+  - key: error_khta_dr_zkhirh_tghiirat_ltfaan_dobarh_tlash_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ خطا در ذخیره تغییرات. لطفاً
+      دوباره تلاش کنید.')"
+  - key: edit_kdam_mord_digr_ra_mikhoahyd_oiraish_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'کدام مورد دیگر را می‌خواهید ویرایش
+      کنید؟')"
+  - key: edit_amliat_oiraish_lgho_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'عملیات ویرایش لغو شد.')"
+  - key: msg_sair_moard
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'سایر موارد')"
+  - key: msg_tadad_mrghhai_khod_ra_brai_frosh_antkhab_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد مرغ‌های خود را برای فروش
+      انتخاب کنید')"
+  - key: msg_ltfaan_tadad_mord_nzr_khod_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً تعداد مورد نظر خود را وارد
+      کنید')"
+  - key: msg_tadad_antkhab_shdh_nghimt_hr_mrgh_ra_antkhab_knyd_bh_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد انتخاب شده: \\nقیمت هر مرغ
+      را انتخاب کنید (به...')"
+  - key: msg_mghdar_oard_shdh_namatbr_ast_ltfaan_dobarh_tlash_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ مقدار وارد شده نامعتبر است.
+      لطفاً دوباره تلاش کن...')"
+  - key: msg_ltfaan_fght_add_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لطفاً فقط عدد وارد کنید.')"
+  - key: msg_tadad_oard_shdh_nghimt_hr_mrgh_ra_antkhab_knyd_bh_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد وارد شده: \\nقیمت هر مرغ
+      را انتخاب کنید (به ت...')"
+  - key: msg_ltfaan_ghimt_mord_nzr_khod_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً قیمت مورد نظر خود را وارد
+      کنید')"
+  - key: msg_ndarm
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ندارم')"
+  - key: 
+      msg_tadad_antkhab_shdh_toman_nshmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد انتخاب شده: تومان\\nشماره
+      تماس خود را وارد کن...')"
+  - key: msg_ltfaan_ghimt_ra_fght_ba_add_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ لطفاً قیمت را فقط با عدد وارد
+      کنید.')"
+  - key: 
+      msg_ghimt_oard_shdh_toman_nshmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت وارد شده: تومان\\nشماره تماس
+      خود را وارد کنید ...')"
+  - key: 
+      msg_ltfaan_shmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً شماره تماس خود را وارد کنید
+      و در غیر این این...')"
+  - key: msg_tozihat_azafi_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات اضافی را وارد کنید')"
+  - key: msg_tozihati_ndarm
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحاتی ندارم')"
+  - key: 
+      msg_shmarh_mobail_bayd_ba_09_shroa_shdh_o_11_rghm_bashd_ltfaan_dobarh_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ شماره موبایل باید با 09 شروع
+      شده و 11 رقم باشد. ...')"
+  - key: msg_tozihat_azafi_ra_bnoisyd_akhtiari
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات اضافی را بنویسید (اختیاری)')"
+  - key: msg_taba_insert_seller_frakhoani_shd_brai_user_id_ba_dadhha
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '💾 تابع insert_seller فراخوانی
+      شد برای user_id: با ...')"
+  - key: msg_tlash_brai_zkhirh_dadhhai_froshndh_user_id_success
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '💾 تلاش برای ذخیره داده‌های فروشنده
+      user_id=: . Suc...')"
+  - key: success_drkhoast_frosh_shma_ba_mofghit_sbt_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ درخواست فروش شما با موفقیت ثبت
+      شد.')"
+  - key: msg_pishnhad_khrydar_brai_tadad_ghimt
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '🔍 پیشنهاد خریدار برای: تعداد=,
+      قیمت=')"
+  - key: msg_tadad_nzdik
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد نزدیک')"
+  - key: msg_ghimt_mnasb_ia_balatr
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت مناسب یا بالاتر')"
+  - key: msg_khrydaran_mrtbt_ba_drkhoast_shma
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📢 خریداران مرتبط با درخواست شما')"
+  - key: msg_tadad_mord_niaz_hdaksr_ghimt_toman_tmas_tozihat_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد مورد نیاز: , حداکثر قیمت:
+      تومان, تماس: , توض...')"
+  - key: error_khta_dr_nmaish_atlaaat_khrydar_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا در نمایش اطلاعات خریدار\\\
+      n')"
+  - key: msg_dr_hal_hazr_khrydar_mrtbti_ba_drkhoast_shma_ojod_ndard
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'در حال حاضر خریدار مرتبطی با درخواست
+      شما وجود ندار...')"
+  - key: 
+      error_khtaii_dr_sbt_drkhoast_frosh_rkh_dad_ltfaan_dobarh_tlash_knyd_ia_ba_admin_tmas_bgiryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ خطایی در ثبت درخواست فروش رخ
+      داد. لطفاً دوباره ت...')"
+  - key: msg_amliat_sbt_froshndh_lgho_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'عملیات ثبت فروشنده لغو شد.')"
+  - key: signup_brai_shroa_sbt_nam_khrydar_ltfaan_roi_dkmh_zir_klik_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'برای شروع ثبت نام خریدار، لطفاً
+      روی دکمه زیر کلیک ...')"
+  - key: msg_shroa_sbt_khrydar
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'شروع ثبت خریدار')"
+  - key: msg_cheh_tadad_mrgh_brai_khryd_md_nzr_daryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'چه تعداد مرغ برای خرید مد نظر
+      دارید؟')"
+  - key: 
+      msg_tadad_mord_nzr_nhdaksr_ghimti_kh_brai_hr_mrgh_dr_nzr_daryd_ra_antkhab_knyd_bh_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد مورد نظر: \\nحداکثر قیمتی
+      که برای هر مرغ در ن...')"
+  - key: 
+      msg_tadad_oard_shdh_nhdaksr_ghimti_kh_brai_hr_mrgh_dr_nzr_daryd_ra_antkhab_knyd_bh_toman
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد وارد شده: \\nحداکثر قیمتی
+      که برای هر مرغ در ن...')"
+  - key: msg_ltfaan_hdaksr_ghimt_mord_nzr_khod_ra_oard_knyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً حداکثر قیمت مورد نظر خود
+      را وارد کنید')"
+  - key: 
+      msg_hdaksr_ghimt_antkhab_shdh_toman_nshmarh_tmas_khod_ra_oard_knyd_o_dr_ghir_ain_ain_sort_add_1_ra_arsal_knyd_ia_brai_rd_shdn_dkmh_zir_ra_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'حداکثر قیمت انتخاب شده: تومان\\
+      nشماره تماس خود را و...')"
+  - key: 
+      msg_ltfaan_shmarh_tmas_khod_ra_oard_knyd_msal_09123456789_ia_brai_rd_shdn_az_ain_mrhlh_dkmh_zir_ra_bznyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'لطفاً شماره تماس خود را وارد کنید
+      (مثال: 091234567...')"
+  - key: msg_tozihat_azafi_ra_oard_knyd_akhtiari
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات اضافی را وارد کنید (اختیاری)')"
+  - key: msg_tozihat_azafi_ra_bnoisyd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'توضیحات اضافی را بنویسید')"
+  - key: msg_taba_insert_buyer_frakhoani_shd_brai_user_id_ba_dadhha
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '💾 تابع insert_buyer فراخوانی شد
+      برای user_id: با د...')"
+  - key: msg_tlash_brai_zkhirh_atlaaat_khrydar_user_id_success
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '💾 تلاش برای ذخیره اطلاعات خریدار
+      user_id=: . Succe...')"
+  - key: success_drkhoast_khryd_shma_ba_mofghit_sbt_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '✅ درخواست خرید شما با موفقیت ثبت
+      شد.')"
+  - key: msg_ghimt_mnasb
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'قیمت مناسب')"
+  - key: msg_froshndgan_mrtbt_ba_drkhoast_shma
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '📢 فروشندگان مرتبط با درخواست شما')"
+  - key: msg_tadad_ghimt_hr_mrgh_toman_tmas_tozihat_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'تعداد: , قیمت هر مرغ: تومان, تماس:
+      , توضیحات: \\n')"
+  - key: error_khta_dr_nmaish_atlaaat_froshndh_n
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا در نمایش اطلاعات فروشنده\\\
+      n')"
+  - key: msg_dr_hal_hazr_froshndh_mrtbti_ba_drkhoast_shma_ojod_ndard
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'در حال حاضر فروشنده مرتبطی با
+      درخواست شما وجود ندا...')"
+  - key: 
+      error_khtaii_dr_sbt_drkhoast_khryd_rkh_dad_ltfaan_dobarh_tlash_knyd_ia_ba_admin_tmas_bgiryd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '❌ خطایی در ثبت درخواست خرید رخ
+      داد. لطفاً دوباره ت...')"
+  - key: msg_amliat_sbt_khrydar_lgho_shd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'عملیات ثبت خریدار لغو شد.')"

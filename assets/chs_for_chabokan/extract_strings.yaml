@@ -1,0 +1,108 @@
+# این فایل به صورت خودکار توسط اسکریپت CST تولید شده است. آن را دستی ویرایش نکنید.
+# پیام‌های موجود در این فایل از یک فایل منبع پایتون استخراج شده‌اند.
+# پیام‌ها بر اساس کلید منحصر به فردشان گروه‌بندی و بر اساس اولین رخداد در فایل منبع مرتب شده‌اند.
+# هر پیام، رخدادهای اصلی خود در کد (مسیر_فایل_نسبی:شماره_خط: "Snippet اصلی") را لیست می‌کند.
+# Snippet شامل جایگزین‌هایی برای عبارت‌های f-string ({_FSTRING_EXPR_ERROR_}) و بخش‌های غیر رشته‌ای الحاق شده ({_NON_LITERAL_PART_}) است.
+# Docstringها و پیام‌های داخل فراخوانی print()/logging()/DB فیلتر شده‌اند.
+# مقدار YAML برای هر کلید، متن فارسی استاندارد شده (غیر پویا) را از بخش‌های literal رشته اصلی نشان می‌دهد.
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:118: "خطا در خواندن فایل {file_path}: {e}"
+error_khta_dr_khoandn_fail: خطا در خواندن فایل
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:129: "خطا در تحلیل سینتکسی فایل {file_path}: {e}"
+error_khta_dr_thlil_sintksi_fail: خطا در تحلیل سینتکسی فایل
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:132: "خطا غیرمنتظره در تحلیل AST فایل {file_path}: {e}"
+error_khta_ghirmntzrh_dr_thlil_ast_fail: خطا غیرمنتظره در تحلیل AST فایل
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:154: "پوشه مشخص شده یافت نشد: {src_folder}"
+msg_poshh_mshkhs_shdh_iaft_nshd: پوشه مشخص شده یافت نشد
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:198: "ثبت نام"
+signup_sbt_nam: ثبت نام
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:199: "ورود"
+login_orod: ورود
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:200: "خطا"
+error_khta: خطا
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:201: "موفقیت"
+success_mofghit: موفقیت
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:201: "موفق"
+success_mofgh: موفق
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:202: "ویرایش"
+edit_oiraish: ویرایش
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:203: "افزودن"
+add_afzodn: افزودن
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:203: "اضافه"
+add_azafe: اضافه
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:204: "حذف"
+delete_hzf: حذف
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:205: "هشدار"
+warning_hshdar: هشدار
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:265: "  ** هشدار داخلی: کلید '{final_key}' هنگام تخصیص تکراری بود پس از تلاش برای یونیک‌سازی."
+warning_hshdar_dakhli_klyd_hngam_tkhsis_tkrari_bod_ps_az_tlash_brai_ioniksazi: "**
+  هشدار داخلی: کلید '' هنگام تخصیص تکراری بود پس از تلاش برای یونیک‌سازی."
+
+# Occurrences:
+# - chs_for_chabokan/extract_strings.py:314: "خطا در نوشتن فایل خروجی {output_path}: {e}"
+error_khta_dr_noshtn_fail_khrojy: خطا در نوشتن فایل خروجی
+
+customizable_items:
+  - key: error_khta_dr_khoandn_fail
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا در خواندن فایل')"
+  - key: error_khta_dr_thlil_sintksi_fail
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا در تحلیل سینتکسی فایل')"
+  - key: error_khta_ghirmntzrh_dr_thlil_ast_fail
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا غیرمنتظره در تحلیل AST فایل')"
+  - key: msg_poshh_mshkhs_shdh_iaft_nshd
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'پوشه مشخص شده یافت نشد')"
+  - key: signup_sbt_nam
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ثبت نام')"
+  - key: login_orod
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ورود')"
+  - key: error_khta
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا')"
+  - key: success_mofghit
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'موفقیت')"
+  - key: success_mofgh
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'موفق')"
+  - key: edit_oiraish
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'ویرایش')"
+  - key: add_afzodn
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'افزودن')"
+  - key: add_azafe
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'اضافه')"
+  - key: delete_hzf
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'حذف')"
+  - key: warning_hshdar
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'هشدار')"
+  - key: 
+      warning_hshdar_dakhli_klyd_hngam_tkhsis_tkrari_bod_ps_az_tlash_brai_ioniksazi
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: '** هشدار داخلی: کلید '' هنگام
+      تخصیص تکراری بود پس ...')"
+  - key: error_khta_dr_noshtn_fail_khrojy
+    prompt: "لطفا متن این بخش را وارد کنید (نمونه: 'خطا در نوشتن فایل خروجی')"
